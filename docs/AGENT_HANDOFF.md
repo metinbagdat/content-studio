@@ -238,3 +238,12 @@ Growth epics (cross-repo with `learncon`, need product direction first).
 unblocked at the time of writing. Ask the maintainer which of the
 blocked-on-manual-step items (Meta App Review checklist, GSC impressions,
 DataForSEO creds) has since become unblocked, or for a new feature.
+
+## 2026-11-30 — Podcast/song audio: Edge TTS 403 fixed
+
+- Symptom: /admin/media "Hepsini üret" → all PODCAST_SCRIPT rows failed (49 hata). Vercel runtime logs unavailable on Hobby (no 1h+ retention), so reproduced locally.
+- Root cause: msedge-tts@2.0.7 → Microsoft Edge read-aloud WebSocket returns 403 Unexpected server response (also reproduces on the dev box, so not Vercel-specific). msedge-tts@2.1.1 synthesizes fine (probe: 37 KB MP3 in 2.3 s).
+- Fix: bump msedge-tts to ^2.1.1; lock updated by hand for msedge-tts and top-level ws (8.21.2 → 8.23.1, required by ^8.21.3). A plain 
+pm install also pruned unrelated rolldown optional binaries, so it was not used.
+- Verify after deploy: click "Hepsini üret" on /admin/media; expect OK count instead of 49 hata.
+
