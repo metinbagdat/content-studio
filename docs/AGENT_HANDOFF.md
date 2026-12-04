@@ -10,6 +10,16 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-04 — yerel Arı video + podcast MP3 tek komut
+
+- Kök neden: yerelde `node_modules/ffmpeg-static/ffmpeg.exe` yoktu (paketin kendi indirme adımı sessizce atlanmış). Prod Vercel video/MP3'te timeout/ffmpeg yüzünden Arı'ya düşer; çözüm yerel one-shot.
+- `npm run ffmpeg:ensure` — binary yoksa indirir. `ops:daily` drain komutları bunu otomatik çağırır.
+- `npm run ops:daily -- drain` → podcast MP3 (`scripts/prod-audio-drain.ts`) + Arı short + Arı long. `-- --approve` opt-in. `audio -- --dry-run` yalnız listeler.
+- CS_ALLOW yalnız child process'te (kural değişmedi). Önkoşul: `.env.prod.pull` (`npx vercel env pull`) + `.env` içinde `BLOB_READ_WRITE_TOKEN`.
+- Sürekli worker yok (Hobby egress); günde bir elle `drain`.
+
+---
+
 ## 2026-11-28 — CS-07 workflow takvim otomatik
 
 - GitHub **#4 / CS-07** zaten kapalı: `/admin/calendar` + `POST /api/scheduling`.

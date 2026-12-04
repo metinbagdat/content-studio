@@ -9,6 +9,8 @@
  *   npm run ops:daily -- social
  *   npm run ops:daily -- social:LINKEDIN
  *   npm run ops:daily -- video -- --limit=5 --type=SHORT_VIDEO_SCRIPT --approve
+ *   npm run ops:daily -- audio              (missing podcast MP3s; --dry-run to list)
+ *   npm run ops:daily -- drain              (audio + Arı short + Arı long; --approve optional)
  *   npm run ops:daily -- media-status
  *
  * Env:
@@ -21,6 +23,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { ensureFfmpeg } from './ensure-ffmpeg.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const key = process.env.ADMIN_API_KEY || ''
@@ -33,8 +36,10 @@ function printPlaybook() {
 
 Sıra:
   1) Onay          studio.egitim.today /admin/review  (temiz Onay; Arı engellemez)
-  2) Arı video     npm run ops:daily -- video -- --limit=10 --type=SHORT_VIDEO_SCRIPT --approve
-                   (yerel ffmpeg → Blob; CS_ALLOW yalnız child process’te)
+  2) Arı + MP3     npm run ops:daily -- drain            (tek komut: podcast MP3 + Arı short + Arı long)
+                   npm run ops:daily -- drain -- --approve   (Arı videoları üretilince onayla)
+                   Tek tek: audio [-- --dry-run] | video -- --limit=10 --type=SHORT_VIDEO_SCRIPT --approve
+                   (yerel ffmpeg otomatik indirilir → Blob; CS_ALLOW yalnız child process’te)
   3) Sosyal sync   npm run ops:daily -- social
                    (prod HTTP; CS_ALLOW yok — LI/FB bulk; X kredi yoksa atlanır)
   4) YT SEO        npm run ops:daily -- youtube-seo
@@ -46,7 +51,7 @@ Kurallar:
   · npm run worker:loop + Supabase → YAPMA (Hobby egress)
   · Video one-shot bitince parent shell’de CS_ALLOW bırakılmaz
 
-Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video
+Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video | audio | drain
 `)
 }
 
@@ -92,7 +97,8 @@ function readEnvFile(name) {
   return out
 }
 
-function runVideoDrain() {
+/** Prod DB + Blob env for a local one-shot drain. CS_ALLOW lives only in the child env. */
+function prodDrainEnv() {
   const prodPull = readEnvFile('.env.prod.pull')
   const localEnv = readEnvFile('.env')
   // Prefer .env.prod.pull over a leftover shell DATABASE_URL=localhost:5434
@@ -105,18 +111,11 @@ function runVideoDrain() {
 
   if (!databaseUrl || /localhost:5434/i.test(databaseUrl) || /SENSITIVE/i.test(databaseUrl)) {
     console.error(
-      'video: prod DATABASE_URL gerekli. Önce: npx vercel env pull .env.prod.pull --environment=production',
+      'prod DATABASE_URL gerekli. Önce: npx vercel env pull .env.prod.pull --environment=production',
     )
     process.exit(1)
   }
 
-  const args = ['tsx', '--env-file=.env', 'scripts/prod-video-drain.ts', ...passthrough]
-  if (!passthrough.some((a) => a.startsWith('--limit='))) args.push('--limit=5')
-  if (!passthrough.includes('--approve') && !passthrough.includes('--no-approve')) {
-    /* default: leave approve to explicit flag; hint only */
-  }
-
-  console.log('[ops:daily video] CS_ALLOW=1 only in child; Blob OIDC cleared when RW token set')
   const env = {
     ...process.env,
     DATABASE_URL: databaseUrl,
@@ -126,15 +125,57 @@ function runVideoDrain() {
   }
   delete env.BLOB_STORE_ID
   delete env.VERCEL_OIDC_TOKEN
+  return env
+}
 
-  const r = spawnSync('npx', args, {
+/** One local drain script as a child process (ffmpeg self-heals first). Returns its exit code. */
+function runLocalDrain(label, script, args) {
+  if (!ensureFfmpeg()) {
+    console.error(`[ops:daily ${label}] ffmpeg yok — durduruldu`)
+    return 1
+  }
+  const env = prodDrainEnv()
+  console.log(`[ops:daily ${label}] CS_ALLOW=1 only in child; Blob OIDC cleared when RW token set`)
+  const r = spawnSync('npx', ['tsx', '--env-file=.env', script, ...args], {
     cwd: root,
     env,
     stdio: 'inherit',
     shell: true,
   })
-  if (r.status !== 0) process.exit(r.status || 1)
+  return r.status ?? 1
+}
+
+function runVideoDrain() {
+  const args = [...passthrough]
+  if (!args.some((a) => a.startsWith('--limit='))) args.push('--limit=5')
+  const code = runLocalDrain('video', 'scripts/prod-video-drain.ts', args)
+  if (code !== 0) process.exit(code)
   console.log('[ops:daily video] done — parent CS_ALLOW untouched; Docker’a dön (.env localhost:5434)')
+}
+
+function runAudioDrain() {
+  const args = [...passthrough]
+  if (!args.some((a) => a.startsWith('--limit='))) args.push('--limit=20')
+  const code = runLocalDrain('audio', 'scripts/prod-audio-drain.ts', args)
+  if (code !== 0) process.exit(code)
+  console.log('[ops:daily audio] done — parent CS_ALLOW untouched; Docker’a dön (.env localhost:5434)')
+}
+
+/** Podcast MP3 → Arı short videos → Arı long videos. Approval stays opt-in (--approve). */
+function runFullDrain() {
+  const approve = passthrough.includes('--approve') ? ['--approve'] : []
+  const steps = [
+    ['audio', 'scripts/prod-audio-drain.ts', ['--limit=20']],
+    ['video:short', 'scripts/prod-video-drain.ts', ['--limit=10', '--type=SHORT_VIDEO_SCRIPT', ...approve]],
+    ['video:long', 'scripts/prod-video-drain.ts', ['--limit=2', '--type=VIDEO_SCRIPT', ...approve]],
+  ]
+  const results = steps.map(([label, script, args]) => [label, runLocalDrain(label, script, args)])
+  console.log(
+    '[ops:daily drain] özet:',
+    results.map(([l, c]) => `${l}=${c === 0 ? 'ok' : `exit ${c}`}`).join(' · '),
+  )
+  if (results.some(([, c]) => c !== 0)) process.exit(1)
+  console.log('[ops:daily drain] done — parent CS_ALLOW untouched; Docker’a dön (.env localhost:5434)')
 }
 
 async function main() {
@@ -217,6 +258,16 @@ async function main() {
 
   if (cmd === 'video') {
     runVideoDrain()
+    return
+  }
+
+  if (cmd === 'audio') {
+    runAudioDrain()
+    return
+  }
+
+  if (cmd === 'drain') {
+    runFullDrain()
     return
   }
 
