@@ -17,6 +17,9 @@ re-discover from scratch, add an entry here before you stop.
 - `npm run ops:daily -- drain` → podcast MP3 (`scripts/prod-audio-drain.ts`) + Arı short + Arı long. `-- --approve` opt-in. `audio -- --dry-run` yalnız listeler.
 - CS_ALLOW yalnız child process'te (kural değişmedi). Önkoşul: `.env.prod.pull` (`npx vercel env pull`) + `.env` içinde `BLOB_READ_WRITE_TOKEN`.
 - Sürekli worker yok (Hobby egress); günde bir elle `drain`.
+- Ek düzeltme (drain sağlamlığı): ilk koşuda 5 "Reels" podcast `Stream closed … no turn.end` ile düştü. Kök neden ağ değil, metin: `->`, `&`, `=` (`?utm_source=…&utm_medium=…`) Edge TTS SSML'ini bozuyor → `lib/media/ttsSanitize.ts` (`sanitizeForSpeech`) konuşma öncesi temizler. `edgeTts` ayrıca geçici hatada 3 deneme + `tts.close()`.
+- Drain betikleri (`prod-audio-drain.ts`, `prod-video-drain.ts`) bitince `process.exit`; açık soket parent `spawnSync`'i sonsuza kadar bloklıyordu. `ops:daily` adım başına zaman aşımı: `OPS_DRAIN_STEP_TIMEOUT_MIN` (varsayılan 60 dk).
+- Not: yerel `node_modules`'ta `vite` eksik → `npm test` başlamıyor (`npm ci` gerekir); sanitizer `tsx` ile elle doğrulandı.
 
 ---
 

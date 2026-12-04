@@ -141,7 +141,10 @@ function runLocalDrain(label, script, args) {
     env,
     stdio: 'inherit',
     shell: true,
+    // Safety net: a stuck step must not block the whole drain forever.
+    timeout: Number(process.env.OPS_DRAIN_STEP_TIMEOUT_MIN || 60) * 60_000,
   })
+  if (r.error?.code === 'ETIMEDOUT') console.error(`[ops:daily ${label}] zaman aşımı — adım sonlandırıldı`)
   return r.status ?? 1
 }
 

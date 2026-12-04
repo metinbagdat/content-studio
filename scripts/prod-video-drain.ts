@@ -80,6 +80,10 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e)
-    process.exit(1)
+    process.exitCode = 1
   })
-  .finally(() => prisma.$disconnect())
+  .finally(async () => {
+    await prisma.$disconnect()
+    // Same guard as prod-audio-drain.ts: don't let idle sockets block `ops:daily drain`.
+    process.exit(process.exitCode ?? 0)
+  })
