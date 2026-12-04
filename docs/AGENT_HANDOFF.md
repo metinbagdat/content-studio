@@ -10,6 +10,18 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-04 — podcast kalite sistemi (2–4/4) + kendi kendine ayarlanan kapı
+
+- **Otomatik kapı** (`lib/quality/adaptiveGate.ts` saf, `podcastCalibration.ts` DB+10 dk cache): inceleme kararlarından (APPROVED/PUBLISHED = kabul, REJECTED = ret) en iyi kesim noktasını (dengeli doğruluk) öğrenir; sert sınırlar [180, 600] sn, hedef 480. Her sınıftan < 8 örnek ya da ayrım < 0.65 ise varsayılana düşer. `PODCAST_MIN_SECONDS` verilirse sabit (öğrenme kapalı). Prod'da bugün: onay 71 / red 0 → varsayılan 480 (kasıtlı: yalnız onaylardan öğrenmez).
+- **Üretim**: `tryParsePodcastScript` (yedek metne sessiz düşmez); `generateTransform` kısa/geçersiz çıktıda 1 genişletme denemesi, hâlâ olmazsa `metadata.scriptFallback`; prompt'a kelime hedefi + "düz konuşma cümlesi" kuralı (`transformPrompt.ts`).
+- **Girdi uygunluğu** (`inputEligibility.ts`): < 1000 karakter ya da Outline/Hook'lu Reels taslağı kaynağından podcast üretilmez (pipeline atlar + log). Aynı kaynak+başlık+içerik tekrarı oluşturulmaz.
+- **Ses kapısı**: `generatePodcastAudio` kısa/JSON-dışı script'i seslendirmez (`allowLowQuality` ile aşılır); `prod-audio-drain` bunları atlar ve sayısını yazar.
+- **Ops**: `npm run ops:daily -- health` (salt-okunur rapor), `-- triage -- --apply` (IN_REVIEW kapı-altı → Arı, tekrar kopyalar → REJECTED), `-- triage -- --regenerate --limit=3` (LLM token harcar).
+- Prod bulgusu: 72 podcast'in 72'si APPROVED/PUBLISHED, 71'i kapı altı, 19 tekrar grubu (29 fazla kopya). `--apply` yalnız IN_REVIEW'a dokunduğu için **bugün hiçbir şey değiştirmez**; onaylı/yayındaki eski podcast'ler için karar kullanıcıda (arşivle / yeniden üret).
+- Review sayfasında skorun yanında "kalite kapısı" açıklaması var.
+
+---
+
 ## 2026-12-04 — podcast kalite kapısı (sistematik çözüm 1/4)
 
 - Prod ölçüm: 72 podcast'in 69'u < 2 dk (prompt 8–10 dk ister); çoğu ~48 sn'lik yedek metin. `PODCAST_SCRIPT` alt sınırı yalnız 80 karakterdi.

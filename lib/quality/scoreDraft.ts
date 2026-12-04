@@ -36,6 +36,7 @@ export function evaluateDraft(input: {
   judgeScore?: number | null
   judgeMode?: QualityReport['judge']
   pedagogy?: { rejected: boolean; reasons: string[] }
+  podcastMinSeconds?: number
   now?: Date
 }): { report: QualityReport; status: DraftStatusAfterScore } {
   const threshold = input.threshold ?? DEFAULT_THRESHOLD

@@ -1553,6 +1553,16 @@ export default function ReviewPage() {
                     Skor {readQualityReport(item.metadata)!.score}/{readQualityReport(item.metadata)!.threshold}
                     {readQualityReport(item.metadata)!.passed ? ' — eşik üstü' : ' — incelemeye alındı'}
                     . {readQualityReport(item.metadata)!.reasons.join(' · ')}
+                    {!readQualityReport(item.metadata)!.passed ? (
+                      <>
+                        {' '}
+                        <em>
+                          Kalite kapısı: eşiğin altındaki içerik otomatik onaylanmaz
+                          {item.contentType === 'PODCAST_SCRIPT' ? ' ve sese çevrilmez' : ''}. Nedenleri düzeltip yeniden üretin; onay/red
+                          kararlarınız kapının eşiğini otomatik ayarlamak için kullanılır.
+                        </em>
+                      </>
+                    ) : null}
                   </p>
                 ) : null}
                 {editingId === item.id ? (

@@ -1,4 +1,5 @@
 import { applyPedagogicalJudge } from './pedagogicalJudge'
+import { resolvePodcastGate } from './podcastCalibration'
 import {
   evaluateDraft,
   qualityAutoAdvanceEnabled,
@@ -16,8 +17,12 @@ export async function stampDraftQuality(input: {
   metadata: unknown
 }): Promise<{ metadata: Record<string, unknown>; status: DraftStatusAfterScore; report: QualityReport }> {
   const pedagogy = await applyPedagogicalJudge(input)
+  // Podcast duration gate tunes itself from review decisions (never throws, cached).
+  const podcastMinSeconds =
+    input.contentType === 'PODCAST_SCRIPT' ? (await resolvePodcastGate()).value : undefined
   const { report, status } = evaluateDraft({
     ...input,
+    podcastMinSeconds,
     threshold: qualityScoreThreshold(),
     autoAdvance: qualityAutoAdvanceEnabled(),
     judgeMode: pedagogy.stage === 'cheap' ? 'llm' : 'rules',

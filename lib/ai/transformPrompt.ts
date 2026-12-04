@@ -1,3 +1,5 @@
+import { podcastMinSeconds, podcastMinWords } from '../quality/podcastLint'
+
 export type TransformKind =
   | 'VIDEO_SCRIPT'
   | 'PODCAST_SCRIPT'
@@ -11,6 +13,8 @@ export type TransformOptions = {
   episodeIndex?: number
   episodeTotal?: number
   episodeFocus?: string
+  /** Calibrated podcast duration gate (seconds); lets the model aim at the same bar the quality gate enforces. */
+  podcastMinSeconds?: number
   /** Public Learning Center slug for X thread CTA, e.g. tyt-net-hesaplama */
   slug?: string
   tweetCount?: number
@@ -137,6 +141,11 @@ export function buildTransformMessages(
     Math.max(TWITTER_THREAD_MIN_TWEETS, Number(options.tweetCount) || 5),
   )
 
+  const minSec = options.podcastMinSeconds ?? podcastMinSeconds()
+  const podcastRules = `
+LENGTH (hard requirement): the spoken text of welcome + segments + keyTakeaways + cta must total AT LEAST ${podcastMinWords(minSec)} words (~${Math.round(minSec / 60)} minutes aloud). Use 3-5 segments, each a full multi-paragraph narration (roughly ${Math.round(podcastMinWords(minSec) / 4)}+ words) — never a one-line summary.
+STYLE: only natural spoken Turkish sentences. No bullet lists, no "Outline:/Hook:/CTA:" labels, no arrows (->), no URLs or query strings (say "egitim nokta tudey" instead), no markdown. Expand with examples, steps and explanations from the excerpt; do not invent facts.`
+
   const podcast =
     epTotal > 1
       ? `Create a ~8-10 min Turkish podcast EPISODE script for egitim.today as JSON ONLY (no prose):
@@ -146,7 +155,7 @@ Episode focus: ${options.episodeFocus || `part ${epIndex}`}
 - welcome: greet listeners; if episode>1 mention this is a continuation
 - cover ONLY the excerpt below (do not recap the whole series)
 - cta: if not last episode, tease the next part; last episode: egitim.today
-- music cues are editing notes, NOT spoken text
+- music cues are editing notes, NOT spoken text${podcastRules}
 Excerpt:\n${fenced}`
       : `Create a ~10 min Turkish podcast script for egitim.today as JSON ONLY (no prose):
 {"introMusicCue":"[5 sn jingle]","welcome":"...","segments":[{"title":"...","script":"..."}],"keyTakeaways":["...","..."],"cta":"...","outroMusicCue":"[3 sn outro jingle]","durationMin":10}
@@ -154,7 +163,7 @@ Excerpt:\n${fenced}`
 - segments: 3-5 spoken sections covering the article in depth
 - keyTakeaways: 2-4 short spoken wrap-up points
 - cta: spoken call-to-action mentioning egitim.today
-- music cues are editing notes, NOT spoken text
+- music cues are editing notes, NOT spoken text${podcastRules}
 Title: ${safeTitle}\n\n${fenced}`
 
   const users: Record<TransformKind, string> = {

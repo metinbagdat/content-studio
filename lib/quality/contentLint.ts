@@ -224,7 +224,13 @@ const MIN_CHARS: Record<string, number> = {
 const DRAFT_PLACEHOLDER = /\b(lorem ipsum|todo|tbd|as an ai|\[buraya)\b/i
 
 /** Deterministic copy checks. Penalties are points removed from a 100 start. */
-export function lintDraft(input: { title: string; content: string; contentType: string }): LintFinding[] {
+export function lintDraft(input: {
+  title: string
+  content: string
+  contentType: string
+  /** Calibrated podcast duration gate (see adaptiveGate / podcastCalibration); env/default when omitted. */
+  podcastMinSeconds?: number
+}): LintFinding[] {
   const title = input.title.trim()
   const content = input.content.trim()
   const findings: LintFinding[] = []
@@ -243,7 +249,7 @@ export function lintDraft(input: { title: string; content: string; contentType: 
     findings.push({ penalty: 15, reason: 'Başlık ile içerik aynı' })
   }
   if (input.contentType === 'PODCAST_SCRIPT') {
-    findings.push(...lintPodcastScript(content))
+    findings.push(...lintPodcastScript(content, { minSeconds: input.podcastMinSeconds }))
   }
   return findings
 }

@@ -22,6 +22,8 @@ if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
 import { prisma } from '../lib/prisma'
 import { generatePodcastAudio } from '../lib/media/generatePodcast'
 import { clearReviewFault } from '../lib/review/fault'
+import { blockingPodcastFindings } from '../lib/quality/podcastLint'
+import { resolvePodcastGate } from '../lib/quality/podcastCalibration'
 
 function arg(name: string, fallback?: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`))
@@ -45,6 +47,7 @@ async function main() {
       id: true,
       title: true,
       status: true,
+      content: true,
       mediaFiles: {
         where: { mediaType: 'AUDIO' },
         select: { processingStatus: true },
@@ -54,9 +57,16 @@ async function main() {
     take: 300,
   })
 
-  const pending = rows.filter((r) => !r.mediaFiles.some((m) => m.processingStatus === 'COMPLETED'))
+  const missing = rows.filter((r) => !r.mediaFiles.some((m) => m.processingStatus === 'COMPLETED'))
+  // Quality gate: don't voice stubs / non-JSON scripts (see lib/quality/podcastLint.ts).
+  const gate = await resolvePodcastGate()
+  const pending = missing.filter((r) => blockingPodcastFindings(r.content, { minSeconds: gate.value }).length === 0)
+  const skipped = missing.length - pending.length
   const batch = pending.slice(0, limit)
-  console.log(`podcast scripts=${rows.length} audioMissing=${pending.length} willProcess=${dryRun ? 0 : batch.length}`)
+  console.log(
+    `podcast scripts=${rows.length} audioMissing=${missing.length} kaliteKapisiAtlanan=${skipped} (min ${gate.value} sn) willProcess=${dryRun ? 0 : batch.length}`,
+  )
+  if (skipped > 0) console.log('  → kısa/geçersiz olanları görmek için: npm run ops:daily -- health')
 
   if (dryRun) {
     for (const r of batch) console.log(`  - ${r.id.slice(0, 8)}… [${r.status}] ${r.title.slice(0, 60)}`)
