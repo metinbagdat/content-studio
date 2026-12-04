@@ -19,6 +19,7 @@ import { markReviewFault, clearReviewFault } from '../lib/review/fault'
 import { generateTransform } from '../lib/ai/transform'
 import { stampDraftQuality } from '../lib/quality/qualityStamp'
 import { splitArticleForEpisodes } from '../lib/media/podcastEpisodes'
+import { buildPodcastFromArticle } from '../lib/quality/podcastFromArticle'
 
 function arg(name: string, fallback?: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`))
@@ -35,7 +36,13 @@ async function main() {
   }
   const apply = process.argv.includes('--apply')
   const regenerate = process.argv.includes('--regenerate')
+  const rebuildFree = process.argv.includes('--rebuild-free')
+  const dryRun = process.argv.includes('--dry-run')
   const limit = Math.max(1, Number(arg('limit', '3')) || 3)
+  if (rebuildFree) {
+    // Free mode must never call the LLM judge (stampDraftQuality would otherwise use it).
+    process.env.QUALITY_LLM_JUDGE = '0'
+  }
 
   const gate = await resolvePodcastGate({ fresh: true })
   console.log(
@@ -54,6 +61,7 @@ async function main() {
       metadata: true,
       source: { select: { title: true, content: true } },
       mediaFiles: { where: { mediaType: 'AUDIO', processingStatus: 'COMPLETED' }, select: { id: true } },
+      _count: { select: { socialPosts: true } },
     },
     orderBy: { createdAt: 'asc' },
   })
@@ -71,6 +79,59 @@ async function main() {
   const failing = rows.filter((r) => byId.get(r.id)!.bucket !== 'ok')
   const failingInReview = failing.filter((r) => r.status === 'IN_REVIEW')
   console.log(`[özet] kapıyı geçemeyen=${failing.length} (IN_REVIEW=${failingInReview.length}, onaylı/yayında=${failing.length - failingInReview.length})`)
+
+  if (rebuildFree) {
+    // Most-used first: social posts built on it, then published, then with audio.
+    const ordered = rows
+      .filter((r) => byId.get(r.id)!.bucket !== 'ok')
+      .sort(
+        (a, b) =>
+          b._count.socialPosts - a._count.socialPosts ||
+          Number(b.status === 'PUBLISHED') - Number(a.status === 'PUBLISHED') ||
+          b.mediaFiles.length - a.mediaFiles.length,
+      )
+    // Pick the first `limit` rows that can actually be rebuilt (skipping infeasible ones, not ending early).
+    const plans: Array<{ r: (typeof rows)[number]; built: Extract<ReturnType<typeof buildPodcastFromArticle>, { ok: true }> }> = []
+    let skipped = 0
+    for (const r of ordered) {
+      if (plans.length >= limit) break
+      const built = buildPodcastFromArticle({ title: r.title, article: r.source?.content ?? '', minSeconds: gate.value })
+      if (!built.ok) {
+        skipped += 1
+        if (dryRun) console.log(`  atla ${r.id.slice(0, 8)}… — ${built.reason}`)
+        continue
+      }
+      plans.push({ r, built })
+    }
+    console.log(`[rebuild-free] ${plans.length} uygun, ${skipped} atlandı (limit ${limit}${dryRun ? ', kuru çalıştırma' : ''}) — LLM yok`)
+    let rebuilt = 0
+    for (const { r, built } of plans) {
+      const tag = `${r.id.slice(0, 8)}… [${r.status}, paylaşım ${r._count.socialPosts}, ses ${r.mediaFiles.length ? 'var' : 'yok'}]`
+      if (dryRun) {
+        console.log(`  yapılabilir ${tag} — ~${built.seconds} sn, ${built.script.segments.length} bölüm`)
+        continue
+      }
+      const meta: Record<string, unknown> = { ...asObj(r.metadata), rebuiltFrom: 'article', rebuiltAt: new Date().toISOString() }
+      // Keep the old script so the rewrite is reversible.
+      if (!meta.previousContent) meta.previousContent = r.content
+      delete meta.scriptFallback
+      delete meta.podcastRetried
+      // Already voiced from the old text: keep the MP3 untouched and flag it for a re-voice.
+      if (r.mediaFiles.length) meta.needsReVoice = true
+      const content = JSON.stringify(built.script, null, 2)
+      const stamped = await stampDraftQuality({ title: r.title, content, contentType: 'PODCAST_SCRIPT', metadata: meta })
+      await prisma.derivedContent.update({
+        where: { id: r.id },
+        data: { content, metadata: stamped.metadata as never }, // status deliberately unchanged
+      })
+      const after = auditPodcast({ ...(r as AuditRow), content }, gate.value)
+      if (after.bucket === 'ok') await clearReviewFault(r.id)
+      console.log(`  ✓ ${tag} — ~${after.seconds} sn, kapı=${after.bucket}, skor=${stamped.report.score}`)
+      rebuilt += 1
+    }
+    console.log(JSON.stringify({ rebuiltFree: rebuilt, planned: plans.length, skipped }))
+    return
+  }
 
   if (!apply && !regenerate) {
     console.log('Salt-okunur rapor. --apply (arıya al + tekrarları reddet) veya --regenerate --limit=N için ops:daily -- triage kullan.')

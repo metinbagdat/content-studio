@@ -19,6 +19,8 @@ re-discover from scratch, add an entry here before you stop.
 - **Ops**: `npm run ops:daily -- health` (salt-okunur rapor), `-- triage -- --apply` (IN_REVIEW kapı-altı → Arı, tekrar kopyalar → REJECTED), `-- triage -- --regenerate --limit=3` (LLM token harcar).
 - Prod bulgusu: 72 podcast'in 72'si APPROVED/PUBLISHED, 71'i kapı altı, 19 tekrar grubu (29 fazla kopya). `--apply` yalnız IN_REVIEW'a dokunduğu için **bugün hiçbir şey değiştirmez**; onaylı/yayındaki eski podcast'ler için karar kullanıcıda (arşivle / yeniden üret).
 - Review sayfasında skorun yanında "kalite kapısı" açıklaması var.
+- **Ücretsiz onarım** (`triage -- --rebuild-free [--limit=N] [--dry-run]`, LLM yok, `QUALITY_LLM_JUDGE=0` zorlanır): `lib/quality/podcastFromArticle.ts` kaynak makaleyi cümle cümle okutur (sabit karşılama/CTA, ≥3 bölüm, bölüm ≤ 6500 karakter — edgeTts 8000'de keser). Eski metin `metadata.previousContent`'te. Ses varsa `needsReVoice` → `ops:daily audio` ücretsiz Edge TTS ile yeniden seslendirir. Prod: 72 podcast'ten yalnız 11'i kaynak yeterliliğini geçti (hepsi APPROVED, paylaşım 0); 11 yeniden yazıldı ve seslendirildi (`ok:11`). Kalan 61 kaynak < 6720 karakter → 8 dk'ya ücretsiz ulaşılamaz (LLM ya da kaynak genişletme gerekir).
+- Dikkat: `--rebuild-free` "en çok kullanılan" için `socialPosts` sayısına bakar; prod'da hepsi 0 → sıralama fiilen durum+ses'e göre. Skor 55: kazanım bağlantısı yok (kapı kuralı), metin sorunu değil.
 
 ---
 
