@@ -8,6 +8,30 @@ import { detectAudienceSegment, isAudienceSegment, parseSegmentFromTags } from '
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
+/**
+ * Global IN_REVIEW counts straight from the DB — independent of the list `take`
+ * and of platform/segment filters, so the Onay header matches /api/workflow.
+ */
+async function inReviewCounts() {
+  const base = { status: 'IN_REVIEW' as const }
+  const [total, fault, linkedin] = await Promise.all([
+    prisma.derivedContent.count({ where: base }),
+    prisma.derivedContent.count({
+      where: { ...base, metadata: { path: ['reviewFault'], equals: true } },
+    }),
+    prisma.derivedContent.count({
+      where: {
+        ...base,
+        OR: [
+          { metadata: { path: ['platform'], equals: 'LINKEDIN' } },
+          { contentType: 'LINKEDIN_CAROUSEL' },
+        ],
+      },
+    }),
+  ])
+  return { clean: total - fault, fault, linkedin, total }
+}
+
 export async function GET(req: NextRequest) {
   if (!requireAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -52,6 +76,7 @@ export async function GET(req: NextRequest) {
     totalFetched: items.length,
     platform: platform || null,
     segment: segmentParam || null,
+    counts: status === 'IN_REVIEW' ? await inReviewCounts() : null,
   })
 }
 
