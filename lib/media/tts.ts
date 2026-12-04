@@ -58,28 +58,59 @@ async function openAiTts(text: string, voiceOverride?: string): Promise<Buffer> 
   return Buffer.from(await res.arrayBuffer())
 }
 
+/** Edge TTS drops the websocket now and then ("Stream closed … no turn.end"); a fresh socket usually works. */
+const EDGE_TRANSIENT = /stream closed|turn\.end|truncated|econnreset|socket|websocket|timed? ?out/i
+const EDGE_ATTEMPTS = 3
+
 async function edgeTts(text: string, voiceOverride?: string): Promise<Buffer> {
+  let lastErr: unknown
+  for (let attempt = 1; attempt <= EDGE_ATTEMPTS; attempt++) {
+    try {
+      return await edgeTtsOnce(text, voiceOverride)
+    } catch (err) {
+      lastErr = err
+      const msg = err instanceof Error ? err.message : String(err)
+      if (attempt === EDGE_ATTEMPTS || !EDGE_TRANSIENT.test(msg)) throw err
+      const waitMs = 1500 * attempt * attempt // 1.5s, 6s
+      console.warn(`[tts] Edge TTS attempt ${attempt}/${EDGE_ATTEMPTS} failed (${msg.slice(0, 80)}) — retry in ${waitMs}ms`)
+      await new Promise((r) => setTimeout(r, waitMs))
+    }
+  }
+  throw lastErr
+}
+
+async function edgeTtsOnce(text: string, voiceOverride?: string): Promise<Buffer> {
   const voice = voiceOverride || process.env.TTS_EDGE_VOICE || 'tr-TR-EmelNeural'
   const { MsEdgeTTS, OUTPUT_FORMAT } = await import('msedge-tts')
 
   const tts = new MsEdgeTTS()
-  await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3)
+  try {
+    await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3)
 
-  const { audioStream } = await tts.toStream(text.slice(0, 8000))
+    const { audioStream } = await tts.toStream(sanitizeForSpeech(text).slice(0, 8000))
 
-  const chunks: Buffer[] = []
-  await new Promise<void>((resolve, reject) => {
-    audioStream.on('data', (chunk: Buffer) => chunks.push(chunk))
-    audioStream.on('end', () => resolve())
-    audioStream.on('error', reject)
-  })
+    const chunks: Buffer[] = []
+    await new Promise<void>((resolve, reject) => {
+      audioStream.on('data', (chunk: Buffer) => chunks.push(chunk))
+      audioStream.on('end', () => resolve())
+      audioStream.on('error', reject)
+    })
 
-  const buffer = Buffer.concat(chunks)
-  if (!buffer.length) throw new Error('Edge TTS ses uretmedi')
-  return buffer
+    const buffer = Buffer.concat(chunks)
+    if (!buffer.length) throw new Error('Edge TTS ses uretmedi')
+    return buffer
+  } finally {
+    // Release the websocket: an open socket keeps one-shot scripts (ops:daily audio) from exiting.
+    try {
+      tts.close()
+    } catch {
+      /* already closed */
+    }
+  }
 }
 
 import { storageSubdir } from '../storage/writableRoot'
+import { sanitizeForSpeech } from './ttsSanitize'
 
 export function audioStorageDir(): string {
   return storageSubdir('audio')

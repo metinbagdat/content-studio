@@ -86,6 +86,11 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e)
-    process.exit(1)
+    process.exitCode = 1
   })
-  .finally(() => prisma.$disconnect())
+  .finally(async () => {
+    await prisma.$disconnect()
+    // Idle TTS/Blob sockets can keep the event loop alive after the summary line, which would make
+    // `ops:daily drain` wait forever on this step. Work is done — exit explicitly.
+    process.exit(process.exitCode ?? 0)
+  })
