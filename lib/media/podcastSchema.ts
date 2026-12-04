@@ -115,6 +115,15 @@ export function fallbackPodcastScript(title: string, excerpt: string): PodcastSc
 
 /** Parse + validate a podcast script; lenient salvage before minimal fallback. */
 export function parsePodcastScript(raw: string, title: string, excerpt: string): PodcastScript {
+  return tryParsePodcastScript(raw, title, excerpt) ?? fallbackPodcastScript(title, excerpt)
+}
+
+/**
+ * Same as parsePodcastScript but returns null instead of the stub fallback, so callers can
+ * detect "the model did not give us a usable script" and retry / flag instead of silently
+ * publishing a ~50 s stub.
+ */
+export function tryParsePodcastScript(raw: string, title: string, excerpt: string): PodcastScript | null {
   try {
     const cleaned = raw.replace(/^```json?\s*/i, '').replace(/```\s*$/i, '').trim()
     const json = JSON.parse(cleaned)
@@ -135,5 +144,5 @@ export function parsePodcastScript(raw: string, title: string, excerpt: string):
   } catch {
     /* fall through */
   }
-  return fallbackPodcastScript(title, excerpt)
+  return null
 }

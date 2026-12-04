@@ -7,6 +7,8 @@ import { prisma } from '../prisma'
 import { extractPodcastSpeechParts, estimateSpeechDurationSec } from './podcastText'
 import { synthesizeSpeech, writeAudioFile, ttsModeLabel, audioDiskPath, audioStorageDir, persistGeneratedAudio, isDurableAudioUrl, promoteAudioFromDisk } from './tts'
 import { fetchBackgroundMusic } from '../video/pixabayMusic'
+import { blockingPodcastFindings } from '../quality/podcastLint'
+import { resolvePodcastGate } from '../quality/podcastCalibration'
 
 configureFfmpeg()
 
@@ -161,7 +163,7 @@ async function deleteExistingPodcastMedia(mediaId: string): Promise<void> {
 
 export async function generatePodcastAudio(
   derivedContentId: string,
-  options: { force?: boolean } = {},
+  options: { force?: boolean; allowLowQuality?: boolean } = {},
 ) {
   const derived = await prisma.derivedContent.findUnique({
     where: { id: derivedContentId },
@@ -196,6 +198,14 @@ export async function generatePodcastAudio(
       })
       await clearReviewFault(derivedContentId).catch(() => {})
       return { media: updated, reused: true, mode: ttsModeLabel() }
+    }
+  }
+  // Quality gate: don't spend TTS/storage voicing a ~50 s stub or a non-JSON script.
+  if (!options.allowLowQuality) {
+    const gate = await resolvePodcastGate()
+    const blocking = blockingPodcastFindings(derived.content, { minSeconds: gate.value })
+    if (blocking.length) {
+      throw new Error(`Podcast kalite kapısı: ${blocking.map((f) => f.reason).join('; ')} — ses üretilmedi`)
     }
   }
   if (existing) {

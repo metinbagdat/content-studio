@@ -8,6 +8,11 @@ export function podcastMinSeconds(): number {
   return Number.isFinite(raw) && raw > 0 ? Math.round(raw) : 480
 }
 
+/** Words needed to speak `seconds` at the ~14 chars/s the duration estimate assumes (~7 chars per Turkish word). */
+export function podcastMinWords(seconds: number): number {
+  return Math.round((seconds * 14) / 7)
+}
+
 const MIN_SEGMENTS = 3
 /** Outline / bullet residue that should never be read aloud. */
 const OUTLINE_RESIDUE = /(?:\b(?:outline|hook|cta|aci|açı)\s*:|->|=>|→)/i
@@ -20,21 +25,18 @@ function str(v: unknown): string {
   return typeof v === 'string' ? v.trim() : ''
 }
 
-/**
- * Pure check of a raw PODCAST_SCRIPT body. Deliberately does NOT use parsePodcastScript:
- * that falls back to a stub built from the source excerpt, which would hide exactly the
- * problem we want to flag (a ~50 s "podcast").
- */
-export function lintPodcastScript(raw: string, opts: { minSeconds?: number } = {}): PodcastLintFinding[] {
-  const minSeconds = opts.minSeconds ?? podcastMinSeconds()
+export type PodcastSpeech = { text: string; segmentCount: number; seconds: number }
+
+/** Spoken text of a raw PODCAST_SCRIPT body, or null when it is not a JSON object. No fallback stub. */
+export function measurePodcastSpeech(raw: string): PodcastSpeech | null {
   let json: unknown
   try {
     json = JSON.parse(raw.replace(/^```json?\s*/i, '').replace(/```\s*$/i, '').trim())
   } catch {
-    return [{ penalty: 45, reason: 'Podcast metni JSON değil — ses üretiminde kısa yedek metne düşer' }]
+    return null
   }
   const obj = asRecord(json)
-  if (!obj) return [{ penalty: 45, reason: 'Podcast metni geçerli bir nesne değil' }]
+  if (!obj) return null
 
   const spoken: string[] = []
   const welcome = str(obj.welcome) || str(obj.intro)
@@ -56,7 +58,21 @@ export function lintPodcastScript(raw: string, opts: { minSeconds?: number } = {
   if (cta && !isMusicCue(cta)) spoken.push(cta)
 
   const text = spoken.join(' ')
-  const seconds = estimateSpeechDurationSec(text)
+  return { text, segmentCount, seconds: estimateSpeechDurationSec(text) }
+}
+
+/**
+ * Pure check of a raw PODCAST_SCRIPT body. Deliberately does NOT use parsePodcastScript:
+ * that falls back to a stub built from the source excerpt, which would hide exactly the
+ * problem we want to flag (a ~50 s "podcast").
+ */
+export function lintPodcastScript(raw: string, opts: { minSeconds?: number } = {}): PodcastLintFinding[] {
+  const minSeconds = opts.minSeconds ?? podcastMinSeconds()
+  const speech = measurePodcastSpeech(raw)
+  if (!speech) {
+    return [{ penalty: 45, reason: 'Podcast metni JSON değil — ses üretiminde kısa yedek metne düşer' }]
+  }
+  const { text, segmentCount, seconds } = speech
   const findings: PodcastLintFinding[] = []
 
   if (seconds < minSeconds / 2) {
@@ -71,4 +87,9 @@ export function lintPodcastScript(raw: string, opts: { minSeconds?: number } = {
     findings.push({ penalty: 30, reason: 'Konuşma metni taslak/madde biçiminde (Outline, Hook, ok işareti)' })
   }
   return findings
+}
+
+/** Findings serious enough to refuse voicing the script (non-JSON, or shorter than the target). */
+export function blockingPodcastFindings(raw: string, opts: { minSeconds?: number } = {}): PodcastLintFinding[] {
+  return lintPodcastScript(raw, opts).filter((f) => f.penalty >= 35)
 }

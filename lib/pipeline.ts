@@ -20,6 +20,8 @@ import { metaBulkPublishGapMs } from './social/metaReview'
 import { splitArticleForEpisodes, suggestedPodcastEpisodeCount } from './media/podcastEpisodes'
 import { canonicalArticleUrl } from './content/canonicalUrl'
 import { stampDraftQuality } from './quality/qualityStamp'
+import { podcastSourceEligibility } from './quality/inputEligibility'
+import { resolvePodcastGate } from './quality/podcastCalibration'
 import { isServerlessRuntime } from './storage/writableRoot'
 import {
   faultMessageFromBulkError,
@@ -172,6 +174,12 @@ export async function processPipeline(pipelineId: string) {
       })
 
       if (kind === 'PODCAST_SCRIPT') {
+        const eligible = podcastSourceEligibility(pipeline.source.content)
+        if (!eligible.ok) {
+          console.warn(`[pipeline ${pipelineId}] podcast atlandı: ${eligible.reason}`)
+          continue
+        }
+        const podcastGate = await resolvePodcastGate()
         const episodeCount = suggestedPodcastEpisodeCount(
           pipeline.source.content,
           atomizationPlan.contentPieces.podcastEpisodes,
@@ -183,6 +191,7 @@ export async function processPipeline(pipelineId: string) {
             episodeIndex: chunk.index,
             episodeTotal: chunk.total,
             episodeFocus: chunk.heading,
+            podcastMinSeconds: podcastGate.value,
           })
           const epMeta: Record<string, unknown> = {
             ...(ep.metadata && typeof ep.metadata === 'object' ? ep.metadata : {}),
@@ -198,6 +207,21 @@ export async function processPipeline(pipelineId: string) {
             contentType: toContentType(kind),
             metadata: epMeta,
           })
+          // Re-running a pipeline must not stack identical episodes (seen in prod).
+          const duplicate = await prisma.derivedContent.findFirst({
+            where: {
+              sourceId: pipeline.sourceId,
+              contentType: toContentType(kind),
+              title: ep.title,
+              content: ep.content,
+              status: { not: 'REJECTED' },
+            },
+            select: { id: true },
+          })
+          if (duplicate) {
+            console.warn(`[pipeline ${pipelineId}] aynı podcast zaten var (${duplicate.id.slice(0, 8)}…), atlandı`)
+            continue
+          }
           const created = await prisma.derivedContent.create({
             data: {
               sourceId: pipeline.sourceId,

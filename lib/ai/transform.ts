@@ -2,8 +2,9 @@ import { ContentType } from '@prisma/client'
 import { brandCta } from '@content-studio/core/auth'
 import { resolveLlm } from './llmClient'
 import { captionMetadataWithImage } from '../social/brandImage'
-import { fallbackPodcastScript, parsePodcastScript } from '../media/podcastSchema'
+import { fallbackPodcastScript, tryParsePodcastScript } from '../media/podcastSchema'
 import { guardDraftOutput } from '../quality/draftOutputGuard'
+import { lintPodcastScript, measurePodcastSpeech, podcastMinSeconds, podcastMinWords } from '../quality/podcastLint'
 import { buildTransformMessages, formatTwitterThreadContent, sanitizeArticle, twitterThreadCtaUrl, type TransformKind, type TransformOptions } from './transformPrompt'
 
 export type { TransformKind, TransformOptions }
@@ -158,7 +159,37 @@ export async function generateTransform(
   const text = guarded.text
 
   if (kind === 'PODCAST_SCRIPT') {
-    const script = parsePodcastScript(text, title, article.slice(0, 600))
+    const excerpt = article.slice(0, 600)
+    const minSeconds = options.podcastMinSeconds ?? podcastMinSeconds()
+    let script = tryParsePodcastScript(text, title, excerpt)
+    let expanded = false
+    // One expansion retry when the model returned something unusable or too short.
+    if (!script || lintPodcastScript(JSON.stringify(script), { minSeconds }).length > 0) {
+      expanded = true
+      const shortNote = script
+        ? `Önceki çıktı yaklaşık ${measurePodcastSpeech(JSON.stringify(script))?.seconds ?? 0} sn konuşma içeriyordu.`
+        : 'Önceki çıktı geçerli JSON değildi.'
+      const retry = await llm.chat.completions.create({
+        model,
+        messages: [
+          { role: 'system', content: built.system },
+          { role: 'user', content: built.user },
+          { role: 'assistant', content: text.slice(0, 6000) },
+          {
+            role: 'user',
+            content: `${shortNote} Hedef en az ${minSeconds} sn (en az ${podcastMinWords(minSeconds)} kelime) konuşma metni. Aynı JSON şemasıyla, en az 3 bölüm ve her bölümde ayrıntılı konuşma cümleleriyle baştan yaz. Yalnızca JSON.`,
+          },
+        ],
+        temperature: 0.7,
+      })
+      const retryText = guardDraftOutput(retry.choices[0]?.message?.content?.trim() || '').text
+      const retried = tryParsePodcastScript(retryText, title, excerpt)
+      if (retried) script = retried
+    }
+    // Still nothing usable: keep the stub so the pipeline continues, but say so loudly —
+    // the quality gate then holds it in review with the reason shown.
+    const scriptFallback = !script
+    if (!script) script = fallbackPodcastScript(title, excerpt)
     return {
       title: epTotal > 1 ? `Podcast ${epIndex}/${epTotal}: ${title}` : `Podcast: ${title}`,
       content: JSON.stringify(script, null, 2),
@@ -166,6 +197,8 @@ export async function generateTransform(
         model,
         provider,
         mock: false,
+        ...(expanded ? { podcastRetried: true } : {}),
+        ...(scriptFallback ? { scriptFallback: true } : {}),
         durationMin: script.durationMin,
         segmentCount: script.segments.length,
         episodeIndex: epIndex,
