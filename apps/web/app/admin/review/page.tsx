@@ -237,6 +237,13 @@ export default function ReviewPage() {
   const [sources, setSources] = useState<{ id: string; title: string }[]>([])
   const [msg, setMsg] = useState('')
   const [showAll, setShowAll] = useState(false)
+  /** Global IN_REVIEW counts from /api/content (same source as /api/workflow). */
+  const [serverCounts, setServerCounts] = useState<{
+    clean: number
+    fault: number
+    linkedin: number
+    total: number
+  } | null>(null)
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('ALL')
   const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>('ALL')
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -273,14 +280,15 @@ export default function ReviewPage() {
   )
 
   const counts = useMemo(() => {
-    const pending = cleanPendingItems.length
-    const fault = faultItems.length
+    const useServer = !showAll && serverCounts !== null
+    const pending = useServer ? serverCounts.clean : cleanPendingItems.length
+    const fault = useServer ? serverCounts.fault : faultItems.length
     const approved = items.filter((i) => i.status === 'APPROVED' || i.status === 'PUBLISHED').length
     const rejected = items.filter((i) => i.status === 'REJECTED').length
-    const linkedin = items.filter((i) => itemPlatform(i) === 'LINKEDIN').length
+    const linkedin = useServer ? serverCounts.linkedin : items.filter((i) => itemPlatform(i) === 'LINKEDIN').length
     const pendingVideos = cleanPendingItems.filter((i) => VIDEO_FAULT_TYPES.has(i.contentType)).length
     return { pending, fault, approved, rejected, linkedin, pendingVideos }
-  }, [items, cleanPendingItems, faultItems])
+  }, [items, cleanPendingItems, faultItems, serverCounts, showAll])
 
   const visibleItems = useMemo(() => {
     let filtered = showAll ? items : items.filter((i) => i.status === 'IN_REVIEW')
@@ -346,15 +354,18 @@ export default function ReviewPage() {
     const data = await cRes.json()
     const all: Item[] = data.items || []
     setItems(all)
+    const srv = (data.counts ?? null) as typeof serverCounts
+    setServerCounts(srv)
     if (sRes.ok) {
       const sData = await sRes.json()
       setSources((sData.sources || []).map((s: { id: string; title: string }) => ({ id: s.id, title: s.title })))
     }
-    const pending = all.filter((i) => i.status === 'IN_REVIEW' && !readReviewFault(i.metadata).fault).length
-    const fault = all.filter((i) => i.status === 'IN_REVIEW' && readReviewFault(i.metadata).fault).length
+    const useServer = !showAll && srv !== null
+    const pending = useServer ? srv.clean : all.filter((i) => i.status === 'IN_REVIEW' && !readReviewFault(i.metadata).fault).length
+    const fault = useServer ? srv.fault : all.filter((i) => i.status === 'IN_REVIEW' && readReviewFault(i.metadata).fault).length
     const approved = all.filter((i) => i.status === 'APPROVED' || i.status === 'PUBLISHED').length
     const rejected = all.filter((i) => i.status === 'REJECTED').length
-    const linkedin = all.filter((i) => itemPlatform(i) === 'LINKEDIN').length
+    const linkedin = useServer ? srv.linkedin : all.filter((i) => itemPlatform(i) === 'LINKEDIN').length
     const segNote = segmentFilter !== 'ALL' ? ` · segment ${SEGMENT_LABELS[segmentFilter]}` : ''
     if (!all.length) {
       setMsg(
