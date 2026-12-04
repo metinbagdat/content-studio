@@ -75,7 +75,7 @@ export function configureFfmpeg(): void {
     ffmpeg.setFfmpegPath(ffmpegPath)
   } else {
     console.warn(
-      '[ffmpegPaths] ffmpeg not found — npm i ffmpeg-static or set FFMPEG_PATH. cwd=',
+      '[ffmpegPaths] ffmpeg not found — run `npm run ffmpeg:ensure` (or set FFMPEG_PATH). cwd=',
       process.cwd(),
       'root=',
       resolveRepoRoot(),

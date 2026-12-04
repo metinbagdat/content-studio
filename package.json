@@ -32,6 +32,7 @@
     "env:parity": "tsx --env-file=.env scripts/print-db-fingerprint.ts",
     "prod:social": "node scripts/prod-social-drain.mjs",
     "ops:daily": "node scripts/ops-daily.mjs",
+    "ffmpeg:ensure": "node scripts/ensure-ffmpeg.mjs",
     "wp:webhook-smoke": "node scripts/wp-webhook-smoke.mjs",
     "hub:publish": "tsx --env-file=.env scripts/publish-hub-article.ts",
     "gsc:fix-404": "tsx --env-file=.env scripts/fix-gsc-404-redirects.mjs",

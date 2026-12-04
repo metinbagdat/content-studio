@@ -1,0 +1,91 @@
+/**
+ * Local one-shot: generate missing podcast MP3s for prod (APPROVED / IN_REVIEW / PUBLISHED
+ * PODCAST_SCRIPT with no COMPLETED audio). Vercel often fails these (timeout / no ffmpeg).
+ *
+ * Prefer the wrapper — it checks ffmpeg and keeps CS_ALLOW in the child process only:
+ *   npm run ops:daily -- audio
+ *   npm run ops:daily -- audio -- --limit=5
+ *   npm run ops:daily -- audio -- --dry-run
+ *
+ * Direct (needs .env.prod.pull via `npx vercel env pull .env.prod.pull --environment=production`):
+ *   node --env-file=.env.prod.pull --import tsx scripts/prod-audio-drain.ts --limit=3
+ *
+ * Requires CS_ALLOW_SUPABASE_WORKER=1 (set below). Safe to re-run: only rows with no COMPLETED audio.
+ */
+process.env.CS_ALLOW_SUPABASE_WORKER = '1'
+// Local drain: static RW token must win over store OIDC (dev env often not linked).
+if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
+  delete process.env.BLOB_STORE_ID
+  delete process.env.VERCEL_OIDC_TOKEN
+}
+
+import { prisma } from '../lib/prisma'
+import { generatePodcastAudio } from '../lib/media/generatePodcast'
+import { clearReviewFault } from '../lib/review/fault'
+
+function arg(name: string, fallback?: string): string | undefined {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`))
+  return hit ? hit.slice(name.length + 3) : fallback
+}
+
+async function main() {
+  const limit = Math.max(1, Number(arg('limit', '20')) || 20)
+  const dryRun = process.argv.includes('--dry-run')
+
+  if (!process.env.DATABASE_URL || /localhost:5434/.test(process.env.DATABASE_URL)) {
+    throw new Error('Use prod DATABASE_URL (.env.prod.pull). Refusing localhost Docker for this drain.')
+  }
+
+  const rows = await prisma.derivedContent.findMany({
+    where: {
+      contentType: 'PODCAST_SCRIPT',
+      status: { in: ['APPROVED', 'IN_REVIEW', 'PUBLISHED'] },
+    },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      mediaFiles: {
+        where: { mediaType: 'AUDIO' },
+        select: { processingStatus: true },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 300,
+  })
+
+  const pending = rows.filter((r) => !r.mediaFiles.some((m) => m.processingStatus === 'COMPLETED'))
+  const batch = pending.slice(0, limit)
+  console.log(`podcast scripts=${rows.length} audioMissing=${pending.length} willProcess=${dryRun ? 0 : batch.length}`)
+
+  if (dryRun) {
+    for (const r of batch) console.log(`  - ${r.id.slice(0, 8)}… [${r.status}] ${r.title.slice(0, 60)}`)
+    return
+  }
+
+  let ok = 0
+  let fail = 0
+  for (const row of batch) {
+    console.log(`[${ok + fail + 1}/${batch.length}] ${row.id.slice(0, 8)}… ${row.title.slice(0, 50)}`)
+    try {
+      // force: no COMPLETED audio exists for these rows, so a fresh render is always right
+      // (also retries rows stuck on a FAILED media record).
+      const result = await generatePodcastAudio(row.id, { force: true })
+      await clearReviewFault(row.id)
+      console.log(`  ok ${result.durationSec ?? '?'}s jingles=${result.hasJingles ?? false}`)
+      ok += 1
+    } catch (err) {
+      fail += 1
+      console.error('  FAIL', err instanceof Error ? err.message : String(err))
+    }
+  }
+  console.log(JSON.stringify({ ok, fail, remainingHint: pending.length - ok }))
+  if (fail > 0) process.exitCode = 1
+}
+
+main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(() => prisma.$disconnect())
