@@ -10,6 +10,15 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-04 — podcast kalite kapısı (sistematik çözüm 1/4)
+
+- Prod ölçüm: 72 podcast'in 69'u < 2 dk (prompt 8–10 dk ister); çoğu ~48 sn'lik yedek metin. `PODCAST_SCRIPT` alt sınırı yalnız 80 karakterdi.
+- `lib/quality/podcastLint.ts` (`lintPodcastScript`, saf): JSON değil / < `PODCAST_MIN_SECONDS` (varsayılan 480 sn) / < 3 bölüm / `Outline:`-ok kalıntısı → ceza. `lintDraft` PODCAST_SCRIPT için çağırır; mevcut `stampDraftQuality` skoru + review sayfasındaki "Skor / incelemeye alındı" nedenleri otomatik gösterir. Kasıtlı olarak `parsePodcastScript` kullanmaz (yedek metin sorunu gizlerdi).
+- Sıradaki (onay bekliyor): 2) girdi uygunluğu + yineleme elemesi (Reels taslağından podcast üretme), 3) mevcut 69 kısa podcast için tek seferlik arıya al + yeniden üret, 4) `ops:daily -- health` raporu.
+- Yerelde `vite` yok → `npm test` başlamıyor; kurallar `tsx` ile elle doğrulandı, CI testi çalıştırır.
+
+---
+
 ## 2026-12-04 — yerel Arı video + podcast MP3 tek komut
 
 - Kök neden: yerelde `node_modules/ffmpeg-static/ffmpeg.exe` yoktu (paketin kendi indirme adımı sessizce atlanmış). Prod Vercel video/MP3'te timeout/ffmpeg yüzünden Arı'ya düşer; çözüm yerel one-shot.

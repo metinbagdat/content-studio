@@ -1,3 +1,5 @@
+import { lintPodcastScript } from './podcastLint'
+
 export type ContentLintKind = 'title' | 'body' | 'structure' | 'language'
 
 export type ContentLintIssue = {
@@ -239,6 +241,9 @@ export function lintDraft(input: { title: string; content: string; contentType: 
   }
   if (title && content && title === content) {
     findings.push({ penalty: 15, reason: 'Başlık ile içerik aynı' })
+  }
+  if (input.contentType === 'PODCAST_SCRIPT') {
+    findings.push(...lintPodcastScript(content))
   }
   return findings
 }
