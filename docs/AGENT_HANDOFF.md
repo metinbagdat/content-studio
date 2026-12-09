@@ -10,6 +10,14 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-09 — podcast regenerate kuyruğu (otomatik)
+
+- `npm run ops:daily -- queue -- --limit=4 --max-hours=12`: regenerate → kapıyı geçenleri Edge TTS ile seslendir → Groq TPD’de `parseGroqRetryMs` kadar uyu → devam. OpenAI yok.
+- `regenerateAttempts≥3` olan satırlar atlanır (sonsuz döngü yok). Tekrar kopyalar ve kaynak <500 atlanır.
+- `lib/quality/groqRetry.ts` saf. Parent spawn timeout = max-hours+1.
+
+---
+
 ## 2026-12-09 — LLM regenerate (seçenek 2) + Groq→OpenAI failover
 
 - `--regenerate` artık APPROVED/PUBLISHED kapı-altı satırları da işler (yalnız IN_REVIEW değil); soft kaynak tabanı 500 karakter; tekrar kopyaları atlar; `previousContent` + `needsReVoice`.
