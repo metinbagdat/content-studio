@@ -60,7 +60,14 @@ async function loadRows() {
   })
 }
 
-function pickCandidates(rows: Row[], failingIds: Set<string>, dupIds: Set<string>, limit: number) {
+function pickCandidates(
+  rows: Row[],
+  failingIds: Set<string>,
+  dupIds: Set<string>,
+  limit: number,
+  opts: { logSkips?: boolean } = {},
+) {
+  const logSkips = opts.logSkips !== false
   const ordered = rows
     .filter((r) => failingIds.has(r.id) && !dupIds.has(r.id))
     .sort(
@@ -78,13 +85,13 @@ function pickCandidates(rows: Row[], failingIds: Set<string>, dupIds: Set<string
     const attempts = Number(meta.regenerateAttempts) || 0
     if (attempts >= MAX_REGEN_ATTEMPTS) {
       skipped += 1
-      console.log(`  atla ${r.id.slice(0, 8)}… — regenerateAttempts=${attempts} (üst sınır ${MAX_REGEN_ATTEMPTS})`)
+      if (logSkips) console.log(`  atla ${r.id.slice(0, 8)}… — regenerateAttempts=${attempts} (üst sınır ${MAX_REGEN_ATTEMPTS})`)
       continue
     }
     const e = podcastSourceEligibilityForRepair(r.source?.content ?? '')
     if (!e.ok) {
       skipped += 1
-      console.log(`  atla ${r.id.slice(0, 8)}… — ${e.reason}`)
+      if (logSkips) console.log(`  atla ${r.id.slice(0, 8)}… — ${e.reason}`)
       continue
     }
     candidates.push(r)
@@ -252,7 +259,7 @@ async function runQueue(opts: { limit: number; maxHours: number }) {
       totalVoiced += voiced.ok
     }
 
-    const { candidates } = pickCandidates(rows, failingIds, dupIds, opts.limit)
+    const { candidates } = pickCandidates(rows, failingIds, dupIds, opts.limit, { logSkips: false })
     if (!candidates.length) {
       emptyRounds += 1
       console.log(`[queue] uygun aday yok (tur ${emptyRounds})`)
