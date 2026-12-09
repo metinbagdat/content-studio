@@ -1,6 +1,6 @@
 import { ContentType } from '@prisma/client'
 import { brandCta } from '@content-studio/core/auth'
-import { resolveLlm } from './llmClient'
+import { chatCompletionWithFailover, resolveLlm } from './llmClient'
 import { captionMetadataWithImage } from '../social/brandImage'
 import { fallbackPodcastScript, tryParsePodcastScript } from '../media/podcastSchema'
 import { guardDraftOutput } from '../quality/draftOutputGuard'
@@ -139,52 +139,67 @@ export async function generateTransform(
   }
 
   const built = buildTransformMessages(kind, title, article, options)
-  const res = await llm.chat.completions.create({
-    model,
+  const primary = { client: llm, provider, model }
+  const first = await chatCompletionWithFailover(primary, {
     messages: [
       { role: 'system', content: built.system },
       { role: 'user', content: built.user },
     ],
     temperature: 0.7,
+    // Groq free tier ~8k TPM; keep the first podcast call modest so expand rounds still fit.
+    ...(kind === 'PODCAST_SCRIPT' ? { max_tokens: 4000 } : {}),
   })
+  let usedProvider = first.provider
+  let usedModel = first.model
 
-  const guarded = guardDraftOutput(res.choices[0]?.message?.content?.trim() || '')
+  const guarded = guardDraftOutput(first.completion.choices[0]?.message?.content?.trim() || '')
   if (!guarded.ok) {
     return {
       title: `${kind}: ${title}`,
       content: guarded.text,
-      metadata: { model, provider, mock: false, guarded: true },
+      metadata: { model: usedModel, provider: usedProvider, mock: false, guarded: true },
     }
   }
   const text = guarded.text
 
   if (kind === 'PODCAST_SCRIPT') {
-    const excerpt = article.slice(0, 600)
+    const excerpt = article.slice(0, 4000)
     const minSeconds = options.podcastMinSeconds ?? podcastMinSeconds()
+    const minWords = podcastMinWords(minSeconds)
     let script = tryParsePodcastScript(text, title, excerpt)
-    let expanded = false
-    // One expansion retry when the model returned something unusable or too short.
-    if (!script || lintPodcastScript(JSON.stringify(script), { minSeconds }).length > 0) {
-      expanded = true
+    let lastRaw = text
+    let expandRounds = 0
+    // Expand until the duration gate passes (or we exhaust rounds). Keep each request under
+    // Groq free-tier TPM (~8k): short prior draft + 4k completion, not the full history.
+    const maxExpand = 3
+    while (
+      expandRounds < maxExpand &&
+      (!script || lintPodcastScript(JSON.stringify(script), { minSeconds }).some((f) => f.penalty >= 35))
+    ) {
+      expandRounds += 1
+      const secondsNow = script ? measurePodcastSpeech(JSON.stringify(script))?.seconds ?? 0 : 0
       const shortNote = script
-        ? `Önceki çıktı yaklaşık ${measurePodcastSpeech(JSON.stringify(script))?.seconds ?? 0} sn konuşma içeriyordu.`
+        ? `Önceki çıktı yaklaşık ${secondsNow} sn (~${Math.round(secondsNow / 60)} dk) — hedef ${minSeconds} sn.`
         : 'Önceki çıktı geçerli JSON değildi.'
-      const retry = await llm.chat.completions.create({
-        model,
+      const retry = await chatCompletionWithFailover(primary, {
         messages: [
           { role: 'system', content: built.system },
-          { role: 'user', content: built.user },
-          { role: 'assistant', content: text.slice(0, 6000) },
+          { role: 'user', content: built.user.slice(0, 3500) },
+          { role: 'assistant', content: lastRaw.slice(0, 2500) },
           {
             role: 'user',
-            content: `${shortNote} Hedef en az ${minSeconds} sn (en az ${podcastMinWords(minSeconds)} kelime) konuşma metni. Aynı JSON şemasıyla, en az 3 bölüm ve her bölümde ayrıntılı konuşma cümleleriyle baştan yaz. Yalnızca JSON.`,
+            content: `${shortNote} Baştan yaz: en az ${minWords} kelime konuşma (welcome+segments+takeaways+cta). Her segment çok paragraflı olsun; örnek, adım, yanlış/düzeltme ekle. Outline/URL/madde yok. Yalnızca JSON.`,
           },
         ],
-        temperature: 0.7,
+        temperature: 0.6,
+        max_tokens: 4000,
       })
-      const retryText = guardDraftOutput(retry.choices[0]?.message?.content?.trim() || '').text
-      const retried = tryParsePodcastScript(retryText, title, excerpt)
+      usedProvider = retry.provider
+      usedModel = retry.model
+      lastRaw = guardDraftOutput(retry.completion.choices[0]?.message?.content?.trim() || '').text
+      const retried = tryParsePodcastScript(lastRaw, title, excerpt)
       if (retried) script = retried
+      if (expandRounds < maxExpand && usedProvider === 'groq') await new Promise((r) => setTimeout(r, 12_000))
     }
     // Still nothing usable: keep the stub so the pipeline continues, but say so loudly —
     // the quality gate then holds it in review with the reason shown.
@@ -194,10 +209,10 @@ export async function generateTransform(
       title: epTotal > 1 ? `Podcast ${epIndex}/${epTotal}: ${title}` : `Podcast: ${title}`,
       content: JSON.stringify(script, null, 2),
       metadata: {
-        model,
-        provider,
+        model: usedModel,
+        provider: usedProvider,
         mock: false,
-        ...(expanded ? { podcastRetried: true } : {}),
+        ...(expandRounds > 0 ? { podcastRetried: true, podcastExpandRounds: expandRounds } : {}),
         ...(scriptFallback ? { scriptFallback: true } : {}),
         durationMin: script.durationMin,
         segmentCount: script.segments.length,
@@ -211,8 +226,8 @@ export async function generateTransform(
 
   const metadata =
     kind === 'SOCIAL_CAPTION'
-      ? captionMetadataWithImage({ model, provider, mock: false })
-      : { model, provider, mock: false }
+      ? captionMetadataWithImage({ model: usedModel, provider: usedProvider, mock: false })
+      : { model: usedModel, provider: usedProvider, mock: false }
   return {
     // BLOG_POST titles go to WordPress verbatim (title + slug) — no internal kind label.
     title: kind === 'BLOG_POST' ? title : `${kind}: ${title}`,

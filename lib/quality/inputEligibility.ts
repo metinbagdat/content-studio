@@ -25,3 +25,21 @@ export function podcastSourceEligibility(source: string): Eligibility {
   }
   return { ok: true }
 }
+
+/**
+ * Soft floor for repairing already-produced short podcasts with the LLM.
+ * New pipelines still use podcastSourceEligibility; triage --regenerate uses this.
+ */
+export function podcastSourceEligibilityForRepair(source: string): Eligibility {
+  const text = (source || '').trim()
+  // Below ~500 chars the model invents most of an 8-min script; skip those for repair.
+  const min = 500
+  if (text.length < min) {
+    return { ok: false, reason: `kaynak çok kısa (${text.length} < ${min} karakter) — LLM ile dürüstçe 8 dk doldurulamaz` }
+  }
+  // Pure short-video briefs stay rejected even for repair (no article to expand).
+  if (BRIEF_MARKERS.test(text) && text.length < podcastMinSourceChars()) {
+    return { ok: false, reason: 'kaynak makale değil, kısa video/Reels taslağı (Outline/Hook)' }
+  }
+  return { ok: true }
+}
