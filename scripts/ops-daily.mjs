@@ -14,7 +14,9 @@
  *   npm run ops:daily -- media-status
  *   npm run ops:daily -- health             (podcast kalite raporu, salt-okunur)
  *   npm run ops:daily -- triage -- --apply  (kapıyı geçemeyen IN_REVIEW → Arı, tekrarlar → REJECTED)
- *   npm run ops:daily -- triage -- --regenerate --limit=3   (LLM ile yeniden üret; token harcar)
+ *   npm run ops:daily -- triage -- --regenerate --limit=3   (LLM ile yeniden üret; Groq)
+ *   npm run ops:daily -- queue                               (otomatik: regenerate → ses → TPD bekle → devam)
+ *   npm run ops:daily -- queue -- --limit=4 --max-hours=12
  *
  * Env:
  *   ADMIN_API_KEY  — Vercel production admin key (status/social/media)
@@ -49,6 +51,8 @@ Sıra:
                    (Blob URL hazır long-form)
   4b) Kalite       npm run ops:daily -- health      (kapı kararı + kısa/tekrarlı podcast raporu)
                    npm run ops:daily -- triage -- --apply | --regenerate --limit=3
+                   npm run ops:daily -- queue -- --limit=4 --max-hours=12
+                   (Groq kotası bitince bekler, seslendiri, sırayla devam — OpenAI yok)
   5) Pinterest     Trial Standard onayına kadar production Pin yok
 
 Kurallar:
@@ -134,20 +138,24 @@ function prodDrainEnv() {
 }
 
 /** One local drain script as a child process (ffmpeg self-heals first). Returns its exit code. */
-function runLocalDrain(label, script, args, { needsFfmpeg = true } = {}) {
+function runLocalDrain(label, script, args, { needsFfmpeg = true, timeoutMs } = {}) {
   if (needsFfmpeg && !ensureFfmpeg()) {
     console.error(`[ops:daily ${label}] ffmpeg yok — durduruldu`)
     return 1
   }
   const env = prodDrainEnv()
   console.log(`[ops:daily ${label}] CS_ALLOW=1 only in child; Blob OIDC cleared when RW token set`)
+  const timeout =
+    typeof timeoutMs === 'number'
+      ? timeoutMs
+      : Number(process.env.OPS_DRAIN_STEP_TIMEOUT_MIN || 60) * 60_000
   const r = spawnSync('npx', ['tsx', '--env-file=.env', script, ...args], {
     cwd: root,
     env,
     stdio: 'inherit',
     shell: true,
-    // Safety net: a stuck step must not block the whole drain forever.
-    timeout: Number(process.env.OPS_DRAIN_STEP_TIMEOUT_MIN || 60) * 60_000,
+    // Safety net: a stuck step must not block the whole drain forever (queue overrides).
+    timeout,
   })
   if (r.error?.code === 'ETIMEDOUT') console.error(`[ops:daily ${label}] zaman aşımı — adım sonlandırıldı`)
   return r.status ?? 1
@@ -285,6 +293,21 @@ async function main() {
     const code = runLocalDrain(cmd, 'scripts/prod-podcast-health.ts', args, { needsFfmpeg: false })
     if (code !== 0) process.exit(code)
     console.log(`[ops:daily ${cmd}] done — parent CS_ALLOW untouched`)
+    return
+  }
+
+  if (cmd === 'queue') {
+    // Auto: regenerate batches → Edge TTS for passers → sleep on Groq TPD → continue.
+    const maxH = Number((passthrough.find((a) => a.startsWith('--max-hours=')) || '--max-hours=12').split('=')[1]) || 12
+    const args = ['--queue', ...passthrough]
+    if (!args.some((a) => a.startsWith('--limit='))) args.push('--limit=4')
+    if (!args.some((a) => a.startsWith('--max-hours='))) args.push(`--max-hours=${maxH}`)
+    const code = runLocalDrain('queue', 'scripts/prod-podcast-health.ts', args, {
+      needsFfmpeg: true, // re-voice uses ffmpeg/jingles
+      timeoutMs: (maxH + 1) * 3_600_000,
+    })
+    if (code !== 0) process.exit(code)
+    console.log('[ops:daily queue] done — parent CS_ALLOW untouched')
     return
   }
 
