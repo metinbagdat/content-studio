@@ -10,6 +10,14 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-09 — LLM regenerate (seçenek 2) + Groq→OpenAI failover
+
+- `--regenerate` artık APPROVED/PUBLISHED kapı-altı satırları da işler (yalnız IN_REVIEW değil); soft kaynak tabanı 500 karakter; tekrar kopyaları atlar; `previousContent` + `needsReVoice`.
+- `chatCompletionWithFailover`: Groq 429/TPD/TPM → OpenAI. **Prod `.env` içinde `OPENAI_API_KEY=""`** — failover çalışmaz; Groq free TPD 200k bitince durur.
+- Bugün: ücretsiz rebuild 11 + LLM regenerate ~5 kapı geçti ve seslendirildi → health `ok=16`. Kalan ~58 kısa; bir kısmı kaynak <500 (LLM ile dürüstçe doldurulamaz). Devam için: OpenAI anahtarı veya Groq kotası yenilenmesi + `npm run ops:daily -- triage -- --regenerate --limit=8` sonra `audio`.
+
+---
+
 ## 2026-12-04 — podcast kalite sistemi (2–4/4) + kendi kendine ayarlanan kapı
 
 - **Otomatik kapı** (`lib/quality/adaptiveGate.ts` saf, `podcastCalibration.ts` DB+10 dk cache): inceleme kararlarından (APPROVED/PUBLISHED = kabul, REJECTED = ret) en iyi kesim noktasını (dengeli doğruluk) öğrenir; sert sınırlar [180, 600] sn, hedef 480. Her sınıftan < 8 örnek ya da ayrım < 0.65 ise varsayılana düşer. `PODCAST_MIN_SECONDS` verilirse sabit (öğrenme kapalı). Prod'da bugün: onay 71 / red 0 → varsayılan 480 (kasıtlı: yalnız onaylardan öğrenmez).

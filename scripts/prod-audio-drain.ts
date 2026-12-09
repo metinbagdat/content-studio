@@ -48,6 +48,7 @@ async function main() {
       title: true,
       status: true,
       content: true,
+      metadata: true,
       mediaFiles: {
         where: { mediaType: 'AUDIO' },
         select: { processingStatus: true },
@@ -57,7 +58,12 @@ async function main() {
     take: 300,
   })
 
-  const missing = rows.filter((r) => !r.mediaFiles.some((m) => m.processingStatus === 'COMPLETED'))
+  // Missing audio, or audio made from an older script (metadata.needsReVoice from triage --regenerate).
+  const needsVoice = (r: (typeof rows)[number]) =>
+    (r.metadata as Record<string, unknown> | null)?.needsReVoice === true
+  const missing = rows.filter(
+    (r) => !r.mediaFiles.some((m) => m.processingStatus === 'COMPLETED') || needsVoice(r),
+  )
   // Quality gate: don't voice stubs / non-JSON scripts (see lib/quality/podcastLint.ts).
   const gate = await resolvePodcastGate()
   const pending = missing.filter((r) => blockingPodcastFindings(r.content, { minSeconds: gate.value }).length === 0)
@@ -82,6 +88,11 @@ async function main() {
       // (also retries rows stuck on a FAILED media record).
       const result = await generatePodcastAudio(row.id, { force: true })
       await clearReviewFault(row.id)
+      if (needsVoice(row)) {
+        const meta = { ...((row.metadata as Record<string, unknown>) ?? {}) }
+        delete meta.needsReVoice
+        await prisma.derivedContent.update({ where: { id: row.id }, data: { metadata: meta as never } })
+      }
       console.log(`  ok ${result.durationSec ?? '?'}s jingles=${result.hasJingles ?? false}`)
       ok += 1
     } catch (err) {
