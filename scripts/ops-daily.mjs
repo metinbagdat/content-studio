@@ -14,7 +14,9 @@
  *   npm run ops:daily -- media-status
  *   npm run ops:daily -- health             (podcast kalite raporu, salt-okunur)
  *   npm run ops:daily -- triage -- --apply  (kapıyı geçemeyen IN_REVIEW → Arı, tekrarlar → REJECTED)
- *   npm run ops:daily -- triage -- --regenerate --limit=3   (LLM ile yeniden üret; token harcar)
+ *   npm run ops:daily -- triage -- --regenerate --limit=3   (LLM ile yeniden üret; Groq)
+ *   npm run ops:daily -- queue                               (otomatik: regenerate → ses → TPD bekle → devam)
+ *   npm run ops:daily -- queue -- --limit=4 --max-hours=12
  *
  * Env:
  *   ADMIN_API_KEY  — Vercel production admin key (status/social/media)
@@ -29,8 +31,28 @@ import { resolve } from 'node:path'
 import { ensureFfmpeg } from './ensure-ffmpeg.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const key = process.env.ADMIN_API_KEY || ''
-const base = process.env.PROD_URL || 'https://studio.egitim.today'
+
+function readEnvFile(name) {
+  const p = resolve(root, name)
+  if (!existsSync(p)) return {}
+  const out = {}
+  for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
+    if (!line || line.trim().startsWith('#')) continue
+    const i = line.indexOf('=')
+    if (i < 0) continue
+    const k = line.slice(0, i).trim()
+    let v = line.slice(i + 1).trim()
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1)
+    }
+    if (v && !/SENSITIVE/i.test(v)) out[k] = v
+  }
+  return out
+}
+
+const localEnvEarly = readEnvFile('.env')
+const key = process.env.ADMIN_API_KEY || localEnvEarly.ADMIN_API_KEY || ''
+const base = process.env.PROD_URL || localEnvEarly.PROD_URL || 'https://studio.egitim.today'
 const cmd = process.argv[2] || 'help'
 const passthrough = process.argv.slice(3)
 
@@ -49,6 +71,8 @@ Sıra:
                    (Blob URL hazır long-form)
   4b) Kalite       npm run ops:daily -- health      (kapı kararı + kısa/tekrarlı podcast raporu)
                    npm run ops:daily -- triage -- --apply | --regenerate --limit=3
+                   npm run ops:daily -- queue -- --limit=4 --max-hours=12
+                   (Groq kotası bitince bekler, seslendiri, sırayla devam — OpenAI yok)
   5) Pinterest     Trial Standard onayına kadar production Pin yok
 
 Kurallar:
@@ -56,13 +80,13 @@ Kurallar:
   · npm run worker:loop + Supabase → YAPMA (Hobby egress)
   · Video one-shot bitince parent shell’de CS_ALLOW bırakılmaz
 
-Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video | audio | drain
+Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video | audio | drain | health | triage | queue
 `)
 }
 
 async function api(path, { method = 'GET', body } = {}) {
   if (!key) {
-    console.error('ADMIN_API_KEY gerekli (Vercel Production admin key)')
+    console.error('ADMIN_API_KEY gerekli (.env veya Vercel Production admin key)')
     process.exit(1)
   }
   const res = await fetch(`${base}${path}`, {
@@ -84,22 +108,14 @@ async function api(path, { method = 'GET', body } = {}) {
   return json
 }
 
-function readEnvFile(name) {
-  const p = resolve(root, name)
-  if (!existsSync(p)) return {}
-  const out = {}
-  for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
-    if (!line || line.trim().startsWith('#')) continue
-    const i = line.indexOf('=')
-    if (i < 0) continue
-    const k = line.slice(0, i).trim()
-    let v = line.slice(i + 1).trim()
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-      v = v.slice(1, -1)
-    }
-    out[k] = v
+/** Best-effort API — logs and returns null on timeout/5xx so social can continue. */
+async function apiSoft(path, opts = {}) {
+  try {
+    return await api(path, opts)
+  } catch (err) {
+    console.error(`[ops:daily] ${path} atlandı:`, err instanceof Error ? err.message.slice(0, 200) : err)
+    return null
   }
-  return out
 }
 
 /** Prod DB + Blob env for a local one-shot drain. CS_ALLOW lives only in the child env. */
@@ -112,7 +128,14 @@ function prodDrainEnv() {
     fromEnv && !/localhost:5434/i.test(fromEnv) && !/SENSITIVE/i.test(fromEnv)
       ? fromEnv
       : prodPull.DATABASE_URL || ''
-  const blob = process.env.BLOB_READ_WRITE_TOKEN || localEnv.BLOB_READ_WRITE_TOKEN || ''
+  // vercel env pull may write BLOB_READ_WRITE_TOKEN=[SENSITIVE]; never use that.
+  const blobRaw =
+    process.env.BLOB_READ_WRITE_TOKEN || localEnv.BLOB_READ_WRITE_TOKEN || prodPull.BLOB_READ_WRITE_TOKEN || ''
+  const blob = /SENSITIVE/i.test(blobRaw) ? localEnv.BLOB_READ_WRITE_TOKEN || '' : blobRaw
+  if (!blob) {
+    console.error('BLOB_READ_WRITE_TOKEN gerekli (.env). vercel env pull placeholder ([SENSITIVE]) kullanılmaz.')
+    process.exit(1)
+  }
 
   if (!databaseUrl || /localhost:5434/i.test(databaseUrl) || /SENSITIVE/i.test(databaseUrl)) {
     console.error(
@@ -134,20 +157,24 @@ function prodDrainEnv() {
 }
 
 /** One local drain script as a child process (ffmpeg self-heals first). Returns its exit code. */
-function runLocalDrain(label, script, args, { needsFfmpeg = true } = {}) {
+function runLocalDrain(label, script, args, { needsFfmpeg = true, timeoutMs } = {}) {
   if (needsFfmpeg && !ensureFfmpeg()) {
     console.error(`[ops:daily ${label}] ffmpeg yok — durduruldu`)
     return 1
   }
   const env = prodDrainEnv()
   console.log(`[ops:daily ${label}] CS_ALLOW=1 only in child; Blob OIDC cleared when RW token set`)
+  const timeout =
+    typeof timeoutMs === 'number'
+      ? timeoutMs
+      : Number(process.env.OPS_DRAIN_STEP_TIMEOUT_MIN || 60) * 60_000
   const r = spawnSync('npx', ['tsx', '--env-file=.env', script, ...args], {
     cwd: root,
     env,
     stdio: 'inherit',
     shell: true,
-    // Safety net: a stuck step must not block the whole drain forever.
-    timeout: Number(process.env.OPS_DRAIN_STEP_TIMEOUT_MIN || 60) * 60_000,
+    // Safety net: a stuck step must not block the whole drain forever (queue overrides).
+    timeout,
   })
   if (r.error?.code === 'ETIMEDOUT') console.error(`[ops:daily ${label}] zaman aşımı — adım sonlandırıldı`)
   return r.status ?? 1
@@ -207,20 +234,17 @@ async function main() {
   }
 
   if (cmd === 'social') {
+    // sync-drafts often hits Vercel Hobby FUNCTION_INVOCATION_TIMEOUT — soft-fail and continue bulk.
     console.log('[ops:daily social] sync-drafts…')
-    console.log(JSON.stringify(await api('/api/social', { method: 'POST', body: { action: 'sync-drafts' } }), null, 2))
+    const sync = await apiSoft('/api/social', { method: 'POST', body: { action: 'sync-drafts' } })
+    if (sync) console.log(JSON.stringify(sync, null, 2))
     for (const platform of ['LINKEDIN', 'FACEBOOK']) {
       console.log(`[ops:daily social] bulk:${platform}…`)
-      console.log(
-        JSON.stringify(
-          await api('/api/social', {
-            method: 'POST',
-            body: { action: 'bulk-publish', platform, includeDryRun: false, limit: 8 },
-          }),
-          null,
-          2,
-        ),
-      )
+      const bulk = await apiSoft('/api/social', {
+        method: 'POST',
+        body: { action: 'bulk-publish', platform, includeDryRun: false, limit: 8 },
+      })
+      if (bulk) console.log(JSON.stringify(bulk, null, 2))
     }
     console.log('[ops:daily social] X/Pinterest atlandı (kredi / Trial). İstersen: social:TWITTER')
     return
@@ -285,6 +309,21 @@ async function main() {
     const code = runLocalDrain(cmd, 'scripts/prod-podcast-health.ts', args, { needsFfmpeg: false })
     if (code !== 0) process.exit(code)
     console.log(`[ops:daily ${cmd}] done — parent CS_ALLOW untouched`)
+    return
+  }
+
+  if (cmd === 'queue') {
+    // Auto: regenerate batches → Edge TTS for passers → sleep on Groq TPD → continue.
+    const maxH = Number((passthrough.find((a) => a.startsWith('--max-hours=')) || '--max-hours=12').split('=')[1]) || 12
+    const args = ['--queue', ...passthrough]
+    if (!args.some((a) => a.startsWith('--limit='))) args.push('--limit=4')
+    if (!args.some((a) => a.startsWith('--max-hours='))) args.push(`--max-hours=${maxH}`)
+    const code = runLocalDrain('queue', 'scripts/prod-podcast-health.ts', args, {
+      needsFfmpeg: true, // re-voice uses ffmpeg/jingles
+      timeoutMs: (maxH + 1) * 3_600_000,
+    })
+    if (code !== 0) process.exit(code)
+    console.log('[ops:daily queue] done — parent CS_ALLOW untouched')
     return
   }
 
