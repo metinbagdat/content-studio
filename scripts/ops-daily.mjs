@@ -31,8 +31,28 @@ import { resolve } from 'node:path'
 import { ensureFfmpeg } from './ensure-ffmpeg.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const key = process.env.ADMIN_API_KEY || ''
-const base = process.env.PROD_URL || 'https://studio.egitim.today'
+
+function readEnvFile(name) {
+  const p = resolve(root, name)
+  if (!existsSync(p)) return {}
+  const out = {}
+  for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
+    if (!line || line.trim().startsWith('#')) continue
+    const i = line.indexOf('=')
+    if (i < 0) continue
+    const k = line.slice(0, i).trim()
+    let v = line.slice(i + 1).trim()
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1)
+    }
+    if (v && !/SENSITIVE/i.test(v)) out[k] = v
+  }
+  return out
+}
+
+const localEnvEarly = readEnvFile('.env')
+const key = process.env.ADMIN_API_KEY || localEnvEarly.ADMIN_API_KEY || ''
+const base = process.env.PROD_URL || localEnvEarly.PROD_URL || 'https://studio.egitim.today'
 const cmd = process.argv[2] || 'help'
 const passthrough = process.argv.slice(3)
 
@@ -60,13 +80,13 @@ Kurallar:
   · npm run worker:loop + Supabase → YAPMA (Hobby egress)
   · Video one-shot bitince parent shell’de CS_ALLOW bırakılmaz
 
-Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video | audio | drain
+Komutlar: help | status | social | social:PLATFORM | youtube-seo | media-status | video | audio | drain | health | triage | queue
 `)
 }
 
 async function api(path, { method = 'GET', body } = {}) {
   if (!key) {
-    console.error('ADMIN_API_KEY gerekli (Vercel Production admin key)')
+    console.error('ADMIN_API_KEY gerekli (.env veya Vercel Production admin key)')
     process.exit(1)
   }
   const res = await fetch(`${base}${path}`, {
@@ -88,22 +108,14 @@ async function api(path, { method = 'GET', body } = {}) {
   return json
 }
 
-function readEnvFile(name) {
-  const p = resolve(root, name)
-  if (!existsSync(p)) return {}
-  const out = {}
-  for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
-    if (!line || line.trim().startsWith('#')) continue
-    const i = line.indexOf('=')
-    if (i < 0) continue
-    const k = line.slice(0, i).trim()
-    let v = line.slice(i + 1).trim()
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-      v = v.slice(1, -1)
-    }
-    out[k] = v
+/** Best-effort API — logs and returns null on timeout/5xx so social can continue. */
+async function apiSoft(path, opts = {}) {
+  try {
+    return await api(path, opts)
+  } catch (err) {
+    console.error(`[ops:daily] ${path} atlandı:`, err instanceof Error ? err.message.slice(0, 200) : err)
+    return null
   }
-  return out
 }
 
 /** Prod DB + Blob env for a local one-shot drain. CS_ALLOW lives only in the child env. */
@@ -116,7 +128,14 @@ function prodDrainEnv() {
     fromEnv && !/localhost:5434/i.test(fromEnv) && !/SENSITIVE/i.test(fromEnv)
       ? fromEnv
       : prodPull.DATABASE_URL || ''
-  const blob = process.env.BLOB_READ_WRITE_TOKEN || localEnv.BLOB_READ_WRITE_TOKEN || ''
+  // vercel env pull may write BLOB_READ_WRITE_TOKEN=[SENSITIVE]; never use that.
+  const blobRaw =
+    process.env.BLOB_READ_WRITE_TOKEN || localEnv.BLOB_READ_WRITE_TOKEN || prodPull.BLOB_READ_WRITE_TOKEN || ''
+  const blob = /SENSITIVE/i.test(blobRaw) ? localEnv.BLOB_READ_WRITE_TOKEN || '' : blobRaw
+  if (!blob) {
+    console.error('BLOB_READ_WRITE_TOKEN gerekli (.env). vercel env pull placeholder ([SENSITIVE]) kullanılmaz.')
+    process.exit(1)
+  }
 
   if (!databaseUrl || /localhost:5434/i.test(databaseUrl) || /SENSITIVE/i.test(databaseUrl)) {
     console.error(
@@ -215,20 +234,17 @@ async function main() {
   }
 
   if (cmd === 'social') {
+    // sync-drafts often hits Vercel Hobby FUNCTION_INVOCATION_TIMEOUT — soft-fail and continue bulk.
     console.log('[ops:daily social] sync-drafts…')
-    console.log(JSON.stringify(await api('/api/social', { method: 'POST', body: { action: 'sync-drafts' } }), null, 2))
+    const sync = await apiSoft('/api/social', { method: 'POST', body: { action: 'sync-drafts' } })
+    if (sync) console.log(JSON.stringify(sync, null, 2))
     for (const platform of ['LINKEDIN', 'FACEBOOK']) {
       console.log(`[ops:daily social] bulk:${platform}…`)
-      console.log(
-        JSON.stringify(
-          await api('/api/social', {
-            method: 'POST',
-            body: { action: 'bulk-publish', platform, includeDryRun: false, limit: 8 },
-          }),
-          null,
-          2,
-        ),
-      )
+      const bulk = await apiSoft('/api/social', {
+        method: 'POST',
+        body: { action: 'bulk-publish', platform, includeDryRun: false, limit: 8 },
+      })
+      if (bulk) console.log(JSON.stringify(bulk, null, 2))
     }
     console.log('[ops:daily social] X/Pinterest atlandı (kredi / Trial). İstersen: social:TWITTER')
     return

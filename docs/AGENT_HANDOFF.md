@@ -10,6 +10,17 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-11 — sync/ops: MP3, Arı video, Blob SENSITIVE, social soft-fail
+
+- Dashboard 2 eksik MP3 (`3cd906c8`, `d3b6a441`): kısa stub’du; Groq regenerate ~5–6 dk, kalite kapısı 480 altı → `allowLowQuality` ile seslendirildi (`needsAudioHint=0`).
+- Arı short drain: 10/10 ok (Blob). Long: ayrı parti. Kalan short ~134.
+- `.env.prod.pull` `BLOB_READ_WRITE_TOKEN=[SENSITIVE]` gerçek token’ı eziyordu → `ops-daily` artık SENSITIVE’i yok sayıyor, `.env` token kullanıyor. `--env-file=.env.prod.pull` ile Blob çağırma.
+- `ADMIN_API_KEY` `.env`’den okunuyor. `social` sync-drafts Vercel Hobby timeout’ta soft-fail; LI/FB bulk devam.
+- X: kredi/402 kullanıcıda (console.x.com). Telegram/FB hesap bağlama dashboard’da.
+- Queue (#196 sonrası cherry-pick) main’e PR ile gelmeli: `npm run ops:daily -- queue`.
+
+---
+
 ## 2026-12-09 — podcast regenerate kuyruğu (otomatik)
 
 - `npm run ops:daily -- queue -- --limit=4 --max-hours=12`: regenerate → kapıyı geçenleri Edge TTS ile seslendir → Groq TPD’de `parseGroqRetryMs` kadar uyu → devam. OpenAI yok.
