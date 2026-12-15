@@ -9,6 +9,8 @@
  * Prefer running against local Docker DB after generate; for prod DB use
  * CS_ALLOW_SUPABASE_WORKER=1 only for this short command, then unset.
  */
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { readFile } from 'fs/promises'
 import { prisma } from '../lib/prisma'
 import {

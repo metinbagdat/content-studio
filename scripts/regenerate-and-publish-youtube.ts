@@ -1,3 +1,5 @@
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { prisma } from '../lib/prisma'
 import { generateVideoVariants } from '../lib/video/generateVideo'
 import { preparePostForPublish } from '../lib/social/preparePublish'

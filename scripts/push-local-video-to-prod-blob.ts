@@ -6,6 +6,8 @@
  *
  * Hobby body limit ~4.5MB — larger files need local BLOB_READ_WRITE_TOKEN + upload-videos-to-blob.ts
  */
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { readFile, stat } from 'fs/promises'
 import path from 'path'
 

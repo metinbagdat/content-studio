@@ -61,3 +61,6 @@ memory/test_credentials.md
 **/*.zip
 **/*.tar.gz
 **/*.tgz
+
+# Blob -> R2 migration outputs (inventory CSV, backup manifest, logs)
+blob-r2-out/

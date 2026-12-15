@@ -135,6 +135,11 @@ function prodDrainEnv() {
 
 /** One local drain script as a child process (ffmpeg self-heals first). Returns its exit code. */
 function runLocalDrain(label, script, args, { needsFfmpeg = true } = {}) {
+  // BLOB_UPLOADS_PAUSED=1: bulk drains that upload to Vercel Blob are skipped (read-only 'health' still runs).
+  if (label !== 'health' && ['1', 'true', 'yes'].includes((process.env.BLOB_UPLOADS_PAUSED || '').trim().toLowerCase())) {
+    console.log('[ops:daily ' + label + '] BLOB_UPLOADS_PAUSED=1 — Blob yüklemesi duraklatıldı, adım atlandı')
+    return 0
+  }
   if (needsFfmpeg && !ensureFfmpeg()) {
     console.error(`[ops:daily ${label}] ffmpeg yok — durduruldu`)
     return 1

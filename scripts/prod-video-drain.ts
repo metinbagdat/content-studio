@@ -17,6 +17,8 @@ if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
   delete process.env.VERCEL_OIDC_TOKEN
 }
 
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { prisma } from '../lib/prisma'
 import { generateVideoVariants } from '../lib/video/generateVideo'
 import { clearReviewFault } from '../lib/review/fault'

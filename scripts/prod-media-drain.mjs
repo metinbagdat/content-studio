@@ -70,6 +70,11 @@ async function main() {
     return
   }
 
+  if (cmd.startsWith('drain') && ['1', 'true', 'yes'].includes((process.env.BLOB_UPLOADS_PAUSED || '').trim().toLowerCase())) {
+    console.log('BLOB_UPLOADS_PAUSED=1 — Blob yüklemesi duraklatıldı; drain çalıştırılmadı (status hâlâ çalışır).')
+    return
+  }
+
   const data = await getPending()
   const pending = data.pending || []
   const byType = {}
