@@ -9,6 +9,8 @@
  * Safe to re-run — generatePodcastAudio(id, {force:true}) always regenerates,
  * and clearReviewFault is a no-op if there's nothing to clear.
  */
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { generatePodcastAudio } from '../lib/media/generatePodcast'
 import { clearReviewFault } from '../lib/review/fault'
 

@@ -8,6 +8,8 @@
  * Does not call TTS. Skips rows that already have a durable HTTPS URL.
  * For prod DB use CS_ALLOW_SUPABASE_WORKER=1 only for this short command, then unset.
  */
+// Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
+import '../lib/media/blobUploadsPausedExit'
 import { prisma } from '../lib/prisma'
 import { isDurableAudioUrl, promoteAudioFromDisk } from '../lib/media/tts'
 
