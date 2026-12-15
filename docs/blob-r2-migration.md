@@ -1,10 +1,46 @@
 # Vercel Blob boyutunu Vercel üzerinde küçültme: envanter → yerel yedek → gözden geçirilmiş silme (Türkçe kılavuz)
 
+> **Token yerelde yoksa ([SENSITIVE]) önce aşağıdaki “Sunucu modu” bölümüne bakın.**
+
 Bu kılavuz **Metin'in Windows makinesinde** (`C:\Users\mb\content-studio`) çalıştırılır. content-studio **Vercel'de kalır**; R2 şimdilik **gerekli değil** (isteğe bağlı/ileride, en alttaki bölüm).
 Hiçbir komut Blob'a **yazmaz**; yalnız en sondaki `blob:delete-orphans --confirm` siler. Hepsi ücretsiz planlarla yapılır.
 
 > Bağlam: Hobby Blob deposu `content-studio-blob` ≈ 914,8 MB / 1 GB, 1.576 nesne. Hobby limiti aşılırsa **Blob erişimi 30 gün kapanır**
 > ([Vercel Blob Pricing → Hobby](https://vercel.com/docs/vercel-blob/usage-and-pricing)). Silme ücretsizdir; `list` Advanced Operation sayılır (1000 nesne/çağrı).
+
+## Sunucu modu (token ve prod DB adresi yerelde yok) — ÖNERİLEN
+
+Vercel'de `BLOB_READ_WRITE_TOKEN` ve prod `DATABASE_URL` **sensitive** olduğundan `vercel env pull` değerleri yazmaz (`[SENSITIVE]`). Token'ı yenilemeye gerek yok: Blob'a dokunan kısımlar **canlı uygulamada** çalışır, yerel betikler yalnızca admin anahtarıyla bu rotaları çağırır.
+Betikler token yoksa/`[SENSITIVE]` ise **otomatik** sunucu moduna geçer (zorlamak için `--remote`).
+
+| Rota | Ne yapar |
+| --- | --- |
+| `GET /api/admin/blob-inventory?cursor=…&limit=1000` | Sayfa başına tek `list()` (1 Advanced Operation) + o sayfanın DB taraması + sınıflandırma (referenced/orphan/belirsiz + nedenler). İstemci `nextCursor` bitene kadar döner; çağrı başına ≤60 sn. `classify=0` yalnız listeler. |
+| `POST /api/admin/blob-delete` | `{items:[{pathname,url?,size?}], confirm:true, dryRun?}`, en fazla **20** öğe. Silmeden hemen önce her öğe **sunucuda yeniden doğrulanır**: bizim Blob host'umuz, geçerli anahtar, blob var ve boyut aynı, DB'de hiçbir referans yok, ≥48 saat eski. `confirm:true` yoksa (veya `dryRun:true`) hiçbir şey silinmez. Öğe başına sonuç döner. |
+
+**Kimlik doğrulama:** diğer tüm admin rotalarıyla aynı anahtar: `ADMIN_API_KEY` (`x-admin-key` veya `Authorization: Bearer`), sabit-zamanlı karşılaştırma; sunucuda anahtar ayarsız/varsayılansa (`admin123`) rota 503 verir. Anahtar hiçbir yanıtta/logda yer almaz.
+
+**Yerel .env:** `ADMIN_API_KEY=<Vercel production değeri>` (eşdeğer ad: `CONTENT_STUDIO_ADMIN_API_KEY`). İsteğe bağlı `CONTENT_STUDIO_URL` (varsayılan `https://studio.egitim.today`). Değeri yazdırmadan kontrol (yalnız ad listelenir):
+
+```powershell
+Select-String -Path .env -Pattern '^(ADMIN_API_KEY|CONTENT_STUDIO_ADMIN_API_KEY)=' | ForEach-Object { ($_.Line -split '=')[0] }
+```
+
+Not: yerel `.env` içindeki `ADMIN_API_KEY` hâlâ `admin123` ise canlıda 401 alırsınız; Vercel → Settings → Environment Variables'taki production değeriyle aynı olmalı.
+
+**Önkoşul:** rotalar PR'ın **main'e birleşmesiyle** canlıya çıkar (main'e push → GitHub Actions "Deploy Content Studio" → Vercel production). Deploy bitmeden betikler `404 — rota canlıda yok` der.
+
+Komutlar (sırayla; aynı komutlar, yalnız token gerekmez):
+
+```powershell
+npm run blob:inventory                                                        # sunucu: liste + DB taraması; WordPress burada taranır
+npm run blob:local-backup -- --dir=I:\blob-backup --dry-run                   # liste sunucudan, indirme PUBLIC URL'lerden (token yok)
+npm run blob:local-backup -- --dir=I:\blob-backup
+npm run blob:delete-orphans -- --csv=blob-r2-out\blob-inventory.csv --verify=local --backup-dir=I:\blob-backup            # dry-run: yerel yedek doğrulanır + sunucu yeniden doğrular
+npm run blob:delete-orphans -- --csv=blob-r2-out\blob-inventory.csv --verify=local --backup-dir=I:\blob-backup --confirm  # 20'şerli çağrılar, çalıştırma başına en fazla 100
+```
+
+Sunucu modunda ek notlar: `blob:inventory` aynı CSV ve özeti yazar; her sayfa 1 Advanced Operation harcar (~2 sayfa). WordPress taraması yerelde yapılır (sunucu görmez): orphan'lar WP'de geçiyorsa referenced/belirsiz'e düşürülür, tarama başarısızsa hepsi belirsiz olur. Silme rotasının yeniden doğrulaması yalnız DB + yaş + boyuttur; WP kontrolü CSV'ye girmeden önce envanterde yapılmıştır.
 
 ## Ana yol (sırayla)
 
@@ -107,6 +143,9 @@ Artık `lib/media/blobCleanup.ts` ortak yardımcısı tüm MediaFile/DerivedCont
 | `BLOB_READ_WRITE_TOKEN gerekli` | `.env` içinde gerçek token'ı kontrol edin; `[SENSITIVE]` olamaz. |
 | `DATABASE_URL yerel Docker gibi…` | `--db-env-file=.env.prod.pull` ile prod URL'sini verin. |
 | `Yerel doğrulama için --backup-dir… gerekli` | `--backup-dir=I:\blob-backup` ekleyin. |
+| `401 Yetkisiz` (sunucu modu) | `ADMIN_API_KEY` Vercel production değeriyle aynı değil. |
+| `404 — rota canlıda yok` | PR henüz main'e birleşmedi / deploy bitmedi. |
+| `503 … ADMIN_API_KEY` | Sunucuda ADMIN_API_KEY ayarsız/varsayılan; Vercel'de gerçek bir değer verin. |
 | Blob indirme `HTTP 403` | Hobby limiti aşılmış olabilir (mağaza bloklu). Dashboard → Storage → Blob banner'ını kontrol edin. |
 | Yedek çıkış kodu 2 | Komutu tekrar çalıştırın; yalnız eksikler indirilir. |
 | WordPress taraması başarısız | Orphan adayları otomatik *belirsiz* olur; ağı kontrol edin veya `--no-wp` . |
