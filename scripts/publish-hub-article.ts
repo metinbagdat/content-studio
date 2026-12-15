@@ -9,6 +9,7 @@
  * WP env: WP_BASE_URL, CONNECT_STUDIO_API_KEY (drafts) or WP_USERNAME+WP_APP_PASSWORD (--publish)
  */
 import { prisma } from '../lib/prisma'
+import { collectBlobUrlsForDerived, withBlobCleanup } from '../lib/media/blobCleanup'
 import { createPipeline, processPipeline } from '../lib/pipeline'
 import { llmModeLabel } from '../lib/ai/llmClient'
 import { markdownToWpHtml } from '../lib/blog/markdownToWpHtml'
@@ -209,9 +210,11 @@ async function main() {
       })
 
   if (fresh) {
-    await prisma.derivedContent.deleteMany({
-      where: { sourceId: source.id, status: { in: ['DRAFT', 'IN_REVIEW'] } },
-    })
+    const staleWhere = { sourceId: source.id, status: { in: ['DRAFT', 'IN_REVIEW'] as ('DRAFT' | 'IN_REVIEW')[] } }
+    await withBlobCleanup(
+      () => collectBlobUrlsForDerived(staleWhere),
+      () => prisma.derivedContent.deleteMany({ where: staleWhere }),
+    )
     console.log('--fresh: cleared draft derivatives')
   }
 

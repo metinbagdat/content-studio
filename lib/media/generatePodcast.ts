@@ -4,6 +4,7 @@ import path from 'path'
 import ffmpeg from 'fluent-ffmpeg'
 import { configureFfmpeg, getFfmpegBinaryPath } from '@/lib/media/ffmpegPaths'
 import { prisma } from '../prisma'
+import { deleteMediaFileWithBlob, replaceMediaFileUrl } from './blobCleanup'
 import { extractPodcastSpeechParts, estimateSpeechDurationSec } from './podcastText'
 import { synthesizeSpeech, writeAudioFile, ttsModeLabel, audioDiskPath, audioStorageDir, persistGeneratedAudio, isDurableAudioUrl, promoteAudioFromDisk } from './tts'
 import { fetchBackgroundMusic } from '../video/pixabayMusic'
@@ -158,7 +159,8 @@ async function deleteExistingPodcastMedia(mediaId: string): Promise<void> {
     }
   }
   await unlink(path.join(base, `${mediaId}.mp3`)).catch(() => {})
-  await prisma.mediaFile.delete({ where: { id: mediaId } }).catch(() => {})
+  // DB row + its Blob (only when unreferenced and on our store); never throws.
+  await deleteMediaFileWithBlob(mediaId)
 }
 
 export async function generatePodcastAudio(
@@ -192,10 +194,7 @@ export async function generatePodcastAudio(
       throw new Error(`MP3 diskte var; Blob yüklenemedi, yeniden TTS yok: ${message}`)
     }
     if (promoted) {
-      const updated = await prisma.mediaFile.update({
-        where: { id: existing.id },
-        data: { fileUrl: promoted },
-      })
+      const updated = await replaceMediaFileUrl(existing.id, { fileUrl: promoted })
       await clearReviewFault(derivedContentId).catch(() => {})
       return { media: updated, reused: true, mode: ttsModeLabel() }
     }

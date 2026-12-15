@@ -7,6 +7,7 @@
  */
 
 import { prisma } from '../lib/prisma'
+import { collectBlobUrlsForDerived, withBlobCleanup } from '../lib/media/blobCleanup'
 import { createPipeline, processPipeline } from '../lib/pipeline'
 import { llmModeLabel } from '../lib/ai/llmClient'
 import { fetchEgitimTodayBlog } from '../lib/blog/fetchEgitimToday'
@@ -49,9 +50,11 @@ async function main() {
       })
 
   if (fresh) {
-    const removedDerived = await prisma.derivedContent.deleteMany({
-      where: { sourceId: source.id, status: { in: ['DRAFT', 'IN_REVIEW'] } },
-    })
+    const staleWhere = { sourceId: source.id, status: { in: ['DRAFT', 'IN_REVIEW'] as ('DRAFT' | 'IN_REVIEW')[] } }
+    const removedDerived = await withBlobCleanup(
+      () => collectBlobUrlsForDerived(staleWhere),
+      () => prisma.derivedContent.deleteMany({ where: staleWhere }),
+    )
     const removedPosts = await prisma.socialMediaPost.deleteMany({
       where: {
         derivedContent: { sourceId: source.id },

@@ -63,21 +63,24 @@ export function selectDeletionCandidates(
   return { eligible, skipped, marked }
 }
 
-/** Every key must already exist in R2 with the same size, otherwise it is not deleted. */
-export function gateOnR2(
+/** Every key must already be backed up (R2 or local folder) with the same size, otherwise it is not deleted. */
+export function gateOnBackup(
   eligible: Candidate[],
-  r2Sizes: Map<string, number | null>,
+  backupSizes: Map<string, number | null>,
+  where = 'yedekte',
 ): { ok: Candidate[]; skipped: Skipped[] } {
   const ok: Candidate[] = []
   const skipped: Skipped[] = []
   for (const c of eligible) {
-    const sz = r2Sizes.get(c.pathname)
-    if (sz == null) skipped.push({ pathname: c.pathname, reason: 'R2’de yok — silinmez' })
-    else if (sz !== c.size) skipped.push({ pathname: c.pathname, reason: 'R2 boyutu farklı (' + sz + ' ≠ ' + c.size + ') — silinmez' })
+    const sz = backupSizes.get(c.pathname)
+    if (sz == null) skipped.push({ pathname: c.pathname, reason: where + ' yok — silinmez' })
+    else if (sz !== c.size) skipped.push({ pathname: c.pathname, reason: where + ' boyut farklı (' + sz + ' ≠ ' + c.size + ') — silinmez' })
     else ok.push(c)
   }
   return { ok, skipped }
 }
+
+export const gateOnR2 = (eligible: Candidate[], r2Sizes: Map<string, number | null>) => gateOnBackup(eligible, r2Sizes, 'R2’de')
 
 export function chunk<T>(arr: T[], n: number): T[][] {
   const out: T[][] = []

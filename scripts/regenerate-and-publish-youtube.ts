@@ -1,6 +1,7 @@
 // Bulk Blob uploader: BLOB_UPLOADS_PAUSED=1 exits here (see docs/blob-r2-migration.md). Keep this import first.
 import '../lib/media/blobUploadsPausedExit'
 import { prisma } from '../lib/prisma'
+import { deleteMediaFileWithBlob } from '../lib/media/blobCleanup'
 import { generateVideoVariants } from '../lib/video/generateVideo'
 import { preparePostForPublish } from '../lib/social/preparePublish'
 import { publishPost } from '../lib/social/publish'
@@ -17,7 +18,7 @@ async function main() {
     where: { derivedContentId: TARGET_ID, mediaType: 'VIDEO' },
   })
   for (const m of old) {
-    await prisma.mediaFile.delete({ where: { id: m.id } }).catch(() => {})
+    await deleteMediaFileWithBlob(m.id)
   }
 
   console.log('Regenerating video (TTS + images + ffmpeg)...')

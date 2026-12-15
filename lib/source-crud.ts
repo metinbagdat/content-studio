@@ -1,4 +1,5 @@
 import { prisma } from './prisma'
+import { collectBlobUrlsForSource, withBlobCleanup } from './media/blobCleanup'
 
 export async function getSource(id: string) {
   return prisma.contentSource.findUnique({
@@ -35,6 +36,9 @@ export async function updateSource(
 export async function deleteSource(id: string) {
   const existing = await prisma.contentSource.findUnique({ where: { id } })
   if (!existing) throw new Error('Source not found')
-  await prisma.contentSource.delete({ where: { id } })
+  await withBlobCleanup(
+    () => collectBlobUrlsForSource({ id }),
+    () => prisma.contentSource.delete({ where: { id } }),
+  )
   return { deleted: true, id }
 }

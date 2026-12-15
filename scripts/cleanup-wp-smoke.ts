@@ -1,4 +1,5 @@
 import { prisma } from '../lib/prisma'
+import { collectBlobUrlsForSource, withBlobCleanup } from '../lib/media/blobCleanup'
 
 const SMOKE_POST_IDS = [1, 42, 43, 999999003, 999999001, 999999099, 999999098, 999999002, 999999088, 999999077, 999999066, 999999055]
 
@@ -26,7 +27,10 @@ async function main() {
       select: { id: true, title: true },
     })
     for (const row of rows) {
-      await prisma.contentSource.delete({ where: { id: row.id } })
+      await withBlobCleanup(
+        () => collectBlobUrlsForSource({ id: row.id }),
+        () => prisma.contentSource.delete({ where: { id: row.id } }),
+      )
       console.log(`deleted ${row.id} ${tag} ${row.title.slice(0, 50)}`)
     }
     if (rows.length === 0) console.log(`none ${tag}`)
@@ -38,7 +42,10 @@ async function main() {
       select: { id: true, title: true, tags: true },
     })
     for (const row of rows) {
-      await prisma.contentSource.delete({ where: { id: row.id } })
+      await withBlobCleanup(
+        () => collectBlobUrlsForSource({ id: row.id }),
+        () => prisma.contentSource.delete({ where: { id: row.id } }),
+      )
       console.log(`deleted ${row.id} title:${row.title.slice(0, 50)}`)
     }
   }

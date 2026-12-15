@@ -1,5 +1,6 @@
 import { ContentStatus, ContentType, type Prisma } from '@prisma/client'
 import { prisma } from './prisma'
+import { collectBlobUrlsForDerived, withBlobCleanup } from './media/blobCleanup'
 import { setDerivedStatus } from './pipeline'
 import { normalizeLearningObjectiveMetadata } from './quality/learningObjective'
 import { stampDraftQuality } from './quality/qualityStamp'
@@ -117,7 +118,11 @@ export async function deleteDerivedContent(id: string) {
   if (existing.status === 'PUBLISHED') {
     throw new Error('Yayınlanmış içerik silinemez')
   }
-  await prisma.derivedContent.delete({ where: { id } })
+  // MediaFile rows cascade with the derived content; remove their blobs once the DB delete succeeded.
+  await withBlobCleanup(
+    () => collectBlobUrlsForDerived({ id }),
+    () => prisma.derivedContent.delete({ where: { id } }),
+  )
   return { deleted: true, id }
 }
 

@@ -1,23 +1,24 @@
 /**
  * Delete reviewed ORPHAN blobs. DRY-RUN by default — nothing is deleted without --confirm.
  *
- *   npm run blob:delete-orphans -- --csv=blob-r2-out/blob-inventory.csv            # dry-run (plan only)
- *   npm run blob:delete-orphans -- --csv=blob-r2-out/blob-inventory.csv --confirm  # really delete
- *   options: --batch=20 (default 20), --max=100 (default 100 per run), --include-belirsiz
+ *   npm run blob:delete-orphans -- --csv=blob-r2-out\blob-inventory.csv --backup-dir=I:\blob-backup            # dry-run
+ *   npm run blob:delete-orphans -- --csv=blob-r2-out\blob-inventory.csv --backup-dir=I:\blob-backup --confirm  # really delete
+ *   options: --verify=local|r2, --backup-dir=<folder>, --batch=20 (default 20), --max=100 (default 100 per run), --include-belirsiz
  *
- * Rules (all enforced in code):
- *   - only rows whose "sil" column the user marked (e / evet / x / 1);
- *   - only classification=orphan (belirsiz only with --include-belirsiz; referenced NEVER);
- *   - each key must already exist in R2 with the SAME size (verified live via HEAD) or it is skipped;
- *   - deletes in small batches, with a pause between batches, and writes blob-r2-out/deleted-log.csv.
- * Needs: BLOB_READ_WRITE_TOKEN and the R2_* variables. Deleting blobs is free on Vercel.
+ * Backup verification (each key must already be backed up with the SAME size, checked live):
+ *   --verify=local  (default when no R2 env is set)  → file exists under --backup-dir (or BLOB_BACKUP_DIR)
+ *   --verify=r2     (default when all R2_* env are set) → object exists in the R2 bucket (HEAD)
+ * Rules: only rows marked in the "sil" column AND classified orphan (belirsiz only with --include-belirsiz,
+ * referenced NEVER); batches of 20 with a pause; writes blob-r2-out/deleted-log.csv.
+ * Needs BLOB_READ_WRITE_TOKEN. Deleting blobs is free on Vercel.
  */
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { del } from '@vercel/blob'
 import { formatBytes } from '../lib/blobMigration/classify'
 import { parseCsv } from '../lib/blobMigration/csv'
-import { chunk, gateOnR2, selectDeletionCandidates } from '../lib/blobMigration/deletePlan'
+import { chunk, gateOnBackup, selectDeletionCandidates } from '../lib/blobMigration/deletePlan'
+import { localSizes } from '../lib/blobMigration/localBackup'
 import { R2Client, r2ConfigFromEnv } from '../lib/blobMigration/r2'
 
 function arg(name: string, fallback?: string): string | undefined {
@@ -27,6 +28,15 @@ function arg(name: string, fallback?: string): string | undefined {
 const flag = (n: string) => process.argv.includes('--' + n)
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+function r2Configured(): boolean {
+  try {
+    r2ConfigFromEnv()
+    return true
+  } catch {
+    return false
+  }
+}
+
 async function main() {
   const csvPath = arg('csv')
   if (!csvPath) throw new Error('--csv=<gözden geçirilmiş blob-inventory.csv> gerekli')
@@ -35,17 +45,28 @@ async function main() {
   const max = Math.max(1, Number(arg('max', '100')) || 100)
   const token = process.env.BLOB_READ_WRITE_TOKEN?.trim()
   if (!token || /SENSITIVE/i.test(token)) throw new Error('BLOB_READ_WRITE_TOKEN gerekli.')
-  const r2 = new R2Client(r2ConfigFromEnv())
+
+  const mode = (arg('verify') ?? (r2Configured() ? 'r2' : 'local')) as string
+  if (mode !== 'local' && mode !== 'r2') throw new Error('--verify yalnız local veya r2 olabilir')
+  const backupDir = arg('backup-dir') ?? process.env.BLOB_BACKUP_DIR
+  if (mode === 'local' && !backupDir) throw new Error('Yerel doğrulama için --backup-dir=<blob:local-backup klasörü> gerekli (R2 ayarı yok).')
+  console.log('Yedek doğrulama: ' + (mode === 'local' ? 'yerel klasör ' + path.resolve(backupDir!) : 'R2 bucket'))
 
   const rows = parseCsv(await readFile(csvPath, 'utf8'))
   console.log('CSV satırı: ' + rows.length)
   const sel = selectDeletionCandidates(rows, { includeBelirsiz: flag('include-belirsiz'), max })
   console.log('İşaretli (sil): ' + sel.marked + ' → uygun: ' + sel.eligible.length + ', atlanan: ' + sel.skipped.length)
 
-  console.log('R2’de varlık/boyut kontrolü (HEAD)…')
-  const sizes = new Map<string, number | null>()
-  for (const c of sel.eligible) sizes.set(c.pathname, (await r2.head(c.pathname))?.size ?? null)
-  const gate = gateOnR2(sel.eligible, sizes)
+  console.log('Yedekte varlık/boyut kontrolü…')
+  let sizes: Map<string, number | null>
+  if (mode === 'local') {
+    sizes = await localSizes(backupDir!, sel.eligible.map((c) => c.pathname))
+  } else {
+    const r2 = new R2Client(r2ConfigFromEnv())
+    sizes = new Map()
+    for (const c of sel.eligible) sizes.set(c.pathname, (await r2.head(c.pathname))?.size ?? null)
+  }
+  const gate = gateOnBackup(sel.eligible, sizes, mode === 'local' ? 'yerel yedekte' : 'R2’de')
   const skipped = [...sel.skipped, ...gate.skipped]
   const bytes = gate.ok.reduce((a, c) => a + c.size, 0)
 

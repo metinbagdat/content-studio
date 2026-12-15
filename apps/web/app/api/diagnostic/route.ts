@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { collectBlobUrlsForSource, withBlobCleanup } from '@/lib/media/blobCleanup'
 import { requireAdmin } from '@content-studio/core/auth'
 import {
   DIAGNOSTIC_CATEGORY,
@@ -168,6 +169,9 @@ export async function DELETE(req: NextRequest) {
   if (!row || row.category !== DIAGNOSTIC_CATEGORY) {
     return NextResponse.json({ error: 'bulunamadı' }, { status: 404 })
   }
-  await prisma.contentSource.delete({ where: { id } })
+  await withBlobCleanup(
+    () => collectBlobUrlsForSource({ id }),
+    () => prisma.contentSource.delete({ where: { id } }),
+  )
   return NextResponse.json({ ok: true })
 }
