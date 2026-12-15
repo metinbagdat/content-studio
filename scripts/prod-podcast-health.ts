@@ -23,8 +23,38 @@ import { stampDraftQuality } from '../lib/quality/qualityStamp'
 import { splitArticleForEpisodes } from '../lib/media/podcastEpisodes'
 import { generatePodcastAudio } from '../lib/media/generatePodcast'
 import { isGroqDailyLimit, isGroqRateLimit, parseGroqRetryMs } from '../lib/quality/groqRetry'
+import { collectInventory, healthLines } from '../lib/blobMigration/inventory'
+import type { RawQuery } from '../lib/blobMigration/dbScan'
+import type { MediaRow } from '../lib/blobMigration/classify'
 
 const MAX_REGEN_ATTEMPTS = 3
+
+/** Read-only Vercel Blob orphan count for the health report (2 list calls; skip with --no-blob). */
+async function printBlobOrphanSummary(): Promise<void> {
+  if (process.argv.includes('--no-blob')) return
+  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim()
+  if (!token || /SENSITIVE/i.test(token)) {
+    console.log('[blob] BLOB_READ_WRITE_TOKEN yok — sahipsiz blob sayımı atlandı')
+    return
+  }
+  try {
+    const q: RawQuery = (sql, ...params) => prisma.$queryRawUnsafe(sql, ...params) as never
+    const inv = await collectInventory({
+      token,
+      q,
+      wpUrl: null,
+      loadMedia: async () => {
+        const raw = await prisma.mediaFile.findMany({
+          select: { id: true, mediaType: true, fileUrl: true, thumbnailUrl: true, processingStatus: true },
+        })
+        return raw.map((m) => ({ ...m, mediaType: String(m.mediaType), processingStatus: String(m.processingStatus) })) as MediaRow[]
+      },
+    })
+    for (const line of healthLines(inv)) console.log(line)
+  } catch (e) {
+    console.log('[blob] sahipsiz blob sayımı başarısız: ' + (e instanceof Error ? e.message : String(e)).slice(0, 160))
+  }
+}
 
 function arg(name: string, fallback?: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`))
@@ -349,6 +379,7 @@ async function main() {
   )
 
   if (!apply && !regenerate) {
+    await printBlobOrphanSummary()
     console.log(
       'Salt-okunur. triage -- --apply | --regenerate --limit=N | ops:daily -- queue -- --limit=4 --max-hours=12',
     )

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@content-studio/core/auth'
 import { prisma } from '@/lib/prisma'
+import { replaceMediaFileUrl } from '@/lib/media/blobCleanup'
 import { persistGeneratedVideo, isDurableMediaUrl } from '@/lib/video/videoStorage'
 import { clearReviewFault } from '@/lib/review/fault'
 
@@ -75,14 +76,11 @@ export async function POST(req: NextRequest) {
     }
 
     const fileUrl = await persistGeneratedVideo(mediaId, buf)
-    const updated = await prisma.mediaFile.update({
-      where: { id: mediaId },
-      data: {
-        fileUrl,
-        fileSize: buf.length,
-        format: 'mp4',
-        processingStatus: 'COMPLETED',
-      },
+    const updated = await replaceMediaFileUrl(mediaId, {
+      fileUrl,
+      fileSize: buf.length,
+      format: 'mp4',
+      processingStatus: 'COMPLETED',
     })
 
     await clearReviewFault(existing.derivedContentId).catch(() => {})

@@ -7,6 +7,7 @@
  */
 import { Prisma, ContentType } from '@prisma/client'
 import { prisma } from '../lib/prisma'
+import { collectBlobUrlsForDerived, withBlobCleanup } from '../lib/media/blobCleanup'
 
 const DROP_TYPES: ContentType[] = [
   'MARCH_LYRICS',
@@ -71,7 +72,10 @@ async function main() {
   const derivedIds = rows.map((row) => row.id)
   const deletedSocial = await prisma.socialMediaPost.deleteMany({ where: socialWhere })
   const deletedDerived = derivedIds.length
-    ? await prisma.derivedContent.deleteMany({ where: { id: { in: derivedIds } } })
+    ? await withBlobCleanup(
+        () => collectBlobUrlsForDerived({ id: { in: derivedIds } }),
+        () => prisma.derivedContent.deleteMany({ where: { id: { in: derivedIds } } }),
+      )
     : { count: 0 }
 
   console.log(JSON.stringify({ deletedDerived: deletedDerived.count, deletedSocial: deletedSocial.count }))

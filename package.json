@@ -33,6 +33,7 @@
     "prod:social": "node scripts/prod-social-drain.mjs",
     "ops:daily": "node scripts/ops-daily.mjs",
     "blob:inventory": "tsx --env-file=.env scripts/blob-inventory.ts",
+    "blob:local-backup": "tsx --env-file=.env scripts/blob-local-backup.ts",
     "blob:r2-backup": "tsx --env-file=.env scripts/blob-r2-backup.ts",
     "blob:delete-orphans": "tsx --env-file=.env scripts/blob-delete-orphans.ts",
     "ffmpeg:ensure": "node scripts/ensure-ffmpeg.mjs",

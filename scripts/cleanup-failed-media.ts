@@ -5,6 +5,7 @@
  *   npx tsx --env-file=.env scripts/cleanup-failed-media.ts --dry-run
  */
 import { prisma } from '../lib/prisma'
+import { deleteMediaFilesWithBlobs } from '../lib/media/blobCleanup'
 
 async function main() {
   const dry = process.argv.includes('--dry-run')
@@ -28,7 +29,7 @@ async function main() {
     console.log('--dry-run: no delete')
     return
   }
-  const r = await prisma.mediaFile.deleteMany({ where: { processingStatus: 'FAILED' } })
+  const r = await deleteMediaFilesWithBlobs({ processingStatus: 'FAILED' })
   console.log(`Deleted ${r.count} FAILED media rows`)
 }
 

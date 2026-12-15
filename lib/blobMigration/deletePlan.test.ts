@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chunk, gateOnR2, isMarked, selectDeletionCandidates } from './deletePlan'
+import { chunk, gateOnBackup, gateOnR2, isMarked, selectDeletionCandidates } from './deletePlan'
 
 const HOST = 'abc.public.blob.vercel-storage.com'
 const id = (n: number) => '0000000' + n + '-0000-4000-8000-000000000000'
@@ -58,6 +58,18 @@ describe('gateOnR2', () => {
     const g = gateOnR2([c(1, 10), c(2, 10), c(3, 10), c(4, 10)], sizes)
     expect(g.ok.map((x) => x.pathname)).toEqual([c(1, 10).pathname])
     expect(g.skipped).toHaveLength(3)
+  })
+})
+
+describe('gateOnBackup (local folder)', () => {
+  it('uses the given wording and the same exact-size rule', () => {
+    const cand = { pathname: 'videos/' + id(1) + '.mp4', url: 'u', size: 10, classification: 'orphan' }
+    const ok = gateOnBackup([cand], new Map([[cand.pathname, 10]]), 'yerel yedekte')
+    expect(ok.ok).toHaveLength(1)
+    const miss = gateOnBackup([cand], new Map([[cand.pathname, null]]), 'yerel yedekte')
+    expect(miss.skipped[0].reason).toMatch(/yerel yedekte yok/)
+    const diff = gateOnBackup([cand], new Map([[cand.pathname, 3]]), 'yerel yedekte')
+    expect(diff.skipped[0].reason).toMatch(/boyut farklı/)
   })
 })
 

@@ -2,6 +2,7 @@ import ffmpeg from 'fluent-ffmpeg'
 import { configureFfmpeg, getFfmpegBinaryPath } from '@/lib/media/ffmpegPaths'
 import path from 'path'
 import { prisma } from '../prisma'
+import { deleteMediaFileWithBlob, replaceMediaFileUrl } from './blobCleanup'
 import { synthesizeSpeech } from './tts'
 import { audioStorageDir, writeAudioFile, audioDiskPath, persistGeneratedAudio, isDurableAudioUrl, promoteAudioFromDisk } from './tts'
 import { ttsPronunciation } from './pronunciation'
@@ -63,14 +64,11 @@ export async function generateSongAudio(derivedContentId: string) {
       throw new Error(`MP3 diskte var; Blob yüklenemedi, yeniden TTS yok: ${message}`)
     }
     if (promoted) {
-      const updated = await prisma.mediaFile.update({
-        where: { id: existing.id },
-        data: { fileUrl: promoted },
-      })
+      const updated = await replaceMediaFileUrl(existing.id, { fileUrl: promoted })
       await clearReviewFault(derivedContentId).catch(() => {})
       return { media: updated, reused: true }
     }
-    await prisma.mediaFile.delete({ where: { id: existing.id } }).catch(() => {})
+    await deleteMediaFileWithBlob(existing.id)
   }
 
   const isMarch = derived.contentType === 'MARCH_LYRICS'
