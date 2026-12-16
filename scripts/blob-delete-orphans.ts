@@ -10,7 +10,9 @@
  *   --verify=r2     (default when all R2_* env are set) → object exists in the R2 bucket (HEAD)
  * Rules: only rows marked in the "sil" column AND classified orphan (belirsiz only with --include-belirsiz,
  * referenced NEVER); batches of 20 with a pause; writes blob-r2-out/deleted-log.csv.
- * Needs BLOB_READ_WRITE_TOKEN. Deleting blobs is free on Vercel.
+ * Needs BLOB_READ_WRITE_TOKEN, OR (token absent/[SENSITIVE], or --remote) the admin key: deletes then go through
+ * POST /api/admin/blob-delete in batches of 20 and the server re-checks each item right before del().
+ * Deleting blobs is free on Vercel.
  */
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -19,6 +21,7 @@ import { formatBytes } from '../lib/blobMigration/classify'
 import { parseCsv } from '../lib/blobMigration/csv'
 import { chunk, gateOnBackup, selectDeletionCandidates } from '../lib/blobMigration/deletePlan'
 import { localSizes } from '../lib/blobMigration/localBackup'
+import { remoteConfigFromEnv, requestDelete, shouldUseRemote } from '../lib/blobMigration/adminClient'
 import { R2Client, r2ConfigFromEnv } from '../lib/blobMigration/r2'
 
 function arg(name: string, fallback?: string): string | undefined {
@@ -43,8 +46,12 @@ async function main() {
   const confirm = flag('confirm')
   const batch = Math.max(1, Math.min(100, Number(arg('batch', '20')) || 20))
   const max = Math.max(1, Number(arg('max', '100')) || 100)
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim()
-  if (!token || /SENSITIVE/i.test(token)) throw new Error('BLOB_READ_WRITE_TOKEN gerekli.')
+  // Token absent/[SENSITIVE] (Vercel sensitive env) → deletes go through POST /api/admin/blob-delete, which re-checks
+  // every item server-side (own host, still orphan, >=48 h) right before del(). Force with --remote.
+  const remote = shouldUseRemote(process.env, flag('remote'))
+  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim() ?? ''
+  const cfg = remote ? remoteConfigFromEnv(process.env) : null
+  console.log('Silme yolu: ' + (cfg ? 'sunucu rotası ' + cfg.baseUrl + ' (sunucu yeniden doğrular)' : 'yerel token (doğrudan del)'))
 
   const mode = (arg('verify') ?? (r2Configured() ? 'r2' : 'local')) as string
   if (mode !== 'local' && mode !== 'r2') throw new Error('--verify yalnız local veya r2 olabilir')
@@ -74,8 +81,33 @@ async function main() {
   if (skipped.length > 15) console.log('  … +' + (skipped.length - 15) + ' atlanan daha')
   console.log('\nSilinecek: ' + gate.ok.length + ' blob, ' + formatBytes(bytes))
 
+  // Remote: the server re-checks every item (orphan, >=48h, own host, size). Dry run asks the server too (nothing deleted).
+  const toLog: { path: string; size: number }[] = []
+  const sizeOf = new Map(gate.ok.map((c) => [c.pathname, c.size]))
+  const serverSkips: string[] = []
+  async function remoteBatches(doConfirm: boolean): Promise<number> {
+    let n = 0
+    for (const group of chunk(gate.ok, batch)) {
+      const rep = await requestDelete(cfg!, group.map((c) => ({ pathname: c.pathname, url: c.url, size: c.size })), { confirm: doConfirm })
+      for (const r of rep.results) {
+        if (r.status === (doConfirm ? 'deleted' : 'would-delete')) {
+          n++
+          if (doConfirm) toLog.push({ path: r.pathname, size: sizeOf.get(r.pathname) ?? 0 })
+        } else serverSkips.push(r.pathname + ' — ' + r.status + (r.reason ? ': ' + r.reason : ''))
+      }
+      console.log('  sunucu ' + (doConfirm ? 'sildi' : 'dry-run') + ': ' + n + '/' + gate.ok.length)
+      if (doConfirm) await sleep(1000)
+    }
+    return n
+  }
+
   if (!confirm) {
     for (const c of gate.ok.slice(0, 20)) console.log('  [dry-run] ' + c.pathname + '  ' + formatBytes(c.size))
+    if (cfg && gate.ok.length) {
+      const n = await remoteBatches(false)
+      console.log('Sunucu yeniden doğrulaması: ' + n + ' silinebilir, ' + serverSkips.length + ' atlanacak')
+      for (const x of serverSkips.slice(0, 15)) console.log('  sunucu atladı: ' + x)
+    }
     console.log('\nDRY-RUN: hiçbir şey silinmedi. Gerçekten silmek için aynı komuta --confirm ekleyin.')
     return
   }
@@ -87,14 +119,21 @@ async function main() {
   await mkdir('blob-r2-out', { recursive: true })
   const logPath = path.join('blob-r2-out', 'deleted-log.csv')
   let deleted = 0
-  for (const group of chunk(gate.ok, batch)) {
-    await del(group.map((c) => c.url), { token })
-    deleted += group.length
-    await appendFile(logPath, group.map((c) => new Date().toISOString() + ';' + c.pathname + ';' + c.size).join('\n') + '\n', 'utf8')
-    console.log('  silindi: ' + deleted + '/' + gate.ok.length)
-    await sleep(1000)
+  if (cfg) {
+    deleted = await remoteBatches(true)
+    if (toLog.length) await appendFile(logPath, toLog.map((x) => new Date().toISOString() + ';' + x.path + ';' + x.size).join('\n') + '\n', 'utf8')
+    for (const x of serverSkips.slice(0, 15)) console.log('  sunucu atladı: ' + x)
+  } else {
+    for (const group of chunk(gate.ok, batch)) {
+      await del(group.map((c) => c.url), { token })
+      deleted += group.length
+      await appendFile(logPath, group.map((c) => new Date().toISOString() + ';' + c.pathname + ';' + c.size).join('\n') + '\n', 'utf8')
+      console.log('  silindi: ' + deleted + '/' + gate.ok.length)
+      await sleep(1000)
+    }
   }
-  console.log('\nBitti: ' + deleted + ' blob silindi (' + formatBytes(bytes) + '). Günlük: ' + logPath)
+  const delBytes = toLog.length ? toLog.reduce((x, y) => x + y.size, 0) : bytes
+  console.log('\nBitti: ' + deleted + ' blob silindi (' + formatBytes(delBytes) + '). Günlük: ' + logPath)
 }
 
 main().catch((e) => {

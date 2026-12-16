@@ -1,6 +1,8 @@
 /**
  * COPY-ONLY local backup of every Vercel Blob object to a folder (same key paths). Never changes Blob.
- * Needs only BLOB_READ_WRITE_TOKEN — no R2, no DB.
+ * Needs only BLOB_READ_WRITE_TOKEN — no R2, no DB. If the token is absent/[SENSITIVE] (Vercel sensitive env), the blob
+ * LIST comes from the deployed app (GET /api/admin/blob-inventory; needs ADMIN_API_KEY, optional CONTENT_STUDIO_URL) and
+ * files are downloaded from their public URLs (no token). Force with --remote.
  *
  *   npm run blob:local-backup -- --dir=I:\blob-backup --dry-run
  *   npm run blob:local-backup -- --dir=I:\blob-backup
@@ -25,6 +27,7 @@ import { listAllBlobs } from '../lib/blobMigration/blobList'
 import { planCopy, verifyBackup } from '../lib/blobMigration/copyPlan'
 import { toCsv } from '../lib/blobMigration/csv'
 import { ensureParentDir, localPathForKey, scanLocalDir } from '../lib/blobMigration/localBackup'
+import { fetchAllPages, remoteConfigFromEnv, shouldUseRemote } from '../lib/blobMigration/adminClient'
 
 function arg(name: string, fallback?: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith('--' + name + '='))
@@ -50,8 +53,6 @@ async function main() {
   const dirArg = arg('dir') ?? process.env.BLOB_BACKUP_DIR
   if (!dirArg) throw new Error('--dir=<yedek klasörü> gerekli (örn. --dir=I:\\blob-backup)')
   const dir = path.resolve(dirArg)
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim()
-  if (!token || /SENSITIVE/i.test(token)) throw new Error('BLOB_READ_WRITE_TOKEN gerekli (.env içinde gerçek değer).')
   const outDir = arg('out', 'blob-r2-out')!
   const concurrency = Math.max(1, Math.min(8, Number(arg('concurrency', '3')) || 3))
   const limit = Number(arg('limit', '0')) || 0
@@ -59,7 +60,16 @@ async function main() {
 
   console.log('Yedek klasörü: ' + dir)
   console.log('1/4 Blob listesi (salt-okunur)…')
-  const listed = await listAllBlobs(token, list as never)
+  let listed: { blobs: { pathname: string; url: string; size: number; uploadedAt: string }[]; listCalls: number }
+  if (shouldUseRemote(process.env, flag('remote'))) {
+    // token absent/[SENSITIVE]: the list comes from the deployed app; downloads use the public blob URLs (no token needed)
+    const cfg = remoteConfigFromEnv(process.env)
+    console.log('   SUNUCU modu: ' + cfg.baseUrl)
+    const got = await fetchAllPages(cfg, { classify: false, onPage: (_p, n) => console.log('   sayfa ' + n) })
+    listed = { blobs: got.rows as never, listCalls: got.pages }
+  } else {
+    listed = await listAllBlobs(process.env.BLOB_READ_WRITE_TOKEN!.trim(), list as never)
+  }
   const blobs = limit ? listed.blobs.slice(0, limit) : listed.blobs
   console.log('   ' + blobs.length + ' blob, ' + formatBytes(blobs.reduce((a, b) => a + b.size, 0)) + ', list çağrısı=' + listed.listCalls)
   for (const b of blobs) localPathForKey(dir, b.pathname) // fail early on any unsafe key

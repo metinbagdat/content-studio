@@ -64,8 +64,8 @@ describe('blob cleanup guard', () => {
     expect(offenders, 'Bu silmeler lib/media/blobCleanup.ts (withBlobCleanup / deleteMediaFileWithBlob / deleteMediaFilesWithBlobs) üzerinden geçmeli:\n' + offenders.join('\n')).toEqual([])
   })
 
-  it('@vercel/blob del() is used only by the cleanup helper and the reviewed delete script', () => {
-    const allowed = new Set(['lib/media/blobCleanup.ts', 'scripts/blob-delete-orphans.ts'])
+  it('@vercel/blob del() is used only by the cleanup helper the reviewed delete script and the admin delete route deps', () => {
+    const allowed = new Set(['lib/media/blobCleanup.ts', 'scripts/blob-delete-orphans.ts', 'lib/blobMigration/adminApiDeps.ts'])
     const offenders = files
       .filter((f) => /import\s*\{[^}]*\bdel\b[^}]*\}\s*from\s*['"]@vercel\/blob['"]|\bdel\s*\}\s*=\s*await\s+import\(\s*['"]@vercel\/blob['"]|\{\s*del\s*\}\s*=\s*await\s+import/.test(readFileSync(f, 'utf8')))
       .map(rel)
