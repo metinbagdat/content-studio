@@ -10,6 +10,7 @@ import {
   handleInventory,
   safeEqual,
   safeError,
+  isBlobMissingError,
   type AdminApiDeps,
 } from './adminApi'
 
@@ -224,5 +225,82 @@ describe('delete: server re-check', () => {
   it('answers 500 when the own blob host is unknown', async () => {
     const { deps } = makeDeps({ blobs, env: { BLOB_STORE_ID: '' } })
     expect((await call(deps, { items: [key(1)], confirm: true })).status).toBe(500)
+  })
+})
+
+describe('missing blobs are reported per item, never HTTP 500', () => {
+  const blobs: Blob[] = [
+    { pathname: key(1), uploadedAt: OLD, size: 10 },
+    { pathname: key(2), uploadedAt: OLD, size: 20 },
+  ]
+  const missingErr = () => Object.assign(new Error('Vercel Blob: The requested blob does not exist'), { name: 'Error' })
+  const namedErr = () => Object.assign(new Error('gone'), { name: 'BlobNotFoundError' })
+  const call = (deps: AdminApiDeps, body: unknown) => handleDelete(deps, { headers: headers(SECRET), body })
+  const statuses = (r: { body: Record<string, unknown> }) =>
+    Object.fromEntries((r.body.results as { pathname: string; status: string }[]).map((x) => [x.pathname, x.status]))
+
+  it('isBlobMissingError matches the SDK message/name but not store errors or other failures', () => {
+    expect(isBlobMissingError(missingErr())).toBe(true)
+    expect(isBlobMissingError(namedErr())).toBe(true)
+    expect(isBlobMissingError(new Error('Vercel Blob: This store does not exist.'))).toBe(false)
+    expect(isBlobMissingError(new Error('network down'))).toBe(false)
+    expect(isBlobMissingError(null)).toBe(false)
+  })
+
+  for (const [label, mk] of [['message', missingErr], ['BlobNotFoundError name', namedErr]] as const) {
+    for (const dry of [true, false]) {
+      it('head() throws (' + label + '), dryRun=' + dry + ' → 200 and per-item not-found, others still processed', async () => {
+        const { deps, del, head } = makeDeps({ blobs })
+        head.mockImplementation(async (u: string) => {
+          if (u.endsWith(key(1))) throw mk()
+          const b = blobs.find((x) => url(x.pathname) === u)
+          return b ? { url: u, pathname: b.pathname, size: b.size, uploadedAt: b.uploadedAt } : null
+        })
+        const r = await call(deps, { items: [key(1), key(2)], confirm: !dry, dryRun: dry })
+        expect(r.status).toBe(200)
+        expect(statuses(r)).toEqual({ [key(1)]: 'not-found', [key(2)]: dry ? 'would-delete' : 'deleted' })
+        expect((r.body.results as { reason?: string }[])[0].reason).toMatch(/artık yok/)
+        if (dry) expect(del).not.toHaveBeenCalled()
+        else expect(del).toHaveBeenCalledWith([url(key(2))])
+      })
+    }
+  }
+
+  it('head() throwing some other error still surfaces as 500 (not silently skipped)', async () => {
+    const { deps, head } = makeDeps({ blobs })
+    head.mockRejectedValue(new Error('Vercel Blob: Access denied'))
+    const r = await call(deps, { items: [key(1)], confirm: true })
+    expect(r.status).toBe(500)
+  })
+
+  it('del() throws "does not exist": gone items become not-found, the rest are deleted one by one', async () => {
+    const { deps, del, head } = makeDeps({ blobs })
+    let batchCalls = 0
+    del.mockImplementation(async (urls: string[]) => {
+      if (urls.length > 1 && batchCalls++ === 0) throw missingErr()
+    })
+    let firstRound = true
+    head.mockImplementation(async (u: string) => {
+      const b = blobs.find((x) => url(x.pathname) === u)
+      if (firstRound && u.endsWith(key(1))) {
+        // present during the pre-check; gone by the time del() runs
+        firstRound = false
+        return b ? { url: u, pathname: b.pathname, size: b.size, uploadedAt: b.uploadedAt } : null
+      }
+      if (u.endsWith(key(1))) return null
+      return b ? { url: u, pathname: b.pathname, size: b.size, uploadedAt: b.uploadedAt } : null
+    })
+    const r = await call(deps, { items: [key(1), key(2)], confirm: true })
+    expect(r.status).toBe(200)
+    expect(statuses(r)).toEqual({ [key(1)]: 'not-found', [key(2)]: 'deleted' })
+    expect(r.body.deleted).toBe(1)
+  })
+
+  it('del() throwing a non-missing error still marks items failed', async () => {
+    const { deps, del } = makeDeps({ blobs })
+    del.mockRejectedValue(new Error('boom'))
+    const r = await call(deps, { items: [key(1)], confirm: true })
+    expect(r.status).toBe(200)
+    expect(statuses(r)).toEqual({ [key(1)]: 'failed' })
   })
 })

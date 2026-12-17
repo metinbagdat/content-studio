@@ -14,16 +14,38 @@ export function isMarked(v: string | undefined): boolean {
  * Pick rows to delete from the reviewed CSV. Only rows the user marked ("sil" column) AND that the
  * inventory classified as orphan. "referenced" is NEVER deletable; "belirsiz" only with includeBelirsiz.
  */
+/**
+ * Pathnames listed in deleted-log.csv (lines: timestamp;pathname;size, no header). Tolerates BOM, CRLF and quotes.
+ */
+export function parseDeletedLog(text: string): Set<string> {
+  const out = new Set<string>()
+  for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line) continue
+    const parts = line.split(';')
+    if (parts.length < 2) continue
+    const p = parts[1].trim().replace(/^"|"$/g, '')
+    if (p && p.toLowerCase() !== 'pathname') out.add(p)
+  }
+  return out
+}
+
 export function selectDeletionCandidates(
   rows: CsvRow[],
-  opts: { includeBelirsiz?: boolean; max?: number } = {},
-): { eligible: Candidate[]; skipped: Skipped[]; marked: number } {
+  opts: { includeBelirsiz?: boolean; max?: number; alreadyDeleted?: Set<string> } = {},
+): { eligible: Candidate[]; skipped: Skipped[]; marked: number; alreadyDeleted: number } {
   const eligible: Candidate[] = []
   const skipped: Skipped[] = []
   let marked = 0
+  let alreadyDeleted = 0
   for (const r of rows) {
     if (!isMarked(r.sil)) continue
     marked++
+    // Rows deleted by an earlier run of the same CSV: drop them BEFORE --max so the next run takes the next batch.
+    if (opts.alreadyDeleted?.has((r.pathname ?? '').trim())) {
+      alreadyDeleted++
+      continue
+    }
     const pathname = (r.pathname ?? '').trim()
     const cls = (r.classification ?? '').trim().toLowerCase()
     const size = Number(r.size)
@@ -60,7 +82,7 @@ export function selectDeletionCandidates(
     for (const c of eligible.slice(max)) skipped.push({ pathname: c.pathname, reason: '--max sınırı aşıldı' })
     eligible.length = max
   }
-  return { eligible, skipped, marked }
+  return { eligible, skipped, marked, alreadyDeleted }
 }
 
 /** Every key must already be backed up (R2 or local folder) with the same size, otherwise it is not deleted. */

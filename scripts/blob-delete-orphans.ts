@@ -19,7 +19,7 @@ import path from 'node:path'
 import { del } from '@vercel/blob'
 import { formatBytes } from '../lib/blobMigration/classify'
 import { parseCsv } from '../lib/blobMigration/csv'
-import { chunk, gateOnBackup, selectDeletionCandidates } from '../lib/blobMigration/deletePlan'
+import { chunk, gateOnBackup, parseDeletedLog, selectDeletionCandidates } from '../lib/blobMigration/deletePlan'
 import { localSizes } from '../lib/blobMigration/localBackup'
 import { remoteConfigFromEnv, requestDelete, shouldUseRemote } from '../lib/blobMigration/adminClient'
 import { R2Client, r2ConfigFromEnv } from '../lib/blobMigration/r2'
@@ -61,7 +61,15 @@ async function main() {
 
   const rows = parseCsv(await readFile(csvPath, 'utf8'))
   console.log('CSV satırı: ' + rows.length)
-  const sel = selectDeletionCandidates(rows, { includeBelirsiz: flag('include-belirsiz'), max })
+  const logPath = path.join('blob-r2-out', 'deleted-log.csv')
+  let alreadyDeleted = new Set<string>()
+  try {
+    alreadyDeleted = parseDeletedLog(await readFile(logPath, 'utf8'))
+  } catch {
+    /* no log yet */
+  }
+  const sel = selectDeletionCandidates(rows, { includeBelirsiz: flag('include-belirsiz'), max, alreadyDeleted })
+  if (sel.alreadyDeleted) console.log('Daha önce silinmiş (deleted-log.csv): ' + sel.alreadyDeleted + ' satır atlandı → sıradaki grup işleniyor')
   console.log('İşaretli (sil): ' + sel.marked + ' → uygun: ' + sel.eligible.length + ', atlanan: ' + sel.skipped.length)
 
   console.log('Yedekte varlık/boyut kontrolü…')
@@ -117,7 +125,6 @@ async function main() {
   }
 
   await mkdir('blob-r2-out', { recursive: true })
-  const logPath = path.join('blob-r2-out', 'deleted-log.csv')
   let deleted = 0
   if (cfg) {
     deleted = await remoteBatches(true)

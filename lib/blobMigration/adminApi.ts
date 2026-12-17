@@ -38,6 +38,18 @@ export type AdminApiDeps = {
   loadMedia: (ids: string[]) => Promise<MediaRow[]>
 }
 
+/**
+ * True for "blob missing" errors: BlobNotFoundError (name may be plain "Error") or the message
+ * "Vercel Blob: The requested blob does not exist". Store-level errors ("This store does not exist") are NOT matched.
+ */
+export function isBlobMissingError(e: unknown): boolean {
+  if (!e || typeof e !== 'object') return false
+  const name = String((e as { name?: unknown }).name ?? '')
+  const msg = String((e as { message?: unknown }).message ?? '')
+  if (/store/i.test(msg) || /StoreNotFound/.test(name)) return false
+  return name === 'BlobNotFoundError' || /requested blob does not exist|blob\s*not\s*found/i.test(msg)
+}
+
 // ---- auth -------------------------------------------------------------------------------------------
 
 const DEFAULT_KEYS = new Set(['admin123', 'dev-admin-change-me'])
@@ -226,7 +238,14 @@ export async function handleDelete(
           if (host !== ownHost) return skip('url bizim Blob host’umuzda değil')
         }
         const url = 'https://' + ownHost + '/' + it.pathname
-        const h = await deps.head(url)
+        let h: Awaited<ReturnType<AdminApiDeps['head']>>
+        try {
+          h = await deps.head(url)
+        } catch (e) {
+          // already deleted / never existed → per-item result, never a 500 for the whole batch
+          if (isBlobMissingError(e)) return skip('blob artık yok (daha önce silinmiş)', 'not-found')
+          throw e
+        }
         if (!h) return skip('blob bulunamadı', 'not-found')
         if (h.pathname !== it.pathname) return skip('pathname uyuşmuyor')
         if (typeof it.size === 'number' && it.size !== h.size) return skip('boyut farklı (' + it.size + ' ≠ ' + h.size + ')')
@@ -256,7 +275,34 @@ export async function handleDelete(
         await deps.del(eligible.map((r) => r.url))
         for (const r of eligible) results.set(r.pathname, { pathname: r.pathname, status: 'deleted', classification: 'orphan' })
       } catch (e) {
-        for (const r of eligible) results.set(r.pathname, { pathname: r.pathname, status: 'failed', reason: safeError(e) })
+        if (!isBlobMissingError(e)) {
+          for (const r of eligible) results.set(r.pathname, { pathname: r.pathname, status: 'failed', reason: safeError(e) })
+        } else {
+          // A blob vanished between head() and del(): find out per item which ones are gone; delete the rest one by one.
+          for (const r of eligible) {
+            let gone = false
+            try {
+              gone = (await deps.head(r.url)) === null
+            } catch (e2) {
+              if (isBlobMissingError(e2)) gone = true
+              else {
+                results.set(r.pathname, { pathname: r.pathname, status: 'failed', reason: safeError(e2) })
+                continue
+              }
+            }
+            if (gone) {
+              results.set(r.pathname, { pathname: r.pathname, status: 'not-found', reason: 'blob artık yok (daha önce silinmiş)' })
+              continue
+            }
+            try {
+              await deps.del([r.url])
+              results.set(r.pathname, { pathname: r.pathname, status: 'deleted', classification: 'orphan' })
+            } catch (e3) {
+              if (isBlobMissingError(e3)) results.set(r.pathname, { pathname: r.pathname, status: 'not-found', reason: 'blob artık yok (daha önce silinmiş)' })
+              else results.set(r.pathname, { pathname: r.pathname, status: 'failed', reason: safeError(e3) })
+            }
+          }
+        }
       }
     }
 
