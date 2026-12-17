@@ -4,13 +4,8 @@
  */
 import { del, head, list } from '@vercel/blob'
 import type { MediaRow } from './classify'
-import type { AdminApiDeps } from './adminApi'
+import { isBlobMissingError, type AdminApiDeps } from './adminApi'
 import type { RawQuery } from './dbScan'
-
-function isNotFound(e: unknown): boolean {
-  const n = e instanceof Error ? e.name + ' ' + e.message : ''
-  return /BlobNotFound|not\s*found|404/i.test(n)
-}
 
 export async function productionAdminApiDeps(): Promise<AdminApiDeps> {
   const { prisma } = await import('../prisma')
@@ -27,7 +22,7 @@ export async function productionAdminApiDeps(): Promise<AdminApiDeps> {
         const h = await head(url)
         return { url: h.url, pathname: h.pathname, size: h.size, uploadedAt: h.uploadedAt }
       } catch (e) {
-        if (isNotFound(e)) return null
+        if (isBlobMissingError(e)) return null
         throw e
       }
     },

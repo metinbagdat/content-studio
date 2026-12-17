@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chunk, gateOnBackup, gateOnR2, isMarked, selectDeletionCandidates } from './deletePlan'
+import { chunk, gateOnBackup, gateOnR2, isMarked, selectDeletionCandidates, parseDeletedLog } from './deletePlan'
 
 const HOST = 'abc.public.blob.vercel-storage.com'
 const id = (n: number) => '0000000' + n + '-0000-4000-8000-000000000000'
@@ -76,5 +76,39 @@ describe('gateOnBackup (local folder)', () => {
 describe('chunk', () => {
   it('splits into small batches', () => {
     expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]])
+  })
+})
+
+
+describe('already-deleted rows (deleted-log.csv)', () => {
+  const row = (n: number) => ({
+    pathname: 'videos/' + id(n) + '.mp4',
+    url: 'https://abc.public.blob.vercel-storage.com/videos/' + id(n) + '.mp4',
+    size: '10',
+    classification: 'orphan',
+    sil: 'evet',
+  })
+  it('parseDeletedLog reads timestamp;pathname;size lines and tolerates BOM/CRLF/header', () => {
+    const text = '\uFEFF2026-12-17T10:00:00.000Z;videos/' + id(1) + '.mp4;10\r\n2026-12-17T10:00:01.000Z;videos/' + id(2) + '.mp4;11\r\n\r\nbad line\r\n'
+    const set = parseDeletedLog(text)
+    expect([...set].sort()).toEqual(['videos/' + id(1) + '.mp4', 'videos/' + id(2) + '.mp4'])
+    expect(parseDeletedLog('timestamp;pathname;size\n').size).toBe(0)
+  })
+  it('excludes already-deleted pathnames BEFORE applying --max, so a re-run takes the next batch', () => {
+    const rows = [1, 2, 3, 4, 5].map(row)
+    const first = selectDeletionCandidates(rows, { max: 2 })
+    expect(first.eligible.map((c) => c.pathname)).toEqual([row(1).pathname, row(2).pathname])
+    const done = parseDeletedLog(first.eligible.map((c) => '2026-12-17T10:00:00Z;' + c.pathname + ';' + c.size).join('\n'))
+    const second = selectDeletionCandidates(rows, { max: 2, alreadyDeleted: done })
+    expect(second.alreadyDeleted).toBe(2)
+    expect(second.eligible.map((c) => c.pathname)).toEqual([row(3).pathname, row(4).pathname])
+    expect(second.marked).toBe(5)
+    const third = selectDeletionCandidates(rows, { max: 2, alreadyDeleted: new Set(rows.slice(0, 4).map((r) => r.pathname)) })
+    expect(third.eligible.map((c) => c.pathname)).toEqual([row(5).pathname])
+  })
+  it('without a log nothing changes', () => {
+    const r = selectDeletionCandidates([1, 2].map(row), { max: 100 })
+    expect(r.eligible).toHaveLength(2)
+    expect(r.alreadyDeleted).toBe(0)
   })
 })
