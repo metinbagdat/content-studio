@@ -37,3 +37,12 @@ describe('parent templates (CS-PAR-02)', () => {
     ).toThrow(/8 şablon/)
   })
 })
+
+describe('parent email CTA targets', () => {
+  it('V-E8 links to the live /analiz page (not the 404 /veli/analiz)', () => {
+    const all = PARENT_TEMPLATES_PACK.emails.map((e) => e.html).join(' ')
+    expect(all.includes('/veli/analiz')).toBe(false)
+    const ve8 = PARENT_TEMPLATES_PACK.emails.find((e) => e.id === 'V-E8')
+    expect(ve8?.html).toContain('href="https://egitim.today/analiz?audience=parent&amp;utm_persona=parent&amp;utm_content=ve8"')
+  })
+})

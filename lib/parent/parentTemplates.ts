@@ -316,7 +316,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'WhatsApp’tan kısa hatırlatma çoğu zaman yeterlidir. Linki yeniden gönderebilirsiniz.',
       ],
       ctaLabel: 'Linki yeniden gönderin',
-      ctaHref: 'https://egitim.today/veli/analiz?utm_persona=parent&utm_content=ve8',
+      ctaHref: 'https://egitim.today/analiz?audience=parent&utm_persona=parent&utm_content=ve8',
     }),
   },
 ]
