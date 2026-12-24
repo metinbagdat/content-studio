@@ -45,3 +45,11 @@ describe('sample parent report (CS-PAR-01)', () => {
     ).toThrow(/\+3/)
   })
 })
+
+describe('sample parent report CTA', () => {
+  it('points to the live /analiz page (not the 404 /veli/analiz)', () => {
+    const href = ALI_SAMPLE_PARENT_REPORT.cta.href
+    expect(href).toBe('/analiz?audience=parent&utm_persona=parent&utm_content=rapor_ornegi')
+    expect(href.includes('/veli/analiz')).toBe(false)
+  })
+})

@@ -150,7 +150,7 @@ export const ALI_SAMPLE_PARENT_REPORT: SampleParentReport = {
   },
   cta: {
     label: 'Kendi çocuğunuz için analiz başlatın',
-    href: '/veli/analiz?utm_persona=parent&utm_content=rapor_ornegi',
+    href: '/analiz?audience=parent&utm_persona=parent&utm_content=rapor_ornegi',
   },
 }
 
