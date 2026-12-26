@@ -106,6 +106,10 @@ Legacy alias (plugin hâlâ okur):
 
 Idempotent on `post_id` (`wp-post:{id}` tag). Creates a `ContentSource` and queues the existing SM pipeline.
 
+`safe-samurai-protocol.php` now resolves `CS_WEBHOOK_URL` / `CS_WEBHOOK_SECRET` first (falling back to `CONNECT_STUDIO_WEBHOOK_URL` / `CONNECT_STUDIO_API_KEY`), sends both `x-wp-webhook-secret` and `X-API-Key` when defined, honors `CS_WEBHOOK_POST_TYPES`, and echoes `_is_ai_generated`, `_safe_samurai_approved`, and `_cs_safe_samurai_validated` in `meta`. Upload the updated plugin ZIP to Hostinger after merging in `wp-seo-hub`.
+
+The webhook receiver compares secrets with `crypto.timingSafeEqual` and forwards explicit `body.slug` to `notifyLearnconContentPublished`.
+
 ## Decision: no Soro autopilot
 
 [Soro](https://trysoro.com) writes **and publishes** daily to WordPress. That bypasses Safe samurAI, fights Content Studio for the same URLs, and is not a HPV/volume API (`SEO_API_KEY` expects `/keywords?q=`).

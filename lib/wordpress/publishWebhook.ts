@@ -52,10 +52,12 @@ export async function handleWordpressPublishWebhook(body: WordpressPublishedPayl
 
   if (result.ok) {
     const link = String(body.link || body.url || '').trim()
+    const slug = body.slug ? String(body.slug).trim() : undefined
     scheduleLearnconGrowthNotify({
       csSourceId: result.sourceId || null,
       publishedUrl: link,
       link,
+      slug,
       platform: String(body.post_type || 'wordpress'),
     })
   }
