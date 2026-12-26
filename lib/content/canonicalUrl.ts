@@ -1,5 +1,4 @@
 import type { SocialPlatform } from '@prisma/client'
-import { brandCta } from '@content-studio/core/auth'
 import { PLATFORM_FORMATS } from '@content-studio/core/platforms/formats'
 
 const WP_LINK = 'wp-link:'
@@ -27,10 +26,43 @@ export function canonicalArticleUrl(tags: string[] | undefined | null): string |
   return undefined
 }
 
-export function shareCtaBlock(articleUrl?: string): string {
-  const brand = brandCta()
+/**
+ * #2153 — SM CTA hedefi egitim.today/analiz + UTM (utm_medium=social).
+ * utm_source platform adıdır; learncon /analiz kanal kartı bunu "Sosyal medya" sayar.
+ */
+export const ANALIZ_SM_CAMPAIGN = 'sm_analiz'
+
+const SM_UTM_SOURCE: Partial<Record<SocialPlatform, string>> = {
+  INSTAGRAM: 'instagram',
+  TIKTOK: 'tiktok',
+  YOUTUBE: 'youtube',
+  FACEBOOK: 'facebook',
+  LINKEDIN: 'linkedin',
+  TELEGRAM: 'telegram',
+  PINTEREST: 'pinterest',
+  TWITTER: 'x',
+}
+
+export function analizSmCtaUrl(platform?: SocialPlatform | string | null): string {
+  const key = String(platform || '').toUpperCase() as SocialPlatform
+  const source = SM_UTM_SOURCE[key] || 'social'
+  const params = new URLSearchParams({
+    utm_source: source,
+    utm_medium: 'social',
+    utm_campaign: ANALIZ_SM_CAMPAIGN,
+  })
+  return 'https://egitim.today/analiz?' + params.toString()
+}
+
+/** Paylaşım CTA satırı: /analiz + platform UTM. */
+export function analizSmCtaLine(platform?: SocialPlatform | string | null): string {
+  return '\n\n→ Ücretsiz analiz: ' + analizSmCtaUrl(platform)
+}
+
+export function shareCtaBlock(articleUrl?: string, platform?: SocialPlatform | string | null): string {
+  const brand = analizSmCtaLine(platform)
   if (!articleUrl) return brand
-  return `${brand}\nYazı: ${articleUrl}`
+  return brand + '\nYazı: ' + articleUrl
 }
 
 /**
@@ -50,7 +82,7 @@ export function withShareCta(
     if (!articleUrl) return head
     return `${head}\nYazı: ${articleUrl}`
   }
-  const suffix = shareCtaBlock(articleUrl)
+  const suffix = shareCtaBlock(articleUrl, platform)
   const room = Math.max(0, max - suffix.length)
   const head = body.length <= room ? body : `${body.slice(0, Math.max(0, room - 1)).trim()}…`
   const out = `${head}${suffix}`
@@ -58,7 +90,8 @@ export function withShareCta(
 }
 
 export function youtubeDescriptionFooter(articleUrl?: string): string {
-  const brand = '\n\n🔗 egitim.today | LEARNCONNECT.NET'
+  // #2153 — YouTube açıklaması /analiz + UTM'ye yönlendirir; marka satırı korunur.
+  const brand = '\n\n🔗 Ücretsiz analiz: ' + analizSmCtaUrl('YOUTUBE') + '\negitim.today | LEARNCONNECT.NET'
   if (!articleUrl) return brand
   return `${brand}\nYazı: ${articleUrl}`
 }

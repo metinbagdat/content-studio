@@ -57,6 +57,7 @@ export default function CalendarPage() {
   const [posts, setPosts] = useState<any[]>([])
   const [pipelines, setPipelines] = useState<PipelineRow[]>([])
   const [adaptiveSlots, setAdaptiveSlots] = useState<AdaptiveRow[]>([])
+  const [weeklyAnalizCta, setWeeklyAnalizCta] = useState<any>(null)
   const [pipelineId, setPipelineId] = useState('')
   const [preview, setPreview] = useState<Preview | null>(null)
   const [approvedOnly, setApprovedOnly] = useState(true)
@@ -86,6 +87,7 @@ export default function CalendarPage() {
     const data = await res.json()
     setPipelines(data.pipelines || [])
     setAdaptiveSlots(data.adaptiveSlots || [])
+    setWeeklyAnalizCta(data.weeklyAnalizCta || null)
   }, [adminKey])
 
   const load = useCallback(async () => {
@@ -310,6 +312,30 @@ export default function CalendarPage() {
             </HoverExpandList>
           </div>
         ) : null}
+      </section>
+
+      <section data-testid="weekly-analiz-cta" style={{ margin: '1rem 0' }}>
+        <h2>Haftalık SM → /analiz CTA (#2153)</h2>
+        {weeklyAnalizCta ? (
+          <>
+            <p className="muted">
+              Bu hafta (Pazartesi–Pazar, İstanbul) TikTok / Instagram / YouTube: {weeklyAnalizCta.withAnalizCta} /{' '}
+              {weeklyAnalizCta.totalPosts} post /analiz + UTM CTA taşıyor.
+              {weeklyAnalizCta.minimum
+                ? ` Haftalık minimum: ${weeklyAnalizCta.minimum} — ${weeklyAnalizCta.meetsMinimum ? 'karşılandı' : 'eksik'}.`
+                : ' Haftalık minimum (N) tanımlı değil; SM_ANALIZ_WEEKLY_MIN ile ayarlanır.'}
+            </p>
+            <ul className="muted">
+              {(weeklyAnalizCta.rows || []).map((r: any) => (
+                <li key={r.platform}>
+                  {r.platform}: {r.withAnalizCta} / {r.posts}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="muted">Haftalık CTA özeti yüklenmedi.</p>
+        )}
       </section>
 
       <h2>Planlanan / yayınlanan postlar</h2>

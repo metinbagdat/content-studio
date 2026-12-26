@@ -1,5 +1,5 @@
 import { ContentType } from '@prisma/client'
-import { brandCta } from '@content-studio/core/auth'
+import { analizSmCtaLine } from '../content/canonicalUrl'
 import { chatCompletionWithFailover, resolveLlm } from './llmClient'
 import { captionMetadataWithImage } from '../social/brandImage'
 import { fallbackPodcastScript, tryParsePodcastScript } from '../media/podcastSchema'
@@ -12,7 +12,7 @@ export type { TransformKind, TransformOptions }
 
 function mockTransform(kind: TransformKind, title: string, content: string) {
   const snippet = content.slice(0, 280).replace(/\s+/g, ' ').trim()
-  const cta = brandCta()
+  const cta = analizSmCtaLine('social')
   switch (kind) {
     case 'SOCIAL_CAPTION':
       return {
@@ -231,7 +231,7 @@ export async function generateTransform(
   return {
     // BLOG_POST titles go to WordPress verbatim (title + slug) — no internal kind label.
     title: kind === 'BLOG_POST' ? title : `${kind}: ${title}`,
-    content: text + (kind === 'SOCIAL_CAPTION' ? brandCta() : ''),
+    content: text + (kind === 'SOCIAL_CAPTION' ? analizSmCtaLine('social') : ''),
     metadata,
   }
 }
