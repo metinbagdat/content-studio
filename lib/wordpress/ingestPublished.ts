@@ -8,6 +8,7 @@ export type WordpressPublishedPayload = {
   post_id?: number | string
   postId?: number | string
   title?: string
+  slug?: string
   link?: string
   url?: string
   post_type?: string

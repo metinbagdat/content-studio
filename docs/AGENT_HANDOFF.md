@@ -10,6 +10,13 @@ re-discover from scratch, add an entry here before you stop.
 
 ---
 
+## 2026-12-26 — WP webhook sözleşme uyumu + hardening
+
+- `wp-seo-hub` draft PR `#105`: `safe-samurai-protocol.php` artık `CS_WEBHOOK_URL`/`CS_WEBHOOK_SECRET` (fallback `CONNECT_STUDIO_*`), `x-wp-webhook-secret` + `X-API-Key`, `CS_WEBHOOK_POST_TYPES`, Safe SamurAI meta echo ve `publish_post`/`save_post` onay yarışı düzeltmesini içeriyor. Merge sonrası Hostinger'a güncel plugin ZIP yüklenmeli.
+- `content-studio` (`fix/wp-webhook-hardening-slug`): `wordpress-published/route.ts` `crypto.timingSafeEqual`, `ingestPublished.ts` + `publishWebhook.ts` açık `slug` iletimi, `scripts/wp-webhook-smoke.mjs` sayısal `post_id` (`99YYMMDD`; önceki `smoke-...` `parsePostId()` tarafından reddediliyordu).
+
+---
+
 ## 2026-12-11 — sync/ops: MP3, Arı video, Blob SENSITIVE, social soft-fail
 
 - Dashboard 2 eksik MP3 (`3cd906c8`, `d3b6a441`): kısa stub’du; Groq regenerate ~5–6 dk, kalite kapısı 480 altı → `allowLowQuality` ile seslendirildi (`needsAudioHint=0`).

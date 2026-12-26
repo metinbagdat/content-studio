@@ -18,14 +18,17 @@ if (!secret) {
   process.exit(1)
 }
 
-const postId = `smoke-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`
+const dateStamp = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+const postId = Number(`99${dateStamp.slice(2)}`)
+const slug = `smoke-test-${dateStamp}`
 const payload = {
   post_id: postId,
-  title: `[CS smoke] Webhook test ${postId}`,
-  link: `https://blog.egitim.today/smoke-test-${postId}`,
+  title: `[CS smoke] Webhook test ${dateStamp}`,
+  slug,
+  link: `https://blog.egitim.today/yazilar/${slug}`,
   post_type: 'post',
   content: '<p>Automated webhook smoke test — safe to delete in WP.</p>',
-  meta: { cs_safe_samurai_validated: 'yes' },
+  meta: { _is_ai_generated: 'yes', _safe_samurai_approved: 'yes', cs_safe_samurai_validated: 'yes' },
 }
 
 const headers = process.env.WP_PUBLISH_WEBHOOK_SECRET

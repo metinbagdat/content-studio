@@ -1,9 +1,18 @@
+import { timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import type { WordpressPublishedPayload } from '@/lib/wordpress/ingestPublished'
 import { handleWordpressPublishWebhook } from '@/lib/wordpress/publishWebhook'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
+
+function safeEqual(a: string, b: string): boolean {
+  if (!a || !b) return false
+  const bufA = Buffer.from(a)
+  const bufB = Buffer.from(b)
+  if (bufA.length !== bufB.length) return false
+  return timingSafeEqual(bufA, bufB)
+}
 
 /**
  * Auth for WP → CS publish webhook.
@@ -21,13 +30,10 @@ function isAuthorized(req: NextRequest): boolean {
     (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim()
 
   if (dedicated) {
-    return headerSecret.length > 0 && headerSecret === dedicated
+    return safeEqual(headerSecret, dedicated)
   }
   if (!legacy) return false
-  return (
-    (headerApi.length > 0 && headerApi === legacy) ||
-    (headerSecret.length > 0 && headerSecret === legacy)
-  )
+  return safeEqual(headerApi, legacy) || safeEqual(headerSecret, legacy)
 }
 
 function authConfigured(): boolean {
