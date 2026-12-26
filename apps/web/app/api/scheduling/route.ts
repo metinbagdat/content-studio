@@ -6,6 +6,11 @@ import {
   previewDistributionSchedule,
 } from '@/lib/scheduling/applyDistributionCalendar'
 import { getAdaptiveSlotReport } from '@/lib/scheduling/postingPerformance'
+import {
+  istanbulWeekRange,
+  summarizeWeeklyAnalizCta,
+  weeklyAnalizMinimumFromEnv,
+} from '@/lib/scheduling/weeklyAnalizCta'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +32,26 @@ export async function GET(req: NextRequest) {
       return Boolean(cfg.distributionCalendar)
     })
     const adaptiveSlots = await getAdaptiveSlotReport()
+    // #2153 — bu haftanın TikTok/IG/YT postlarında /analiz + UTM CTA sayısı (salt okunur).
+    let weeklyAnalizCta = null
+    try {
+      const { start, end } = istanbulWeekRange()
+      const weekPosts = await prisma.socialMediaPost.findMany({
+        where: {
+          platform: { in: ['TIKTOK', 'INSTAGRAM', 'YOUTUBE'] },
+          status: { in: ['SCHEDULED', 'PUBLISHING', 'PUBLISHED'] },
+          OR: [
+            { scheduledAt: { gte: start, lt: end } },
+            { scheduledAt: null, publishedAt: { gte: start, lt: end } },
+          ],
+        },
+        select: { platform: true, status: true, postContent: true, scheduledAt: true, publishedAt: true },
+        take: 2000,
+      })
+      weeklyAnalizCta = summarizeWeeklyAnalizCta(weekPosts, { minimum: weeklyAnalizMinimumFromEnv() })
+    } catch (err) {
+      console.warn('[scheduling] weekly analiz CTA summary failed', err)
+    }
     return NextResponse.json({
       pipelines: withCalendar.map((p) => {
         const cfg = p.config && typeof p.config === 'object' ? (p.config as Record<string, unknown>) : {}
@@ -42,6 +67,7 @@ export async function GET(req: NextRequest) {
         }
       }),
       adaptiveSlots,
+      weeklyAnalizCta,
     })
   }
 
