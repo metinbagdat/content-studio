@@ -15,6 +15,7 @@ import type { AtomKind, DerivativeDraft, GenerateDerivativesInput, GenerateDeriv
 import { appendSegmentHashtags } from '../audience/segments'
 import { resolveAudienceSegment } from '../audience/resolveAudienceSegment'
 import { withShareCta, shareCtaBlock } from '../content/canonicalUrl'
+import { applyRoleLeadMagnetCta } from '../growth/roleLeadMagnetCta'
 import { stampDraftQuality } from '../quality/qualityStamp'
 import {
   TRANSFORM_SYSTEM_PROMPT,
@@ -539,10 +540,12 @@ export async function generateAllDerivatives(
       // One bad item (e.g. a ContentType enum value not yet migrated on this DB) must not
       // take down the other ~49 already-generated pieces — persist what we can, report the rest.
       try {
+        // learncon #2171: segment veli → /veli, eğitimci → /ogretmen; diğerleri /analiz + audience=student.
+        const roleContent = applyRoleLeadMagnetCta(d.content, segment)
         const content =
           d.contentType === 'SOCIAL_CAPTION' || d.contentType === 'TWITTER_THREAD'
-            ? appendSegmentHashtags(d.content, segment)
-            : d.content
+            ? appendSegmentHashtags(roleContent, segment)
+            : roleContent
         const stamped = await stampDraftQuality({
           title: d.title,
           content,

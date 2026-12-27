@@ -15,6 +15,7 @@ import { buildYouTubePostContent } from './social/publishVideo'
 import { preparePostForPublish } from './social/preparePublish'
 import { DEFAULT_PIPELINE_PLATFORMS, normalizePlatforms } from '@content-studio/core/platforms/targets'
 import { platformsForSegment, withSegmentTag } from './audience/segments'
+import { applyRoleLeadMagnetCta } from './growth/roleLeadMagnetCta'
 import { resolveAudienceSegment } from './audience/resolveAudienceSegment'
 import { metaBulkPublishGapMs } from './social/metaReview'
 import { splitArticleForEpisodes, suggestedPodcastEpisodeCount } from './media/podcastEpisodes'
@@ -237,7 +238,16 @@ export async function processPipeline(pipelineId: string) {
         continue
       }
 
-      const out = await generateTransform(kind, pipeline.source.title, pipeline.source.content)
+      const generated = await generateTransform(kind, pipeline.source.title, pipeline.source.content)
+      // learncon #2171: SM CTA segmentine göre rol landing'i + audience (birinci taraf opt-in).
+      const { segment: sourceSegment } = await resolveAudienceSegment(
+        [pipeline.source.title, pipeline.source.content].join('\n'),
+        pipeline.source.tags,
+      )
+      const out = {
+        ...generated,
+        content: applyRoleLeadMagnetCta(generated.content, sourceSegment),
+      }
       const meta: Record<string, unknown> = {
         ...(out.metadata && typeof out.metadata === 'object' ? out.metadata : {}),
         ...(articleUrl ? { articleUrl } : {}),

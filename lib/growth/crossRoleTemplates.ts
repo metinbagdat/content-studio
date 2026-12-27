@@ -78,7 +78,7 @@ export const CROSS_ROLE_PACK: CrossRolePack = {
         'Merhaba, çocuğumuzun TYT analizinde net +3 ve süre %38 iyileşti. Örnek rapor: {{cta}} — istersen sen de bak.',
       bodyEn:
         'Hi — our child’s TYT analysis showed +3 net and 38% time gain. Sample report: {{cta}} if useful.',
-      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=parent_ref',
+      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=parent_ref&audience=parent',
       notesTr: 'Veli→veli referans; CS-PAR-01 resmi ton.',
     },
     {
@@ -93,7 +93,7 @@ export const CROSS_ROLE_PACK: CrossRolePack = {
         'Sayın Veli,\n\n{{schoolName}} olarak bu dönem önkoşul haritası pilotunda sınıf bazlı ilerlemeyi paylaşıyoruz (kişisel not değil). Özet: {{cta}}\n\nSaygılarımızla,\n{{schoolName}}',
       bodyEn:
         'Dear Parent,\n\n{{schoolName}} is sharing class-level prerequisite progress from this term’s pilot (not personal grades). Summary: {{cta}}\n\nBest regards,\n{{schoolName}}',
-      ctaHref: 'https://egitim.today/kurumlar/veli-ozet?utm_content=inst_to_parent',
+      ctaHref: 'https://egitim.today/kurumlar/veli-ozet?utm_content=inst_to_parent&audience=org',
       notesTr: 'Kurum→veli bilgilendirme; ROI/kurumsal ton, gizlilik notu.',
     },
     {
@@ -106,7 +106,7 @@ export const CROSS_ROLE_PACK: CrossRolePack = {
         'Merhaba — sınıfta önkoşul haritasını ücretsiz denedim, net etkisi net görünüyor. Sen de bak: {{cta}} (2 dk, kayıt yok).',
       bodyEn:
         'Hi — tried the free prerequisite map with my class; impact is clear. Try it: {{cta}} (2 min, no signup).',
-      ctaHref: 'https://egitim.today/ogretmen?utm_content=peer_invite',
+      ctaHref: 'https://egitim.today/ogretmen?utm_content=peer_invite&audience=teacher',
       notesTr: 'Meslektaş ek davet; ücret/“AI” yok.',
     },
     {

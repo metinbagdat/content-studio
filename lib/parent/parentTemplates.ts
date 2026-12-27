@@ -85,7 +85,7 @@ export const PARENT_TONE_GUIDE: ParentToneGuide = {
     'Suçlayıcı “neden çalışmıyor?” tonu',
     'Öğrenci slang’i (S8 “vay be” dili veliye gitmez)',
   ],
-  ctaDefault: 'https://egitim.today/veli?utm_persona=parent',
+  ctaDefault: 'https://egitim.today/veli?utm_persona=parent&audience=parent',
 }
 
 export const V1_IG_CAROUSEL: IgCarouselSlide[] = [
@@ -159,7 +159,7 @@ export const V1_YOUTUBE: YoutubeScript = {
       ],
     },
   ],
-  cta: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=yt_v1',
+  cta: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=yt_v1&audience=parent',
 }
 
 export const V1_FACEBOOK_AD: FacebookAdCopy = {
@@ -211,7 +211,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Raporda grafik, konu kırılımı ve destekleyici konuşma önerisi bir arada.',
       ],
       ctaLabel: 'Örnek raporu açın',
-      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve1',
+      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve1&audience=parent',
     }),
   },
   {
@@ -226,7 +226,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Örnek raporda “logaritma → üstel/üslü” gibi zincirleri net görürsünüz; konuşmayı suçlamadan yönlendirebilirsiniz.',
       ],
       ctaLabel: 'Önkoşul örneğine bakın',
-      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve2',
+      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve2&audience=parent',
     }),
   },
   {
@@ -241,7 +241,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Ali örneğinde üslü yükselmiş; sonraki odak denklem tipleri.',
       ],
       ctaLabel: 'Konu kırılımını görün',
-      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve3',
+      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve3&audience=parent',
     }),
   },
   {
@@ -256,7 +256,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Hazırsanız 7 günlük deneme ile kendi çocuğunuzun özetini açabilirsiniz.',
       ],
       ctaLabel: 'Denemeyi inceleyin',
-      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve4',
+      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve4&audience=parent',
     }),
   },
   {
@@ -271,7 +271,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Kendi çocuğunuz için aynı formatı deneme ile deneyebilirsiniz.',
       ],
       ctaLabel: 'Örneği tekrar açın',
-      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve5',
+      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=ve5&audience=parent',
     }),
   },
   {
@@ -286,7 +286,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'Ödeme sonrası ilk haftalık rapor bir sonraki Pazartesi özetine düşer.',
       ],
       ctaLabel: 'Planı inceleyin',
-      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve6',
+      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve6&audience=parent',
     }),
   },
   {
@@ -301,7 +301,7 @@ export const VE_EMAIL_TEMPLATES: VeEmailTemplate[] = [
         'PDF indirilebilir özet LearnCon veli panelinden gelir.',
       ],
       ctaLabel: 'Veli paneline gidin',
-      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve7',
+      ctaHref: 'https://egitim.today/veli?utm_persona=parent&utm_content=ve7&audience=parent',
     }),
   },
   {
