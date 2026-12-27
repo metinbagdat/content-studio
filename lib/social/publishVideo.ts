@@ -2,6 +2,7 @@ import type { ContentType } from '@prisma/client'
 import { prisma } from '../prisma'
 import { formatForPlatform } from '@content-studio/core/platforms/formats'
 import { youtubeDescriptionFooter } from '../content/canonicalUrl'
+import { applyRoleLeadMagnetCta } from '../growth/roleLeadMagnetCta'
 import { generateVideoVariants, generateTikTokVideo } from '../video/generateVideo'
 import { generatePodcastVideo } from '../video/generatePodcastVideo'
 import type { AspectRatio } from '../video/renderVideo'
@@ -63,7 +64,12 @@ export function buildYouTubeMetadata(input: {
   const articleUrl =
     input.articleUrl ||
     (typeof meta.articleUrl === 'string' ? meta.articleUrl : undefined)
-  const footer = youtubeDescriptionFooter(articleUrl)
+  // learncon #2171: segment metadata varsa rol landing'i + audience; yoksa /analiz + audience=student.
+  const footer = applyRoleLeadMagnetCta(
+    youtubeDescriptionFooter(articleUrl),
+    typeof meta.segment === 'string' ? meta.segment : null,
+    'YOUTUBE',
+  )
   const baseTitle = input.title || input.sourceTitle || 'egitim.today'
   const tags = ['egitim', 'education', 'learnconnect', 'egitimtoday']
   if (isShort) tags.push('Shorts')

@@ -66,7 +66,7 @@ export const LOOP_STRATEGY_PACK: LoopStrategyPack = {
         'CS-TCH-02 dilinde 1 sayfalık sınıf ısı haritası + “öğrenciler bu linkle katılsın” QR/metin. Meslektaş tonu, ücretsiz vurgu.',
       assetBriefEn:
         'One-pager class heat map (CS-TCH-02 voice) + join link/QR for students. Peer tone, free tool emphasis.',
-      ctaHref: 'https://egitim.today/ogretmen?utm_content=class_amplify',
+      ctaHref: 'https://egitim.today/ogretmen?utm_content=class_amplify&audience=teacher',
       channelHints: ['WhatsApp sınıf grubu', 'e-okul duyuru', 'LinkedIn kısa'],
     },
     {
@@ -82,7 +82,7 @@ export const LOOP_STRATEGY_PACK: LoopStrategyPack = {
         'CS-INST-02’den 1 sayfa: Logaritma %32 → üstel müdahale → +1,2 net. ROI dili, pilot 4 hafta CTA (CS-INST-01).',
       assetBriefEn:
         'One-pager from CS-INST-02: Logarithm 32% → exponential intervention → +1.2 net. ROI voice, 4-week pilot CTA.',
-      ctaHref: 'https://egitim.today/kurumlar?utm_content=teacher_case',
+      ctaHref: 'https://egitim.today/kurumlar?utm_content=teacher_case&audience=org',
       channelHints: ['Öğretmen→müdür e-posta', 'zümre sunumu'],
     },
     {
@@ -98,7 +98,7 @@ export const LOOP_STRATEGY_PACK: LoopStrategyPack = {
         'CS-PAR-01 Ali kartı: +3 net / %38 + “başka veliye göster” resmi ton. WhatsApp öncelikli, utm_persona=parent.',
       assetBriefEn:
         'CS-PAR-01 Ali card: +3 net / 38% + “show another parent” formal tone. WhatsApp-first, utm_persona=parent.',
-      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=parent_ref',
+      ctaHref: 'https://egitim.today/veli/rapor-ornegi?utm_persona=parent&utm_content=parent_ref&audience=parent',
       channelHints: ['WhatsApp', 'veli WhatsApp grupları'],
     },
   ],
