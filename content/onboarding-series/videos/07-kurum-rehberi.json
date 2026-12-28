@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "kurum-rehberi",
+  "order": 7,
+  "role": "institution",
+  "roleLabel": "Kurum / Okul",
+  "kind": "guide",
+  "title": "Video 4 — Kurum / Okul Rehberi",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 140,
+    "max": 190
+  },
+  "estimatedDurationSec": 155.3,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Giriş",
+      "startSec": 0,
+      "endSec": 15.9,
+      "narration": "Merhaba, hoş geldiniz! Bu videoda egitim.today kurum ve okul panelini tanıtacağız. Öğretmen ve öğrenci yönetiminden kurum kurslarına, veri koruma ve hizmet düzeyi çerçevesinden ortaklık sözleşmesine kadar temel adımları göreceğiz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/kurumlar",
+          "screen": "Kurumlar tanıtım sayfası",
+          "action": "Kurum landing sayfasını ve pilot başvurusunu göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Kurum paneli ve genel bakış",
+      "startSec": 15.9,
+      "endSec": 38.3,
+      "narration": "Kurum yöneticisi olarak giriş yaptığınızda Okul Yönetim Paneli açılır. Genel Bakış sekmesinde toplam öğrenci, bu hafta aktif olanlar, ortalama XP ve ortalama seri bilgilerini görürsünüz. Riskli öğrenciler listesi, destek gereken öğrencileri öne çıkarır. Bu özet, kurum genelindeki çalışma düzenini haftalık olarak değerlendirmenize yardımcı olur.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Okul Yönetim Paneli",
+          "action": "\"Genel Bakış\" sekmesini, istatistik kartlarını ve \"Riskli öğrenciler\" listesini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Öğretmen ve öğrenci yönetimi",
+      "startSec": 38.3,
+      "endSec": 69,
+      "narration": "Öğretmenler sekmesinden kurumunuza öğretmen ekler, Öğrenciler ve Sınıflar sekmelerinden kayıtları düzenlersiniz. Davet Et sekmesindeki toplu davet ile e-posta listesi göndererek öğretmen ve öğrencilerinizi kurumunuza bağlarsınız. Davet edilen kullanıcılar katılım adımını tamamlar. Toplu davet, dönem başında çok sayıda kullanıcıyı tek tek eklemek yerine hızlıca kuruma bağlamanızı sağlar.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Öğretmenler sekmesi",
+          "action": "\"Öğretmenler\" sekmesine geç",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/school",
+          "screen": "Öğrenciler ve Sınıflar",
+          "action": "\"Öğrenciler\" ve \"Sınıflar\" sekmelerini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-3",
+          "url": "https://www.egitim.today/school",
+          "screen": "Davet Et sekmesi",
+          "action": "\"Toplu Davet Gönder\" alanını göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-4",
+          "url": "https://www.egitim.today/school/join",
+          "screen": "Kuruma katılım",
+          "action": "Katılım sayfasını kısa göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kurum kursları ve ayarlar",
+      "startSec": 69,
+      "endSec": 97.2,
+      "narration": "Katalog sekmesinde kurum kurslarınızı tanımlar ve yeni kurs eklersiniz. Atamalar ve Denemeler sekmeleriyle içerikleri sınıflara yönlendirir, Rapor sekmesinden sonuçları izlersiniz. Ayarlar sekmesinde okul adı, kurum tipi, logo ve marka rengi gibi kurum kimliği alanlarını düzenlersiniz. Marka rengi ve logo, panelin kurumunuza ait bir görünüm kazanmasını sağlar.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Katalog sekmesi",
+          "action": "\"Katalog\" sekmesi ve \"Kurs ekle\" alanını göster",
+          "auth": "login"
+        },
+        {
+          "id": "s4-2",
+          "url": "https://www.egitim.today/school",
+          "screen": "Rapor sekmesi",
+          "action": "\"Rapor\" sekmesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s4-3",
+          "url": "https://www.egitim.today/school",
+          "screen": "Ayarlar sekmesi",
+          "action": "\"Okul Ayarları\" içinde kurum tipi, logo ve marka rengini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "DPA, SLA ve ortaklık çerçevesi",
+      "startSec": 97.2,
+      "endSec": 120.9,
+      "narration": "Kurumlarla çalışmada öğrenci verilerinin korunması için veri işleme sözleşmesi, yani DPA kaydı tutulur. Hizmet düzeyi, yani SLA takibi ve ortak eğitim programları ise kurumsal ortaklık yol haritasının bir parçası olarak aşamalı şekilde açılacaktır. Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde sistematik hale getirilir.",
+      "shots": [
+        {
+          "id": "s5-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Okul Yönetim Paneli",
+          "action": "Panel üzerine \"DPA · SLA · Ortak eğitim programları\" başlık kartı ekle",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kurumsal ortaklık sözleşmesi",
+      "startSec": 120.9,
+      "endSec": 139.4,
+      "narration": "Rol Sözleşmeleri sayfasında kurumsal ortaklık koşullarını okursunuz. Ortaklık yapısı, bilgi paylaşımı, öğrenci kayıtları ve kurs yönetimi süreçleri bu metinde açıklanır. Taslak etiketi taşıyan metinler hukuk onayı bekler. Onay verdiğinizde kabul kaydı, sözleşmenin sürümüyle birlikte saklanır.",
+      "shots": [
+        {
+          "id": "s6-1",
+          "url": "https://www.egitim.today/agreements",
+          "screen": "Rol Sözleşmeleri",
+          "action": "Kurum sekmesini aç ve metni göster",
+          "auth": "login",
+          "note": "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Ortak çalışma ve kapanış",
+      "startSec": 139.4,
+      "endSec": 155.3,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Kurumunuzla birlikte büyümek için egitim.today kurumlar sayfasından pilot başvurusu yapabilirsiniz.",
+      "shots": [
+        {
+          "id": "s7-1",
+          "url": "https://www.egitim.today/kurumlar",
+          "screen": "Kurumlar tanıtım sayfası",
+          "action": "Kapanış kartı: egitim.today logosu ve /kurumlar bağlantısı",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Merhaba, hoş geldiniz! Bu videoda egitim.today kurum ve okul panelini tanıtacağız. Öğretmen ve öğrenci yönetiminden kurum kurslarına, veri koruma ve hizmet düzeyi çerçevesinden ortaklık sözleşmesine kadar temel adımları göreceğiz.\n\nKurum yöneticisi olarak giriş yaptığınızda Okul Yönetim Paneli açılır. Genel Bakış sekmesinde toplam öğrenci, bu hafta aktif olanlar, ortalama XP ve ortalama seri bilgilerini görürsünüz. Riskli öğrenciler listesi, destek gereken öğrencileri öne çıkarır. Bu özet, kurum genelindeki çalışma düzenini haftalık olarak değerlendirmenize yardımcı olur.\n\nÖğretmenler sekmesinden kurumunuza öğretmen ekler, Öğrenciler ve Sınıflar sekmelerinden kayıtları düzenlersiniz. Davet Et sekmesindeki toplu davet ile e-posta listesi göndererek öğretmen ve öğrencilerinizi kurumunuza bağlarsınız. Davet edilen kullanıcılar katılım adımını tamamlar. Toplu davet, dönem başında çok sayıda kullanıcıyı tek tek eklemek yerine hızlıca kuruma bağlamanızı sağlar.\n\nKatalog sekmesinde kurum kurslarınızı tanımlar ve yeni kurs eklersiniz. Atamalar ve Denemeler sekmeleriyle içerikleri sınıflara yönlendirir, Rapor sekmesinden sonuçları izlersiniz. Ayarlar sekmesinde okul adı, kurum tipi, logo ve marka rengi gibi kurum kimliği alanlarını düzenlersiniz. Marka rengi ve logo, panelin kurumunuza ait bir görünüm kazanmasını sağlar.\n\nKurumlarla çalışmada öğrenci verilerinin korunması için veri işleme sözleşmesi, yani DPA kaydı tutulur. Hizmet düzeyi, yani SLA takibi ve ortak eğitim programları ise kurumsal ortaklık yol haritasının bir parçası olarak aşamalı şekilde açılacaktır. Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde sistematik hale getirilir.\n\nRol Sözleşmeleri sayfasında kurumsal ortaklık koşullarını okursunuz. Ortaklık yapısı, bilgi paylaşımı, öğrenci kayıtları ve kurs yönetimi süreçleri bu metinde açıklanır. Taslak etiketi taşıyan metinler hukuk onayı bekler. Onay verdiğinizde kabul kaydı, sözleşmenin sürümüyle birlikte saklanır.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Kurumunuzla birlikte büyümek için egitim.today kurumlar sayfasından pilot başvurusu yapabilirsiniz.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 6,
+      "text": "Merhaba, hoş geldiniz! Bu videoda egitim.today kurum ve okul panelini tanıtacağız."
+    },
+    {
+      "startSec": 6,
+      "endSec": 12.1,
+      "text": "Öğretmen ve öğrenci yönetiminden kurum kurslarına, veri koruma ve hizmet düzeyi"
+    },
+    {
+      "startSec": 12.1,
+      "endSec": 15.9,
+      "text": "çerçevesinden ortaklık sözleşmesine kadar temel adımları göreceğiz."
+    },
+    {
+      "startSec": 15.9,
+      "endSec": 20.5,
+      "text": "Kurum yöneticisi olarak giriş yaptığınızda Okul Yönetim Paneli açılır."
+    },
+    {
+      "startSec": 20.5,
+      "endSec": 27.1,
+      "text": "Genel Bakış sekmesinde toplam öğrenci, bu hafta aktif olanlar, ortalama XP ve ortalama"
+    },
+    {
+      "startSec": 27.1,
+      "endSec": 28.6,
+      "text": "seri bilgilerini görürsünüz."
+    },
+    {
+      "startSec": 28.6,
+      "endSec": 32.7,
+      "text": "Riskli öğrenciler listesi, destek gereken öğrencileri öne çıkarır."
+    },
+    {
+      "startSec": 32.7,
+      "endSec": 36.3,
+      "text": "Bu özet, kurum genelindeki çalışma düzenini haftalık"
+    },
+    {
+      "startSec": 36.3,
+      "endSec": 38.3,
+      "text": "olarak değerlendirmenize yardımcı olur."
+    },
+    {
+      "startSec": 38.3,
+      "endSec": 43.6,
+      "text": "Öğretmenler sekmesinden kurumunuza öğretmen ekler, Öğrenciler ve Sınıflar"
+    },
+    {
+      "startSec": 43.6,
+      "endSec": 45.6,
+      "text": "sekmelerinden kayıtları düzenlersiniz."
+    },
+    {
+      "startSec": 45.6,
+      "endSec": 53,
+      "text": "Davet Et sekmesindeki toplu davet ile e-posta listesi göndererek öğretmen ve"
+    },
+    {
+      "startSec": 53,
+      "endSec": 55,
+      "text": "öğrencilerinizi kurumunuza bağlarsınız."
+    },
+    {
+      "startSec": 55,
+      "endSec": 59,
+      "text": "Davet edilen kullanıcılar katılım adımını tamamlar."
+    },
+    {
+      "startSec": 59,
+      "endSec": 66.3,
+      "text": "Toplu davet, dönem başında çok sayıda kullanıcıyı tek tek eklemek yerine"
+    },
+    {
+      "startSec": 66.3,
+      "endSec": 69,
+      "text": "hızlıca kuruma bağlamanızı sağlar."
+    },
+    {
+      "startSec": 69,
+      "endSec": 74.5,
+      "text": "Katalog sekmesinde kurum kurslarınızı tanımlar ve yeni kurs eklersiniz."
+    },
+    {
+      "startSec": 74.5,
+      "endSec": 78.8,
+      "text": "Atamalar ve Denemeler sekmeleriyle içerikleri sınıflara yönlendirir,"
+    },
+    {
+      "startSec": 78.8,
+      "endSec": 81.3,
+      "text": "Rapor sekmesinden sonuçları izlersiniz."
+    },
+    {
+      "startSec": 81.3,
+      "endSec": 88,
+      "text": "Ayarlar sekmesinde okul adı, kurum tipi, logo ve marka rengi gibi"
+    },
+    {
+      "startSec": 88,
+      "endSec": 90.5,
+      "text": "kurum kimliği alanlarını düzenlersiniz."
+    },
+    {
+      "startSec": 90.5,
+      "endSec": 97.2,
+      "text": "Marka rengi ve logo, panelin kurumunuza ait bir görünüm kazanmasını sağlar."
+    },
+    {
+      "startSec": 97.2,
+      "endSec": 101.2,
+      "text": "Kurumlarla çalışmada öğrenci verilerinin korunması için veri işleme"
+    },
+    {
+      "startSec": 101.2,
+      "endSec": 103.8,
+      "text": "sözleşmesi, yani DPA kaydı tutulur."
+    },
+    {
+      "startSec": 103.8,
+      "endSec": 110.3,
+      "text": "Hizmet düzeyi, yani SLA takibi ve ortak eğitim programları ise kurumsal ortaklık yol"
+    },
+    {
+      "startSec": 110.3,
+      "endSec": 113.8,
+      "text": "haritasının bir parçası olarak aşamalı şekilde açılacaktır."
+    },
+    {
+      "startSec": 113.8,
+      "endSec": 119.4,
+      "text": "Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde"
+    },
+    {
+      "startSec": 119.4,
+      "endSec": 120.9,
+      "text": "sistematik hale getirilir."
+    },
+    {
+      "startSec": 120.9,
+      "endSec": 124.6,
+      "text": "Rol Sözleşmeleri sayfasında kurumsal ortaklık koşullarını okursunuz."
+    },
+    {
+      "startSec": 124.6,
+      "endSec": 128.8,
+      "text": "Ortaklık yapısı, bilgi paylaşımı, öğrenci kayıtları ve kurs"
+    },
+    {
+      "startSec": 128.8,
+      "endSec": 131.5,
+      "text": "yönetimi süreçleri bu metinde açıklanır."
+    },
+    {
+      "startSec": 131.5,
+      "endSec": 135.2,
+      "text": "Taslak etiketi taşıyan metinler hukuk onayı bekler."
+    },
+    {
+      "startSec": 135.2,
+      "endSec": 139.4,
+      "text": "Onay verdiğinizde kabul kaydı, sözleşmenin sürümüyle birlikte saklanır."
+    },
+    {
+      "startSec": 139.4,
+      "endSec": 144.9,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 144.9,
+      "endSec": 149.8,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    },
+    {
+      "startSec": 149.8,
+      "endSec": 153.1,
+      "text": "Kurumunuzla birlikte büyümek için egitim.today kurumlar"
+    },
+    {
+      "startSec": 153.1,
+      "endSec": 155.3,
+      "text": "sayfasından pilot başvurusu yapabilirsiniz."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Kurum / Okul Rehberi | Nasıl Kullanılır?",
+    "description": "Kurum / Okul Rehberi | egitim.today\n\n/school kurum paneli, öğretmen ve öğrenci yönetimi, toplu davet, kurum kursları, DPA/SLA çerçevesi ve kurumsal ortaklık sözleşmesi.\n\nBölümler:\n00:00 Giriş\n00:15 Kurum paneli ve genel bakış\n00:38 Öğretmen ve öğrenci yönetimi\n01:09 Kurum kursları ve ayarlar\n01:37 DPA, SLA ve ortaklık çerçevesi\n02:00 Kurumsal ortaklık sözleşmesi\n02:19 Ortak çalışma ve kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Kurum / Okul için başlayın: https://www.egitim.today/kurumlar?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_institution&audience=org\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "kurum rehberi",
+      "okul yönetim paneli",
+      "kurumsal eğitim",
+      "dershane",
+      "toplu davet",
+      "kurum kursları",
+      "DPA",
+      "SLA",
+      "learnconnect"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Giriş"
+      },
+      {
+        "startSec": 15,
+        "title": "Kurum paneli ve genel bakış"
+      },
+      {
+        "startSec": 38,
+        "title": "Öğretmen ve öğrenci yönetimi"
+      },
+      {
+        "startSec": 69,
+        "title": "Kurum kursları ve ayarlar"
+      },
+      {
+        "startSec": 97,
+        "title": "DPA, SLA ve ortaklık çerçevesi"
+      },
+      {
+        "startSec": 120,
+        "title": "Kurumsal ortaklık sözleşmesi"
+      },
+      {
+        "startSec": 139,
+        "title": "Ortak çalışma ve kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Kurum yöneticisi QA hesabıyla giriş yapın; panelde yalnızca QA öğretmen/öğrenci kayıtları görünsün.",
+    "DPA kaydı (school_dpa_agreements) admin tarafında tutulur; /school panelinde ayrı bir DPA/SLA ekranı yok. SLA takibi ve ortak eğitim programları learncon #2804 ile planlanıyor; anlatım bunu \"çerçeve\" olarak anlatır.",
+    "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+  ]
+}

@@ -322,3 +322,10 @@ DataForSEO creds) has since become unblocked, or for a new feature.
 pm install also pruned unrelated rolldown optional binaries, so it was not used.
 - Verify after deploy: click "Hepsini üret" on /admin/media; expect OK count instead of 49 hata.
 
+
+## 2026-12-28 — Rol bazlı kullanım videosu serisi kiti (learncon #2805)
+
+- `content/onboarding-series/`: 4 rol (öğrenci, veli, öğretmen, kurum) × 2 senaryo (rehber + 60–120 sn kısa). JSON kaynak; `scripts/*.md`, `subtitles/*.srt`, `youtube/*.youtube.txt` türetilmiş çıktılar.
+- Doğrulama/üretim: `npx tsx scripts/onboarding-series.ts --check | --write | --check-exports`; test: `lib/onboarding/onboardingSeries.test.ts`.
+- Render/yayın yok; insan onayı sonrası. `YOUTUBE_PRIVACY` public kalır. Yeni cron / ücretli API yok.
+- `/agreements` çekimleri learncon #2808 merge + deploy sonrası yapılmalı (şu an canlıda 404).

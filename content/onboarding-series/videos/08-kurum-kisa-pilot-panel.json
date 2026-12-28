@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "kurum-kisa-pilot-panel",
+  "order": 8,
+  "role": "institution",
+  "roleLabel": "Kurum / Okul",
+  "kind": "short",
+  "title": "Kurum Kısa — Pilot başvurusu, panel, davet ve raporlar",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 60,
+    "max": 120
+  },
+  "estimatedDurationSec": 63.2,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Pilot başvurusu",
+      "startSec": 0,
+      "endSec": 19.8,
+      "narration": "Okulunuz veya kurumunuz için egitim.today'i denemek ister misiniz? Kurumlar sayfasından pilot başvurusu yaparak başlayın. Pilot süreçte kurumunuzun ihtiyaçlarını birlikte belirler, öğretmen ve öğrenci kullanımını küçük bir grupla deneyebilirsiniz. Başvuru sonrası kurum paneliniz açıldığında ilk ayarları birlikte gözden geçirirsiniz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/kurumlar",
+          "screen": "Kurumlar tanıtım sayfası",
+          "action": "Pilot başvuru alanını göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Kurum paneli",
+      "startSec": 19.8,
+      "endSec": 32.7,
+      "narration": "Okul Yönetim Paneli; öğrenci sayısı, haftalık aktiflik ve riskli öğrenciler gibi bilgileri tek ekranda gösterir. Böylece kurum genelindeki durumu haftalık olarak değerlendirebilirsiniz.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Okul Yönetim Paneli",
+          "action": "Genel bakış kartlarını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Davet ve raporlar",
+      "startSec": 32.7,
+      "endSec": 51.6,
+      "narration": "Toplu davetle öğretmen ve öğrencilerinizi ekleyin, rapor sekmesinden sonuçları izleyin. Kurumunuzla birlikte büyümek için egitim.today kurumlar sayfasını ziyaret edin. Katalog sekmesinden kurum kurslarınızı tanımlayabilir, ayarlardan logo ve marka renginizi ekleyebilirsiniz.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/school",
+          "screen": "Davet Et sekmesi",
+          "action": "Toplu davet alanını göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/school",
+          "screen": "Rapor sekmesi",
+          "action": "Raporu göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kapanış",
+      "startSec": 51.6,
+      "endSec": 63.2,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/kurumlar",
+          "screen": "Kurumlar tanıtım sayfası",
+          "action": "Kapanış kartı",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Okulunuz veya kurumunuz için egitim.today'i denemek ister misiniz? Kurumlar sayfasından pilot başvurusu yaparak başlayın. Pilot süreçte kurumunuzun ihtiyaçlarını birlikte belirler, öğretmen ve öğrenci kullanımını küçük bir grupla deneyebilirsiniz. Başvuru sonrası kurum paneliniz açıldığında ilk ayarları birlikte gözden geçirirsiniz.\n\nOkul Yönetim Paneli; öğrenci sayısı, haftalık aktiflik ve riskli öğrenciler gibi bilgileri tek ekranda gösterir. Böylece kurum genelindeki durumu haftalık olarak değerlendirebilirsiniz.\n\nToplu davetle öğretmen ve öğrencilerinizi ekleyin, rapor sekmesinden sonuçları izleyin. Kurumunuzla birlikte büyümek için egitim.today kurumlar sayfasını ziyaret edin. Katalog sekmesinden kurum kurslarınızı tanımlayabilir, ayarlardan logo ve marka renginizi ekleyebilirsiniz.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 4.2,
+      "text": "Okulunuz veya kurumunuz için egitim.today'i denemek ister misiniz?"
+    },
+    {
+      "startSec": 4.2,
+      "endSec": 7.3,
+      "text": "Kurumlar sayfasından pilot başvurusu yaparak başlayın."
+    },
+    {
+      "startSec": 7.3,
+      "endSec": 12.5,
+      "text": "Pilot süreçte kurumunuzun ihtiyaçlarını birlikte belirler, öğretmen ve öğrenci kullanımını"
+    },
+    {
+      "startSec": 12.5,
+      "endSec": 14.6,
+      "text": "küçük bir grupla deneyebilirsiniz."
+    },
+    {
+      "startSec": 14.6,
+      "endSec": 19.8,
+      "text": "Başvuru sonrası kurum paneliniz açıldığında ilk ayarları birlikte gözden geçirirsiniz."
+    },
+    {
+      "startSec": 19.8,
+      "endSec": 25.7,
+      "text": "Okul Yönetim Paneli; öğrenci sayısı, haftalık aktiflik ve riskli öğrenciler"
+    },
+    {
+      "startSec": 25.7,
+      "endSec": 28.6,
+      "text": "gibi bilgileri tek ekranda gösterir."
+    },
+    {
+      "startSec": 28.6,
+      "endSec": 32.7,
+      "text": "Böylece kurum genelindeki durumu haftalık olarak değerlendirebilirsiniz."
+    },
+    {
+      "startSec": 32.7,
+      "endSec": 39,
+      "text": "Toplu davetle öğretmen ve öğrencilerinizi ekleyin, rapor sekmesinden sonuçları izleyin."
+    },
+    {
+      "startSec": 39,
+      "endSec": 44.7,
+      "text": "Kurumunuzla birlikte büyümek için egitim.today kurumlar sayfasını ziyaret edin."
+    },
+    {
+      "startSec": 44.7,
+      "endSec": 49.1,
+      "text": "Katalog sekmesinden kurum kurslarınızı tanımlayabilir, ayarlardan logo"
+    },
+    {
+      "startSec": 49.1,
+      "endSec": 51.6,
+      "text": "ve marka renginizi ekleyebilirsiniz."
+    },
+    {
+      "startSec": 51.6,
+      "endSec": 57.7,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 57.7,
+      "endSec": 63.2,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Kurum: Pilot başvurusu, panel, davet ve raporlar | Nasıl Kullanılır?",
+    "description": "Kurum Kısa — Pilot başvurusu, panel, davet ve raporlar | egitim.today\n\nBaşvuru/pilot, kurum paneli, davet, raporlar (60–120 sn).\n\nBölümler:\n00:00 Pilot başvurusu\n00:19 Kurum paneli\n00:32 Davet ve raporlar\n00:51 Kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Kurum / Okul için başlayın: https://www.egitim.today/kurumlar?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_institution&audience=org\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "kurum",
+      "okul",
+      "pilot başvurusu",
+      "kurum paneli",
+      "toplu davet",
+      "Shorts"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Pilot başvurusu"
+      },
+      {
+        "startSec": 19,
+        "title": "Kurum paneli"
+      },
+      {
+        "startSec": 32,
+        "title": "Davet ve raporlar"
+      },
+      {
+        "startSec": 51,
+        "title": "Kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Dikey 9:16 kesit olarak da kullanılabilir."
+  ]
+}

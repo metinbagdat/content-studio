@@ -1,0 +1,24 @@
+Başlık: egitim.today Öğretmen Rehberi | Nasıl Kullanılır?
+Gizlilik: public
+Etiketler: egitim.today, öğretmen rehberi, öğretmen paneli, sınıf yönetimi, ödev, soru bankası, KSDT, canlı ders, blok editörü, learnconnect
+
+Açıklama:
+Öğretmen Rehberi | egitim.today
+
+/teacher paneli, sınıflar ve ödevler, içerik/blok editörü ve Dosyadan blok, KSDT ve soru bankası, harici linkle canlı ders, öğretmen sözleşmesi.
+
+Bölümler:
+00:00 Giriş
+00:13 Öğretmen paneli
+00:32 Sınıflar, öğrenciler ve ödevler
+00:57 İçerik, blok editörü ve Dosyadan blok
+01:24 KSDT, soru bankası ve sınav sonuçları
+01:51 Canlı ders
+02:13 Öğretmen sözleşmesi
+02:35 Ortak çalışma ve kapanış
+
+Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.
+
+🔗 Öğretmen için başlayın: https://www.egitim.today/ogretmen?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_teacher&audience=teacher
+Sıkça sorulan sorular: https://www.egitim.today/sss
+egitim.today | LEARNCONNECT.NET

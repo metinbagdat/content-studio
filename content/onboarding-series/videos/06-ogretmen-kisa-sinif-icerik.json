@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "ogretmen-kisa-sinif-icerik",
+  "order": 6,
+  "role": "teacher",
+  "roleLabel": "Öğretmen",
+  "kind": "short",
+  "title": "Öğretmen Kısa — Sınıf takibi, içerik, canlı ders ve pazaryeri",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 60,
+    "max": 120
+  },
+  "estimatedDurationSec": 67.8,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Sınıf ve öğrenci takibi",
+      "startSec": 0,
+      "endSec": 21,
+      "narration": "Sınıflarınızı ve öğrencilerinizi egitim.today öğretmen panelinden tek yerde takip edin. Analitikler ve risk radarı desteğe ihtiyaç duyan öğrencileri görmenize yardım eder. Öğrenci detayına girerek bireysel ilerlemeyi de inceleyebilirsiniz. Ödevler sayfasından teslimleri ve tamamlanma durumunu izlersiniz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/teacher/analytics",
+          "screen": "Analitikler",
+          "action": "Sınıf analitiklerini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s1-2",
+          "url": "https://www.egitim.today/teacher/students",
+          "screen": "Öğrenciler",
+          "action": "Öğrenci listesini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "İçerik ve sınav",
+      "startSec": 21,
+      "endSec": 39.9,
+      "narration": "Blok editörü ve soru bankasıyla kendi içeriğinizi ve sınavlarınızı hazırlayın. Dosyadan blok aracıyla ders notlarınızı etkileşimli bloğa çevirebilir, sınav sonuçlarını tek ekrandan değerlendirebilirsiniz. KSDT şablonlarıyla kazanım odaklı sınav yapısı kurabilirsiniz.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/teacher/blocks",
+          "screen": "Bloklar",
+          "action": "Blok editörünü göster",
+          "auth": "login"
+        },
+        {
+          "id": "s2-2",
+          "url": "https://www.egitim.today/teacher/questions",
+          "screen": "Soru Bankası",
+          "action": "Soru bankasını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Canlı ders ve pazaryeri",
+      "startSec": 39.9,
+      "endSec": 56.1,
+      "narration": "Canlı dersinizi Zoom, Teams veya Meet linkiyle planlayın. Pazaryeri sayfasında hazırladığınız içerikleri ürün olarak listeleyebilirsiniz. Kendi kurs sistematiğinizi kurmak için egitim.today öğretmen sayfasından başlayın.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/teacher/live",
+          "screen": "Canlı Ders",
+          "action": "Harici toplantı linki alanını göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/teacher/marketplace",
+          "screen": "Pazaryeri",
+          "action": "Ürün listesini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kapanış",
+      "startSec": 56.1,
+      "endSec": 67.8,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/ogretmen",
+          "screen": "Öğretmen tanıtım sayfası",
+          "action": "Kapanış kartı",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Sınıflarınızı ve öğrencilerinizi egitim.today öğretmen panelinden tek yerde takip edin. Analitikler ve risk radarı desteğe ihtiyaç duyan öğrencileri görmenize yardım eder. Öğrenci detayına girerek bireysel ilerlemeyi de inceleyebilirsiniz. Ödevler sayfasından teslimleri ve tamamlanma durumunu izlersiniz.\n\nBlok editörü ve soru bankasıyla kendi içeriğinizi ve sınavlarınızı hazırlayın. Dosyadan blok aracıyla ders notlarınızı etkileşimli bloğa çevirebilir, sınav sonuçlarını tek ekrandan değerlendirebilirsiniz. KSDT şablonlarıyla kazanım odaklı sınav yapısı kurabilirsiniz.\n\nCanlı dersinizi Zoom, Teams veya Meet linkiyle planlayın. Pazaryeri sayfasında hazırladığınız içerikleri ürün olarak listeleyebilirsiniz. Kendi kurs sistematiğinizi kurmak için egitim.today öğretmen sayfasından başlayın.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 6,
+      "text": "Sınıflarınızı ve öğrencilerinizi egitim.today öğretmen panelinden tek yerde takip edin."
+    },
+    {
+      "startSec": 6,
+      "endSec": 12.6,
+      "text": "Analitikler ve risk radarı desteğe ihtiyaç duyan öğrencileri görmenize yardım eder."
+    },
+    {
+      "startSec": 12.6,
+      "endSec": 16.8,
+      "text": "Öğrenci detayına girerek bireysel ilerlemeyi de inceleyebilirsiniz."
+    },
+    {
+      "startSec": 16.8,
+      "endSec": 21,
+      "text": "Ödevler sayfasından teslimleri ve tamamlanma durumunu izlersiniz."
+    },
+    {
+      "startSec": 21,
+      "endSec": 27.3,
+      "text": "Blok editörü ve soru bankasıyla kendi içeriğinizi ve sınavlarınızı hazırlayın."
+    },
+    {
+      "startSec": 27.3,
+      "endSec": 33.6,
+      "text": "Dosyadan blok aracıyla ders notlarınızı etkileşimli bloğa çevirebilir, sınav sonuçlarını"
+    },
+    {
+      "startSec": 33.6,
+      "endSec": 35.5,
+      "text": "tek ekrandan değerlendirebilirsiniz."
+    },
+    {
+      "startSec": 35.5,
+      "endSec": 39.9,
+      "text": "KSDT şablonlarıyla kazanım odaklı sınav yapısı kurabilirsiniz."
+    },
+    {
+      "startSec": 39.9,
+      "endSec": 45.3,
+      "text": "Canlı dersinizi Zoom, Teams veya Meet linkiyle planlayın."
+    },
+    {
+      "startSec": 45.3,
+      "endSec": 50,
+      "text": "Pazaryeri sayfasında hazırladığınız içerikleri ürün olarak listeleyebilirsiniz."
+    },
+    {
+      "startSec": 50,
+      "endSec": 56.1,
+      "text": "Kendi kurs sistematiğinizi kurmak için egitim.today öğretmen sayfasından başlayın."
+    },
+    {
+      "startSec": 56.1,
+      "endSec": 62.3,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 62.3,
+      "endSec": 67.8,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Öğretmen: Sınıf takibi, içerik, canlı ders ve pazaryeri | Nasıl Kullanılır?",
+    "description": "Öğretmen Kısa — Sınıf takibi, içerik, canlı ders ve pazaryeri | egitim.today\n\nSınıf/öğrenci takibi, içerik ve sınav, canlı ders (harici link), marketplace (60–120 sn).\n\nBölümler:\n00:00 Sınıf ve öğrenci takibi\n00:21 İçerik ve sınav\n00:39 Canlı ders ve pazaryeri\n00:56 Kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Öğretmen için başlayın: https://www.egitim.today/ogretmen?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_teacher&audience=teacher\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "öğretmen",
+      "sınıf takibi",
+      "içerik üretimi",
+      "canlı ders",
+      "pazaryeri",
+      "Shorts"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Sınıf ve öğrenci takibi"
+      },
+      {
+        "startSec": 21,
+        "title": "İçerik ve sınav"
+      },
+      {
+        "startSec": 39,
+        "title": "Canlı ders ve pazaryeri"
+      },
+      {
+        "startSec": 56,
+        "title": "Kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Dikey 9:16 kesit olarak da kullanılabilir."
+  ]
+}

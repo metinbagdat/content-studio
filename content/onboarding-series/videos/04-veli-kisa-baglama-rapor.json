@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "veli-kisa-baglama-rapor",
+  "order": 4,
+  "role": "parent",
+  "roleLabel": "Veli",
+  "kind": "short",
+  "title": "Veli Kısa — Çocuk bağlama ve haftalık özet",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 60,
+    "max": 120
+  },
+  "estimatedDurationSec": 60.6,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Veli portalı",
+      "startSec": 0,
+      "endSec": 13.4,
+      "narration": "Çocuğunuzun çalışmasını merak mı ediyorsunuz? egitim.today veli portalıyla gelişimini tek ekrandan izleyin. Veli hesabınızı ücretsiz oluşturabilir ve çocuğunuzun gelişimini kendi ekranınızdan takip edebilirsiniz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/veli",
+          "screen": "Veli tanıtım sayfası",
+          "action": "Veli landing sayfasını göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Çocuk bağlama",
+      "startSec": 13.4,
+      "endSec": 29.7,
+      "narration": "Veli portalında çocuğunuzun e-postasıyla bağlantı isteği gönderin. Çocuğunuz isteği onayladığında bağlantı kurulur. Onay öğrencide olduğu için bağlantı güvenli şekilde kurulur. Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/parent",
+          "screen": "Veli Portalı",
+          "action": "Bağlantı isteği formunu göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Haftalık özet",
+      "startSec": 29.7,
+      "endSec": 45.6,
+      "narration": "Çocuğunuzun kartında haftalık özeti, çalışma süresini ve sınav sonuçlarını görün. Hemen egitim.today veli sayfasından başlayın. Gelişim sayfasındaki konu verileri, çocuğunuzla yapacağınız konuşmayı somutlaştırır.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/parent/child/{id}",
+          "screen": "Çocuk kokpiti",
+          "action": "Haftalık özeti göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/parent/child/{id}/progress",
+          "screen": "Gelişim sayfası",
+          "action": "\"Haftalık çalışma\" değerini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kapanış",
+      "startSec": 45.6,
+      "endSec": 60.6,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Örnek haftalık veli raporunu egitim.today veli sayfasında inceleyebilirsiniz.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/veli/rapor-ornegi",
+          "screen": "Örnek haftalık veli raporu",
+          "action": "Örnek raporu göster",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Çocuğunuzun çalışmasını merak mı ediyorsunuz? egitim.today veli portalıyla gelişimini tek ekrandan izleyin. Veli hesabınızı ücretsiz oluşturabilir ve çocuğunuzun gelişimini kendi ekranınızdan takip edebilirsiniz.\n\nVeli portalında çocuğunuzun e-postasıyla bağlantı isteği gönderin. Çocuğunuz isteği onayladığında bağlantı kurulur. Onay öğrencide olduğu için bağlantı güvenli şekilde kurulur. Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz.\n\nÇocuğunuzun kartında haftalık özeti, çalışma süresini ve sınav sonuçlarını görün. Hemen egitim.today veli sayfasından başlayın. Gelişim sayfasındaki konu verileri, çocuğunuzla yapacağınız konuşmayı somutlaştırır.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Örnek haftalık veli raporunu egitim.today veli sayfasında inceleyebilirsiniz.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 2.9,
+      "text": "Çocuğunuzun çalışmasını merak mı ediyorsunuz?"
+    },
+    {
+      "startSec": 2.9,
+      "endSec": 7,
+      "text": "egitim.today veli portalıyla gelişimini tek ekrandan izleyin."
+    },
+    {
+      "startSec": 7,
+      "endSec": 11.1,
+      "text": "Veli hesabınızı ücretsiz oluşturabilir ve çocuğunuzun gelişimini"
+    },
+    {
+      "startSec": 11.1,
+      "endSec": 13.4,
+      "text": "kendi ekranınızdan takip edebilirsiniz."
+    },
+    {
+      "startSec": 13.4,
+      "endSec": 17.2,
+      "text": "Veli portalında çocuğunuzun e-postasıyla bağlantı isteği gönderin."
+    },
+    {
+      "startSec": 17.2,
+      "endSec": 19.9,
+      "text": "Çocuğunuz isteği onayladığında bağlantı kurulur."
+    },
+    {
+      "startSec": 19.9,
+      "endSec": 24.3,
+      "text": "Onay öğrencide olduğu için bağlantı güvenli şekilde kurulur."
+    },
+    {
+      "startSec": 24.3,
+      "endSec": 29.7,
+      "text": "Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz."
+    },
+    {
+      "startSec": 29.7,
+      "endSec": 36.6,
+      "text": "Çocuğunuzun kartında haftalık özeti, çalışma süresini ve sınav sonuçlarını görün."
+    },
+    {
+      "startSec": 36.6,
+      "endSec": 40.1,
+      "text": "Hemen egitim.today veli sayfasından başlayın."
+    },
+    {
+      "startSec": 40.1,
+      "endSec": 45.6,
+      "text": "Gelişim sayfasındaki konu verileri, çocuğunuzla yapacağınız konuşmayı somutlaştırır."
+    },
+    {
+      "startSec": 45.6,
+      "endSec": 51.2,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 51.2,
+      "endSec": 56.2,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    },
+    {
+      "startSec": 56.2,
+      "endSec": 60.6,
+      "text": "Örnek haftalık veli raporunu egitim.today veli sayfasında inceleyebilirsiniz."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Veli: Çocuk bağlama ve haftalık özet | Nasıl Kullanılır?",
+    "description": "Veli Kısa — Çocuk bağlama ve haftalık özet | egitim.today\n\nÇocuk bağlama ve haftalık rapor/özet (60–120 sn).\n\nBölümler:\n00:00 Veli portalı\n00:13 Çocuk bağlama\n00:29 Haftalık özet\n00:45 Kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Veli için başlayın: https://www.egitim.today/veli?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_parent&audience=parent\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "veli",
+      "çocuk bağlama",
+      "haftalık rapor",
+      "veli portalı",
+      "Shorts"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Veli portalı"
+      },
+      {
+        "startSec": 13,
+        "title": "Çocuk bağlama"
+      },
+      {
+        "startSec": 29,
+        "title": "Haftalık özet"
+      },
+      {
+        "startSec": 45,
+        "title": "Kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Dikey 9:16 kesit olarak da kullanılabilir."
+  ]
+}

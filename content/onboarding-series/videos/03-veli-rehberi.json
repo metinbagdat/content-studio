@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "veli-rehberi",
+  "order": 3,
+  "role": "parent",
+  "roleLabel": "Veli",
+  "kind": "guide",
+  "title": "Video 2 — Veli Rehberi",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 100,
+    "max": 140
+  },
+  "estimatedDurationSec": 138.2,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Giriş",
+      "startSec": 0,
+      "endSec": 12.5,
+      "narration": "Merhaba, hoş geldiniz! Bu videoda egitim.today veli portalını tanıtacağız. Çocuğunuzu nasıl bağlayacağınızı, gelişimini nasıl izleyeceğinizi ve bildirimleri nasıl takip edeceğinizi göreceksiniz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/veli",
+          "screen": "Veli tanıtım sayfası",
+          "action": "Veli landing sayfasını ve örnek haftalık raporu göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Veli kaydı ve portal",
+      "startSec": 12.5,
+      "endSec": 32.2,
+      "narration": "Veli kaydı sayfasından hesabınızı oluşturun ve giriş yapın. Veli Portalı, bağlı öğrencilerinizin genel görünümünü sunar. Menüde Veli Portalı, Mesajlar ve Randevular bulunur. Kayıt sırasında bilgilerinizi doğru girmeniz, çocuğunuzla bağlantının sorunsuz kurulmasını sağlar.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/veli/register",
+          "screen": "Veli kaydı",
+          "action": "Veli kayıt formunu göster",
+          "auth": "public"
+        },
+        {
+          "id": "s2-2",
+          "url": "https://www.egitim.today/parent",
+          "screen": "Veli Portalı",
+          "action": "Portal ana ekranını ve menüyü göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Çocuğunuzu bağlama",
+      "startSec": 32.2,
+      "endSec": 56.3,
+      "narration": "Çocuğunuza bağlantı isteği gönderin alanına öğrencinin e-posta adresini yazın. İstek, öğrenci onaylayana kadar \"Onay bekleyen istekler\" bölümünde bekler. Öğrenci onayladıktan sonra çocuğunuz portalınızda görünür. Bu onay adımı, bir öğrencinin bilgilerinin yalnızca kendisinin izin verdiği veli tarafından görülmesini sağlar. Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/parent",
+          "screen": "Veli Portalı — bağlantı isteği",
+          "action": "\"Çocuğunuza bağlantı isteği gönderin\" formunu ve \"Onay bekleyen istekler\" bölümünü göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Gelişim ve haftalık özet",
+      "startSec": 56.3,
+      "endSec": 83.3,
+      "narration": "Çocuğunuzun kartını açtığınızda haftalık özet ve ilerleme kokpiti gelir. Gelişim sayfasında haftalık çalışma süresi, konu verileri ve sınav sonuçları yer alır. Böylece çocuğunuzun düzenli çalışıp çalışmadığını kolayca takip edersiniz. Haftalık özete düzenli bakmak, çocuğunuzla çalışma düzeni hakkında daha sağlıklı konuşmanıza yardımcı olur. Eksik görünen konuları birlikte belirleyip öğretmeniyle görüşebilirsiniz.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/parent/child/{id}",
+          "screen": "Çocuk kokpiti",
+          "action": "Bağlı QA çocuğun kartını aç; haftalık özet ve ilerlemeyi göster",
+          "auth": "login",
+          "note": "{id} yerine bağlı QA öğrencinin kimliği gelir."
+        },
+        {
+          "id": "s4-2",
+          "url": "https://www.egitim.today/parent/child/{id}/progress",
+          "screen": "Gelişim sayfası",
+          "action": "\"Haftalık çalışma\", konu ve sınav sonuçlarını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Mesajlar, randevular ve bildirimler",
+      "startSec": 83.3,
+      "endSec": 103.4,
+      "narration": "Mesajlar bölümünden öğretmenlerle iletişimi, Randevular bölümünden görüşme taleplerini takip edersiniz. Bildirimler sayfası önemli güncellemeleri tek yerde toplar. Böylece önemli bir gelişmeyi kaçırmadan, doğru zamanda çocuğunuza destek olabilirsiniz.",
+      "shots": [
+        {
+          "id": "s5-1",
+          "url": "https://www.egitim.today/parent/messages",
+          "screen": "Mesajlar",
+          "action": "Mesaj listesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s5-2",
+          "url": "https://www.egitim.today/parent/meetings",
+          "screen": "Randevular",
+          "action": "Randevu listesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s5-3",
+          "url": "https://www.egitim.today/notifications",
+          "screen": "Bildirimler",
+          "action": "Bildirim listesini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Güvenli ebeveyn görünümü",
+      "startSec": 103.4,
+      "endSec": 121.4,
+      "narration": "Veli görünümü yalnızca onayla bağladığınız öğrencinin bilgilerini gösterir; bağlantı öğrenci onayı olmadan kurulmaz. Çocuğunuzun hesabına girmeden, kendi veli hesabınızdan güvenle takip yaparsınız. Kişisel verilerin nasıl işlendiğini merak ederseniz gizlilik ve veri paylaşımı ayarlarını inceleyebilirsiniz.",
+      "shots": [
+        {
+          "id": "s6-1",
+          "url": "https://www.egitim.today/parent",
+          "screen": "Veli Portalı",
+          "action": "Yalnızca bağlı QA öğrencinin göründüğünü göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Ortak çalışma ve kapanış",
+      "startSec": 121.4,
+      "endSec": 138.2,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Veli portalına egitim.today üzerinden ulaşabilir, sorularınız için Sıkça Sorulan Sorular sayfasına bakabilirsiniz.",
+      "shots": [
+        {
+          "id": "s7-1",
+          "url": "https://www.egitim.today/sss",
+          "screen": "Sıkça Sorulan Sorular",
+          "action": "Kapanış kartı: egitim.today logosu ve /veli bağlantısı",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Merhaba, hoş geldiniz! Bu videoda egitim.today veli portalını tanıtacağız. Çocuğunuzu nasıl bağlayacağınızı, gelişimini nasıl izleyeceğinizi ve bildirimleri nasıl takip edeceğinizi göreceksiniz.\n\nVeli kaydı sayfasından hesabınızı oluşturun ve giriş yapın. Veli Portalı, bağlı öğrencilerinizin genel görünümünü sunar. Menüde Veli Portalı, Mesajlar ve Randevular bulunur. Kayıt sırasında bilgilerinizi doğru girmeniz, çocuğunuzla bağlantının sorunsuz kurulmasını sağlar.\n\nÇocuğunuza bağlantı isteği gönderin alanına öğrencinin e-posta adresini yazın. İstek, öğrenci onaylayana kadar \"Onay bekleyen istekler\" bölümünde bekler. Öğrenci onayladıktan sonra çocuğunuz portalınızda görünür. Bu onay adımı, bir öğrencinin bilgilerinin yalnızca kendisinin izin verdiği veli tarafından görülmesini sağlar. Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz.\n\nÇocuğunuzun kartını açtığınızda haftalık özet ve ilerleme kokpiti gelir. Gelişim sayfasında haftalık çalışma süresi, konu verileri ve sınav sonuçları yer alır. Böylece çocuğunuzun düzenli çalışıp çalışmadığını kolayca takip edersiniz. Haftalık özete düzenli bakmak, çocuğunuzla çalışma düzeni hakkında daha sağlıklı konuşmanıza yardımcı olur. Eksik görünen konuları birlikte belirleyip öğretmeniyle görüşebilirsiniz.\n\nMesajlar bölümünden öğretmenlerle iletişimi, Randevular bölümünden görüşme taleplerini takip edersiniz. Bildirimler sayfası önemli güncellemeleri tek yerde toplar. Böylece önemli bir gelişmeyi kaçırmadan, doğru zamanda çocuğunuza destek olabilirsiniz.\n\nVeli görünümü yalnızca onayla bağladığınız öğrencinin bilgilerini gösterir; bağlantı öğrenci onayı olmadan kurulmaz. Çocuğunuzun hesabına girmeden, kendi veli hesabınızdan güvenle takip yaparsınız. Kişisel verilerin nasıl işlendiğini merak ederseniz gizlilik ve veri paylaşımı ayarlarını inceleyebilirsiniz.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Veli portalına egitim.today üzerinden ulaşabilir, sorularınız için Sıkça Sorulan Sorular sayfasına bakabilirsiniz.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 5.4,
+      "text": "Merhaba, hoş geldiniz! Bu videoda egitim.today veli portalını tanıtacağız."
+    },
+    {
+      "startSec": 5.4,
+      "endSec": 10.7,
+      "text": "Çocuğunuzu nasıl bağlayacağınızı, gelişimini nasıl izleyeceğinizi ve bildirimleri nasıl"
+    },
+    {
+      "startSec": 10.7,
+      "endSec": 12.5,
+      "text": "takip edeceğinizi göreceksiniz."
+    },
+    {
+      "startSec": 12.5,
+      "endSec": 17.4,
+      "text": "Veli kaydı sayfasından hesabınızı oluşturun ve giriş yapın."
+    },
+    {
+      "startSec": 17.4,
+      "endSec": 21.7,
+      "text": "Veli Portalı, bağlı öğrencilerinizin genel görünümünü sunar."
+    },
+    {
+      "startSec": 21.7,
+      "endSec": 26,
+      "text": "Menüde Veli Portalı, Mesajlar ve Randevular bulunur."
+    },
+    {
+      "startSec": 26,
+      "endSec": 29.7,
+      "text": "Kayıt sırasında bilgilerinizi doğru girmeniz, çocuğunuzla"
+    },
+    {
+      "startSec": 29.7,
+      "endSec": 32.2,
+      "text": "bağlantının sorunsuz kurulmasını sağlar."
+    },
+    {
+      "startSec": 32.2,
+      "endSec": 36.7,
+      "text": "Çocuğunuza bağlantı isteği gönderin alanına öğrencinin e-posta adresini yazın."
+    },
+    {
+      "startSec": 36.7,
+      "endSec": 41.2,
+      "text": "İstek, öğrenci onaylayana kadar \"Onay bekleyen istekler\" bölümünde bekler."
+    },
+    {
+      "startSec": 41.2,
+      "endSec": 44.3,
+      "text": "Öğrenci onayladıktan sonra çocuğunuz portalınızda görünür."
+    },
+    {
+      "startSec": 44.3,
+      "endSec": 49.8,
+      "text": "Bu onay adımı, bir öğrencinin bilgilerinin yalnızca kendisinin izin verdiği veli"
+    },
+    {
+      "startSec": 49.8,
+      "endSec": 51.3,
+      "text": "tarafından görülmesini sağlar."
+    },
+    {
+      "startSec": 51.3,
+      "endSec": 56.3,
+      "text": "Birden fazla çocuğunuz varsa her biri için ayrı istek gönderebilirsiniz."
+    },
+    {
+      "startSec": 56.3,
+      "endSec": 61.3,
+      "text": "Çocuğunuzun kartını açtığınızda haftalık özet ve ilerleme kokpiti gelir."
+    },
+    {
+      "startSec": 61.3,
+      "endSec": 67.9,
+      "text": "Gelişim sayfasında haftalık çalışma süresi, konu verileri ve sınav sonuçları yer alır."
+    },
+    {
+      "startSec": 67.9,
+      "endSec": 72.3,
+      "text": "Böylece çocuğunuzun düzenli çalışıp çalışmadığını kolayca takip edersiniz."
+    },
+    {
+      "startSec": 72.3,
+      "endSec": 77.8,
+      "text": "Haftalık özete düzenli bakmak, çocuğunuzla çalışma düzeni hakkında daha sağlıklı"
+    },
+    {
+      "startSec": 77.8,
+      "endSec": 79.4,
+      "text": "konuşmanıza yardımcı olur."
+    },
+    {
+      "startSec": 79.4,
+      "endSec": 83.3,
+      "text": "Eksik görünen konuları birlikte belirleyip öğretmeniyle görüşebilirsiniz."
+    },
+    {
+      "startSec": 83.3,
+      "endSec": 87.8,
+      "text": "Mesajlar bölümünden öğretmenlerle iletişimi, Randevular bölümünden"
+    },
+    {
+      "startSec": 87.8,
+      "endSec": 90.7,
+      "text": "görüşme taleplerini takip edersiniz."
+    },
+    {
+      "startSec": 90.7,
+      "endSec": 96,
+      "text": "Bildirimler sayfası önemli güncellemeleri tek yerde toplar."
+    },
+    {
+      "startSec": 96,
+      "endSec": 103.4,
+      "text": "Böylece önemli bir gelişmeyi kaçırmadan, doğru zamanda çocuğunuza destek olabilirsiniz."
+    },
+    {
+      "startSec": 103.4,
+      "endSec": 108.2,
+      "text": "Veli görünümü yalnızca onayla bağladığınız öğrencinin bilgilerini gösterir; bağlantı"
+    },
+    {
+      "startSec": 108.2,
+      "endSec": 110.3,
+      "text": "öğrenci onayı olmadan kurulmaz."
+    },
+    {
+      "startSec": 110.3,
+      "endSec": 115,
+      "text": "Çocuğunuzun hesabına girmeden, kendi veli hesabınızdan güvenle takip yaparsınız."
+    },
+    {
+      "startSec": 115,
+      "endSec": 119.8,
+      "text": "Kişisel verilerin nasıl işlendiğini merak ederseniz gizlilik ve veri"
+    },
+    {
+      "startSec": 119.8,
+      "endSec": 121.4,
+      "text": "paylaşımı ayarlarını inceleyebilirsiniz."
+    },
+    {
+      "startSec": 121.4,
+      "endSec": 126.8,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 126.8,
+      "endSec": 131.7,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    },
+    {
+      "startSec": 131.7,
+      "endSec": 136,
+      "text": "Veli portalına egitim.today üzerinden ulaşabilir, sorularınız için Sıkça"
+    },
+    {
+      "startSec": 136,
+      "endSec": 138.2,
+      "text": "Sorulan Sorular sayfasına bakabilirsiniz."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Veli Rehberi | Nasıl Kullanılır?",
+    "description": "Veli Rehberi | egitim.today\n\nVeli paneli, çocuk bağlama, gelişim/haftalık özet takibi, mesajlar, randevular, bildirimler ve güvenli ebeveyn görünümü.\n\nBölümler:\n00:00 Giriş\n00:12 Veli kaydı ve portal\n00:32 Çocuğunuzu bağlama\n00:56 Gelişim ve haftalık özet\n01:23 Mesajlar, randevular ve bildirimler\n01:43 Güvenli ebeveyn görünümü\n02:01 Ortak çalışma ve kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Veli için başlayın: https://www.egitim.today/veli?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_parent&audience=parent Böylece arkadaşlarınla birlikte daha düzenli çalışabilirsin. Hemen egitim.today ücretsiz analizle başla.\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "veli rehberi",
+      "veli portalı",
+      "veli paneli",
+      "öğrenci takibi",
+      "haftalık özet",
+      "veli bildirimi",
+      "learnconnect"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Giriş"
+      },
+      {
+        "startSec": 12,
+        "title": "Veli kaydı ve portal"
+      },
+      {
+        "startSec": 32,
+        "title": "Çocuğunuzu bağlama"
+      },
+      {
+        "startSec": 56,
+        "title": "Gelişim ve haftalık özet"
+      },
+      {
+        "startSec": 83,
+        "title": "Mesajlar, randevular ve bildirimler"
+      },
+      {
+        "startSec": 103,
+        "title": "Güvenli ebeveyn görünümü"
+      },
+      {
+        "startSec": 121,
+        "title": "Ortak çalışma ve kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Veli QA hesabıyla giriş yapın; çocuk olarak yalnızca QA öğrenci hesabı bağlı olsun (gerçek çocuk adı/verisi görünmesin).",
+    "Risk takibi kurum panelindeki \"Riskli öğrenciler\" listesinde var; veli ekranında ayrı bir risk bölümü doğrulanmadı, bu yüzden anlatımda veliye \"gelişim ve haftalık özet\" denildi."
+  ]
+}

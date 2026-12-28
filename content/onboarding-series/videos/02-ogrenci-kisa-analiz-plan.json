@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "ogrenci-kisa-analiz-plan",
+  "order": 2,
+  "role": "student",
+  "roleLabel": "Öğrenci",
+  "kind": "short",
+  "title": "Öğrenci Kısa — Ücretsiz analiz, plan ve tavsiye linki",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 60,
+    "max": 120
+  },
+  "estimatedDurationSec": 66.3,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Ücretsiz analiz",
+      "startSec": 0,
+      "endSec": 21.1,
+      "narration": "Nereden başlayacağını bilmiyor musun? egitim.today'deki ücretsiz analizle seviyeni gör ve sana uygun çalışma yolunu keşfet. Analiz birkaç dakikanı alır ve sonuçlarına göre hangi konulara öncelik vermen gerektiğini görmene yardım eder. Üye olmadan önce seviyeni görmek, çalışma planını daha bilinçli başlatmanı sağlar.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/analiz",
+          "screen": "Ücretsiz analiz",
+          "action": "Analiz başlangıç ekranını göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Plan ve günlük görev",
+      "startSec": 21.1,
+      "endSec": 35.3,
+      "narration": "Çalışma Planı sayfanda günlük görevlerin ve haftalık hedeflerin hazır. Her gün küçük görevleri tamamlayarak düzenli bir çalışma alışkanlığı kurarsın. Görevlerini tamamladıkça XP kazanır, serini korursun.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/study-plan",
+          "screen": "Çalışma Planı",
+          "action": "Günlük görevleri göster ve birini tamamla",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Deneme",
+      "startSec": 35.3,
+      "endSec": 50.8,
+      "narration": "Deneme sınavlarıyla kendini gerçek sınav formatında dene, eksik konularını sonuç ekranında gör. Sonuç ekranından doğrudan konu testlerine geçerek eksiklerini kapatabilirsin. Düzenli deneme çözmek, sınav süresini yönetmeyi de öğretir.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/mock-exams",
+          "screen": "Deneme Sınavları",
+          "action": "Deneme listesini ve sonuç özetini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tavsiye linki ve kapanış",
+      "startSec": 50.8,
+      "endSec": 66.3,
+      "narration": "Arkadaş Daveti linkini paylaş; arkadaşın kayıt olduğunda XP kazanırsın. Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/student/referral",
+          "screen": "Arkadaş Daveti",
+          "action": "Linki kopyala ve paylaş düğmesini göster",
+          "auth": "login"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Nereden başlayacağını bilmiyor musun? egitim.today'deki ücretsiz analizle seviyeni gör ve sana uygun çalışma yolunu keşfet. Analiz birkaç dakikanı alır ve sonuçlarına göre hangi konulara öncelik vermen gerektiğini görmene yardım eder. Üye olmadan önce seviyeni görmek, çalışma planını daha bilinçli başlatmanı sağlar.\n\nÇalışma Planı sayfanda günlük görevlerin ve haftalık hedeflerin hazır. Her gün küçük görevleri tamamlayarak düzenli bir çalışma alışkanlığı kurarsın. Görevlerini tamamladıkça XP kazanır, serini korursun.\n\nDeneme sınavlarıyla kendini gerçek sınav formatında dene, eksik konularını sonuç ekranında gör. Sonuç ekranından doğrudan konu testlerine geçerek eksiklerini kapatabilirsin. Düzenli deneme çözmek, sınav süresini yönetmeyi de öğretir.\n\nArkadaş Daveti linkini paylaş; arkadaşın kayıt olduğunda XP kazanırsın. Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 2.1,
+      "text": "Nereden başlayacağını bilmiyor musun?"
+    },
+    {
+      "startSec": 2.1,
+      "endSec": 7.7,
+      "text": "egitim.today'deki ücretsiz analizle seviyeni gör ve sana uygun çalışma yolunu keşfet."
+    },
+    {
+      "startSec": 7.7,
+      "endSec": 12.9,
+      "text": "Analiz birkaç dakikanı alır ve sonuçlarına göre hangi konulara öncelik"
+    },
+    {
+      "startSec": 12.9,
+      "endSec": 15.4,
+      "text": "vermen gerektiğini görmene yardım eder."
+    },
+    {
+      "startSec": 15.4,
+      "endSec": 21.1,
+      "text": "Üye olmadan önce seviyeni görmek, çalışma planını daha bilinçli başlatmanı sağlar."
+    },
+    {
+      "startSec": 21.1,
+      "endSec": 26.2,
+      "text": "Çalışma Planı sayfanda günlük görevlerin ve haftalık hedeflerin hazır."
+    },
+    {
+      "startSec": 26.2,
+      "endSec": 31.9,
+      "text": "Her gün küçük görevleri tamamlayarak düzenli bir çalışma alışkanlığı kurarsın."
+    },
+    {
+      "startSec": 31.9,
+      "endSec": 35.3,
+      "text": "Görevlerini tamamladıkça XP kazanır, serini korursun."
+    },
+    {
+      "startSec": 35.3,
+      "endSec": 39.2,
+      "text": "Deneme sınavlarıyla kendini gerçek sınav formatında dene,"
+    },
+    {
+      "startSec": 39.2,
+      "endSec": 41.9,
+      "text": "eksik konularını sonuç ekranında gör."
+    },
+    {
+      "startSec": 41.9,
+      "endSec": 46.4,
+      "text": "Sonuç ekranından doğrudan konu testlerine geçerek eksiklerini kapatabilirsin."
+    },
+    {
+      "startSec": 46.4,
+      "endSec": 50.8,
+      "text": "Düzenli deneme çözmek, sınav süresini yönetmeyi de öğretir."
+    },
+    {
+      "startSec": 50.8,
+      "endSec": 55.8,
+      "text": "Arkadaş Daveti linkini paylaş; arkadaşın kayıt olduğunda XP kazanırsın."
+    },
+    {
+      "startSec": 55.8,
+      "endSec": 61.3,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 61.3,
+      "endSec": 66.3,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Öğrenci: Ücretsiz analiz, plan ve tavsiye linki | Nasıl Kullanılır?",
+    "description": "Öğrenci Kısa — Ücretsiz analiz, plan ve tavsiye linki | egitim.today\n\nÜcretsiz analiz, çalışma planı, günlük görev, deneme ve tavsiye linki (60–120 sn).\n\nBölümler:\n00:00 Ücretsiz analiz\n00:21 Plan ve günlük görev\n00:35 Deneme\n00:50 Tavsiye linki ve kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Öğrenci için başlayın: https://www.egitim.today/analiz?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_student&audience=student\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "ücretsiz analiz",
+      "çalışma planı",
+      "günlük görev",
+      "deneme",
+      "öğrenci",
+      "Shorts"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Ücretsiz analiz"
+      },
+      {
+        "startSec": 21,
+        "title": "Plan ve günlük görev"
+      },
+      {
+        "startSec": 35,
+        "title": "Deneme"
+      },
+      {
+        "startSec": 50,
+        "title": "Tavsiye linki ve kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Dikey 9:16 kesit olarak da kullanılabilir; altyazılar kısa satırlı üretilir."
+  ]
+}
