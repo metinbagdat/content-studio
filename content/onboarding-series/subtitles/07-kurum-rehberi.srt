@@ -110,14 +110,14 @@ verilerinin korunması için veri işleme
 sözleşmesi, yani DPA kaydı tutulur.
 
 25
-00:01:43,800 --> 00:01:50,300
-Hizmet düzeyi, yani SLA takibi ve ortak
-eğitim programları ise kurumsal ortaklık yol
+00:01:43,800 --> 00:01:49,300
+Okul panelindeki "Ortaklık ve SLA"
+bağlantısından kurum ortaklığı,
 
 26
-00:01:50,300 --> 00:01:53,800
-haritasının bir parçası olarak
-aşamalı şekilde açılacaktır.
+00:01:49,300 --> 00:01:53,800
+hizmet düzeyi takibi ve ortak
+eğitim programları görüntülenir.
 
 27
 00:01:53,800 --> 00:01:59,400

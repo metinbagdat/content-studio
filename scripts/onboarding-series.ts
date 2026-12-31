@@ -4,6 +4,7 @@
  *   npx tsx scripts/onboarding-series.ts --check   # seriyi doğrula (varsayılan)
  *   npx tsx scripts/onboarding-series.ts --write   # doğrula + content/onboarding-series/{scripts,subtitles,youtube} güncelle
  *   npx tsx scripts/onboarding-series.ts --check-exports  # commit'li çıktılar JSON ile aynı mı
+ *   npx tsx scripts/onboarding-series.ts --review-payloads  # onay kuyruğu (/admin/review) IN_REVIEW taslaklarını dosyaya yazar
  *
  * DB, ağ, TTS veya ücretli API kullanmaz; hiçbir şey yayınlamaz.
  */
@@ -16,6 +17,7 @@ import {
   renderYouTubeMetadata,
   validateSeries,
 } from '../lib/onboarding/onboardingSeries'
+import { buildReviewQueueDrafts, validateReviewQueueDrafts } from '../lib/onboarding/reviewQueueDrafts'
 
 const write = process.argv.includes('--write')
 const series = loadOnboardingSeries()
@@ -63,4 +65,16 @@ if (process.argv.includes('--check-exports')) {
     process.exit(1)
   }
   console.log('OK: commit edilmiş çıktılar JSON ile aynı.')
+}
+
+if (process.argv.includes('--review-payloads')) {
+  const drafts = buildReviewQueueDrafts(series)
+  const draftErrors = validateReviewQueueDrafts(drafts)
+  if (draftErrors.length) {
+    console.error(['Onay kuyruğu taslakları geçersiz:', ...draftErrors.map((e) => ' - ' + e)].join('\n'))
+    process.exit(1)
+  }
+  const out = path.join(root, 'review-queue.drafts.json')
+  writeFileSync(out, JSON.stringify({ generatedFor: '/admin/review', status: 'IN_REVIEW', drafts }, null, 2) + '\n')
+  console.log('Yazıldı: ' + path.relative(process.cwd(), out) + ' (' + drafts.length + ' IN_REVIEW taslağı; DB yazılmadı, yayın yok)')
 }

@@ -29,7 +29,7 @@ Deneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyi
 
 **[02:00–02:23] Akran mentorluğu ve liderlik yolu**
 
-İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak planlanıyor ve aşamalı olarak açılacak. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.
+İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Akran Programı sayfasından bu kategorilere başvurabilir, katılım koşullarını okuyabilirsin. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.
 
 **[02:23–02:47] Rol sözleşmeleri**
 
@@ -53,9 +53,9 @@ Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çal
 | 01:33 | XP ve tavsiye programı | https://www.egitim.today/student/referral | Arkadaş Daveti | Özel linki ve "Nasıl çalışır?" bölümünü göster, kopyala | giriş gerekli |
 | 01:33 | XP ve tavsiye programı | https://www.egitim.today/badges | Rozetler | Rozet listesini kısa göster | giriş gerekli |
 | 01:33 | XP ve tavsiye programı | https://www.egitim.today/leaderboard | Liderlik tablosu | Sıralamayı kısa göster | giriş gerekli |
-| 02:00 | Akran mentorluğu ve liderlik yolu | https://www.egitim.today/social/forum | Topluluk / forum | Forum ve çalışma gruplarını göster; üzerine "Akran mentoru · Öğrenci lideri" başlık kartı ekle | giriş gerekli |
+| 02:00 | Akran mentorluğu ve liderlik yolu | https://www.egitim.today/student/peer-program | Akran Programı | Akran mentoru ve öğrenci lideri kategorilerini ve başvuru alanını göster | giriş gerekli |
 | 02:23 | Rol sözleşmeleri | https://www.egitim.today/settings | Ayarlar | "KVKK — Verilerim" bölümündeki "Rol Sözleşmeleri" bağlantısını göster | giriş gerekli |
-| 02:23 | Rol sözleşmeleri | https://www.egitim.today/agreements | Rol Sözleşmeleri | Öğrenci sekmesini aç, "Sözleşme metnini oku" ile metni göster, "Taslak (Hukuk Onayı Bekliyor)" etiketini göster _(/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.)_ | giriş gerekli |
+| 02:23 | Rol sözleşmeleri | https://www.egitim.today/agreements | Rol Sözleşmeleri | Öğrenci sekmesini aç, "Sözleşme metnini oku" ile metni göster, "Taslak (Hukuk Onayı Bekliyor)" etiketini göster _(/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).)_ | giriş gerekli |
 | 02:47 | Ortak çalışma ve kapanış | https://www.egitim.today/analiz | Ücretsiz analiz | Kapanış kartı: egitim.today logosu ve /analiz bağlantısı | herkese açık |
 
 ## Altyazı (zaman damgalı)
@@ -88,8 +88,8 @@ Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çal
 - 01:54–02:00 Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin.
 - 02:00–02:05 İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta
 - 02:05–02:09 sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin.
-- 02:09–02:14 Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak
-- 02:14–02:17 planlanıyor ve aşamalı olarak açılacak.
+- 02:09–02:12 Akran Programı sayfasından bu kategorilere başvurabilir,
+- 02:12–02:17 katılım koşullarını okuyabilirsin.
 - 02:17–02:21 Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de
 - 02:21–02:23 arkadaşlarının gelişimine katkı sağlar.
 - 02:23–02:27 Ayarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci
@@ -134,5 +134,5 @@ egitim.today | LEARNCONNECT.NET
 ## Üretim notları
 
 - Öğrenci QA hesabıyla giriş yapıp kaydedin (gerçek öğrenci verisi göstermeyin).
-- /agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.
-- Akran mentorluğu eşleştirmesi ve öğrenci liderlik rolleri henüz üründe yok (learncon #2803); anlatım "planlanan yol" olarak kalmalı, ekranda varmış gibi gösterilmemeli.
+- /agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).
+- Akran mentorluğu ve öğrenci liderliği learncon #2803 ile /student/peer-program sayfasında; başvuru öğretmen veya yönetici onayına düşer. Kayıtta yalnız QA öğrenci hesabı kullanın.

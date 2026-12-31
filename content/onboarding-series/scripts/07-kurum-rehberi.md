@@ -25,7 +25,7 @@ Katalog sekmesinde kurum kurslarınızı tanımlar ve yeni kurs eklersiniz. Atam
 
 **[01:37–02:00] DPA, SLA ve ortaklık çerçevesi**
 
-Kurumlarla çalışmada öğrenci verilerinin korunması için veri işleme sözleşmesi, yani DPA kaydı tutulur. Hizmet düzeyi, yani SLA takibi ve ortak eğitim programları ise kurumsal ortaklık yol haritasının bir parçası olarak aşamalı şekilde açılacaktır. Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde sistematik hale getirilir.
+Kurumlarla çalışmada öğrenci verilerinin korunması için veri işleme sözleşmesi, yani DPA kaydı tutulur. Okul panelindeki "Ortaklık ve SLA" bağlantısından kurum ortaklığı, hizmet düzeyi takibi ve ortak eğitim programları görüntülenir. Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde sistematik hale getirilir.
 
 **[02:00–02:19] Kurumsal ortaklık sözleşmesi**
 
@@ -48,8 +48,8 @@ Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çal
 | 01:09 | Kurum kursları ve ayarlar | https://www.egitim.today/school | Katalog sekmesi | "Katalog" sekmesi ve "Kurs ekle" alanını göster | giriş gerekli |
 | 01:09 | Kurum kursları ve ayarlar | https://www.egitim.today/school | Rapor sekmesi | "Rapor" sekmesini göster | giriş gerekli |
 | 01:09 | Kurum kursları ve ayarlar | https://www.egitim.today/school | Ayarlar sekmesi | "Okul Ayarları" içinde kurum tipi, logo ve marka rengini göster | giriş gerekli |
-| 01:37 | DPA, SLA ve ortaklık çerçevesi | https://www.egitim.today/school | Okul Yönetim Paneli | Panel üzerine "DPA · SLA · Ortak eğitim programları" başlık kartı ekle | giriş gerekli |
-| 02:00 | Kurumsal ortaklık sözleşmesi | https://www.egitim.today/agreements | Rol Sözleşmeleri | Kurum sekmesini aç ve metni göster _(/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.)_ | giriş gerekli |
+| 01:37 | DPA, SLA ve ortaklık çerçevesi | https://www.egitim.today/school/partnership | Kurum Ortaklığı ve SLA | Ortaklık durumu, SLA tablosu ve ortak programlar bölümlerini göster | giriş gerekli |
+| 02:00 | Kurumsal ortaklık sözleşmesi | https://www.egitim.today/agreements | Rol Sözleşmeleri | Kurum sekmesini aç ve metni göster _(/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).)_ | giriş gerekli |
 | 02:19 | Ortak çalışma ve kapanış | https://www.egitim.today/kurumlar | Kurumlar tanıtım sayfası | Kapanış kartı: egitim.today logosu ve /kurumlar bağlantısı | herkese açık |
 
 ## Altyazı (zaman damgalı)
@@ -78,8 +78,8 @@ Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çal
 - 01:30–01:37 Marka rengi ve logo, panelin kurumunuza ait bir görünüm kazanmasını sağlar.
 - 01:37–01:41 Kurumlarla çalışmada öğrenci verilerinin korunması için veri işleme
 - 01:41–01:43 sözleşmesi, yani DPA kaydı tutulur.
-- 01:43–01:50 Hizmet düzeyi, yani SLA takibi ve ortak eğitim programları ise kurumsal ortaklık yol
-- 01:50–01:53 haritasının bir parçası olarak aşamalı şekilde açılacaktır.
+- 01:43–01:49 Okul panelindeki "Ortaklık ve SLA" bağlantısından kurum ortaklığı,
+- 01:49–01:53 hizmet düzeyi takibi ve ortak eğitim programları görüntülenir.
 - 01:53–01:59 Kurum olarak platformun partneri gibi birlikte büyüme yaklaşımı, bu çerçeve üzerinde
 - 01:59–02:00 sistematik hale getirilir.
 - 02:00–02:04 Rol Sözleşmeleri sayfasında kurumsal ortaklık koşullarını okursunuz.
@@ -123,5 +123,5 @@ egitim.today | LEARNCONNECT.NET
 ## Üretim notları
 
 - Kurum yöneticisi QA hesabıyla giriş yapın; panelde yalnızca QA öğretmen/öğrenci kayıtları görünsün.
-- DPA kaydı (school_dpa_agreements) admin tarafında tutulur; /school panelinde ayrı bir DPA/SLA ekranı yok. SLA takibi ve ortak eğitim programları learncon #2804 ile planlanıyor; anlatım bunu "çerçeve" olarak anlatır.
-- /agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.
+- Kurum ortaklığı, SLA takibi ve ortak eğitim programları learncon #2804 ile /school/partnership sayfasında (panelde "Ortaklık ve SLA" bağlantısı). DPA kaydı (school_dpa_agreements) admin tarafında tutulur.
+- /agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).

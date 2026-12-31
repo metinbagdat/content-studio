@@ -140,13 +140,13 @@
       "title": "Akran mentorluğu ve liderlik yolu",
       "startSec": 120.4,
       "endSec": 143.6,
-      "narration": "İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak planlanıyor ve aşamalı olarak açılacak. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.",
+      "narration": "İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Akran Programı sayfasından bu kategorilere başvurabilir, katılım koşullarını okuyabilirsin. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.",
       "shots": [
         {
           "id": "s6-1",
-          "url": "https://www.egitim.today/social/forum",
-          "screen": "Topluluk / forum",
-          "action": "Forum ve çalışma gruplarını göster; üzerine \"Akran mentoru · Öğrenci lideri\" başlık kartı ekle",
+          "url": "https://www.egitim.today/student/peer-program",
+          "screen": "Akran Programı",
+          "action": "Akran mentoru ve öğrenci lideri kategorilerini ve başvuru alanını göster",
           "auth": "login"
         }
       ]
@@ -171,7 +171,7 @@
           "screen": "Rol Sözleşmeleri",
           "action": "Öğrenci sekmesini aç, \"Sözleşme metnini oku\" ile metni göster, \"Taslak (Hukuk Onayı Bekliyor)\" etiketini göster",
           "auth": "login",
-          "note": "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+          "note": "/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi)."
         }
       ]
     },
@@ -192,7 +192,7 @@
       ]
     }
   ],
-  "narrationFull": "Merhaba, hoş geldin! Bu videoda egitim.today'i öğrenci olarak nasıl kullanacağını adım adım göstereceğiz. Kayıttan çalışma planına, deneme sınavlarından tavsiye programına kadar her şey birkaç dakikada netleşecek.\n\nBaşlamak için Kayıt Ol sayfasına git ve öğrenci olarak hesabını oluştur. Kayıttan sonra kısa bir başlangıç adımı seni karşılar; hedef sınavını ve seviyeni seçtiğinde platform sana uygun bir yol önerir. Bilgilerini girerken yalnızca kendi e-posta adresini kullan ve şifreni kimseyle paylaşma. Kayıt sırasında kullanım koşullarını ve gizlilik metnini onaylarsın.\n\nPanelinde bugün yapman gerekenleri tek bakışta görürsün. Çalışma Planı sayfasında günlük görevlerin, haftalık hedeflerin ve fazlardan oluşan makro planın yer alır. Görevleri tamamladıkça ilerlemen kaydedilir; takvim ve geçmiş görünümüyle nereden nereye geldiğini izlersin. Planını her gün küçük adımlarla takip etmek, sınava hazırlıkta en çok fark yaratan alışkanlıktır. Bir gün aksatırsan planına geri dönüp kaldığın yerden devam edebilirsin.\n\nDeneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyimi yaşarsın. Denemeyi bitirdiğinde sonuçlarını ve konu bazlı eksiklerini görür, buradan konu testlerine geçerek zayıf olduğun alanları pekiştirirsin. Denemeleri düzenli aralıklarla tekrarladığında netlerindeki değişimi daha net görürsün.\n\nÇalıştıkça XP kazanır, rozetler toplar ve liderlik tablosunda yerini görürsün. Arkadaş Daveti sayfasındaki özel linkini kopyalayıp paylaşabilirsin. Arkadaşın bu linkle kayıt olduğunda sen XP kazanırsın; böylece çevrene faydalı bir kaynağı önermiş olursun. Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin.\n\nİyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak planlanıyor ve aşamalı olarak açılacak. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.\n\nAyarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci katılım koşullarını okuyabilirsin. Metinler sürümlüdür; taslak olarak işaretli metinler hukuk onayı bekler ve hiçbir akışı engellemez. Okuduğunda \"Okudum ve Kabul Ediyorum\" ile onayını kaydedersin. Akran mentoru ve öğrenci lideri kategorileri için de ayrı katılım koşulları bulunur.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Hemen başlamak için egitim.today'e ücretsiz kayıt ol ve bugünkü görevini tamamla.",
+  "narrationFull": "Merhaba, hoş geldin! Bu videoda egitim.today'i öğrenci olarak nasıl kullanacağını adım adım göstereceğiz. Kayıttan çalışma planına, deneme sınavlarından tavsiye programına kadar her şey birkaç dakikada netleşecek.\n\nBaşlamak için Kayıt Ol sayfasına git ve öğrenci olarak hesabını oluştur. Kayıttan sonra kısa bir başlangıç adımı seni karşılar; hedef sınavını ve seviyeni seçtiğinde platform sana uygun bir yol önerir. Bilgilerini girerken yalnızca kendi e-posta adresini kullan ve şifreni kimseyle paylaşma. Kayıt sırasında kullanım koşullarını ve gizlilik metnini onaylarsın.\n\nPanelinde bugün yapman gerekenleri tek bakışta görürsün. Çalışma Planı sayfasında günlük görevlerin, haftalık hedeflerin ve fazlardan oluşan makro planın yer alır. Görevleri tamamladıkça ilerlemen kaydedilir; takvim ve geçmiş görünümüyle nereden nereye geldiğini izlersin. Planını her gün küçük adımlarla takip etmek, sınava hazırlıkta en çok fark yaratan alışkanlıktır. Bir gün aksatırsan planına geri dönüp kaldığın yerden devam edebilirsin.\n\nDeneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyimi yaşarsın. Denemeyi bitirdiğinde sonuçlarını ve konu bazlı eksiklerini görür, buradan konu testlerine geçerek zayıf olduğun alanları pekiştirirsin. Denemeleri düzenli aralıklarla tekrarladığında netlerindeki değişimi daha net görürsün.\n\nÇalıştıkça XP kazanır, rozetler toplar ve liderlik tablosunda yerini görürsün. Arkadaş Daveti sayfasındaki özel linkini kopyalayıp paylaşabilirsin. Arkadaşın bu linkle kayıt olduğunda sen XP kazanırsın; böylece çevrene faydalı bir kaynağı önermiş olursun. Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin.\n\nİyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Akran Programı sayfasından bu kategorilere başvurabilir, katılım koşullarını okuyabilirsin. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.\n\nAyarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci katılım koşullarını okuyabilirsin. Metinler sürümlüdür; taslak olarak işaretli metinler hukuk onayı bekler ve hiçbir akışı engellemez. Okuduğunda \"Okudum ve Kabul Ediyorum\" ile onayını kaydedersin. Akran mentoru ve öğrenci lideri kategorileri için de ayrı katılım koşulları bulunur.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Hemen başlamak için egitim.today'e ücretsiz kayıt ol ve bugünkü görevini tamamla.",
   "subtitles": [
     {
       "startSec": 0,
@@ -336,13 +336,13 @@
     },
     {
       "startSec": 129.5,
-      "endSec": 134.5,
-      "text": "Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak"
+      "endSec": 132.9,
+      "text": "Akran Programı sayfasından bu kategorilere başvurabilir,"
     },
     {
-      "startSec": 134.5,
+      "startSec": 132.9,
       "endSec": 137,
-      "text": "planlanıyor ve aşamalı olarak açılacak."
+      "text": "katılım koşullarını okuyabilirsin."
     },
     {
       "startSec": 137,
@@ -457,7 +457,7 @@
   },
   "productionNotes": [
     "Öğrenci QA hesabıyla giriş yapıp kaydedin (gerçek öğrenci verisi göstermeyin).",
-    "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin.",
-    "Akran mentorluğu eşleştirmesi ve öğrenci liderlik rolleri henüz üründe yok (learncon #2803); anlatım \"planlanan yol\" olarak kalmalı, ekranda varmış gibi gösterilmemeli."
+    "/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).",
+    "Akran mentorluğu ve öğrenci liderliği learncon #2803 ile /student/peer-program sayfasında; başvuru öğretmen veya yönetici onayına düşer. Kayıtta yalnız QA öğrenci hesabı kullanın."
   ]
 }
