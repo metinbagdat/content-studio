@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:04,200
+Okulunuz veya kurumunuz için
+egitim.today'i denemek ister misiniz?
+
+2
+00:00:04,200 --> 00:00:07,300
+Kurumlar sayfasından pilot
+başvurusu yaparak başlayın.
+
+3
+00:00:07,300 --> 00:00:12,500
+Pilot süreçte kurumunuzun ihtiyaçlarını birlikte belirler, öğretmen ve öğrenci kullanımını
+
+4
+00:00:12,500 --> 00:00:14,600
+küçük bir grupla deneyebilirsiniz.
+
+5
+00:00:14,600 --> 00:00:19,800
+Başvuru sonrası kurum paneliniz açıldığında
+ilk ayarları birlikte gözden geçirirsiniz.
+
+6
+00:00:19,800 --> 00:00:25,700
+Okul Yönetim Paneli; öğrenci sayısı,
+haftalık aktiflik ve riskli öğrenciler
+
+7
+00:00:25,700 --> 00:00:28,600
+gibi bilgileri tek ekranda gösterir.
+
+8
+00:00:28,600 --> 00:00:32,700
+Böylece kurum genelindeki durumu
+haftalık olarak değerlendirebilirsiniz.
+
+9
+00:00:32,700 --> 00:00:39,000
+Toplu davetle öğretmen ve öğrencilerinizi
+ekleyin, rapor sekmesinden sonuçları izleyin.
+
+10
+00:00:39,000 --> 00:00:44,700
+Kurumunuzla birlikte büyümek için
+egitim.today kurumlar sayfasını ziyaret edin.
+
+11
+00:00:44,700 --> 00:00:49,100
+Katalog sekmesinden kurum kurslarınızı
+tanımlayabilir, ayarlardan logo
+
+12
+00:00:49,100 --> 00:00:51,600
+ve marka renginizi ekleyebilirsiniz.
+
+13
+00:00:51,600 --> 00:00:57,700
+Birlikte çalışma sırasında ortaya çıkan
+kazanımların tamamı ortak çalışma kapsamında
+
+14
+00:00:57,700 --> 00:01:03,200
+değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.

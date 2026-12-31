@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "title": "egitim.today rol bazlı kullanım videosu serisi (öğrenci · veli · öğretmen · kurum)",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "language": "tr",
+  "publishPolicy": {
+    "youtubePrivacy": "public",
+    "humanReviewRequired": true,
+    "paidTools": false,
+    "newCron": false,
+    "note": "YOUTUBE_PRIVACY ayarı değiştirilmez (kullanıcı kararı 2026-12-27: public). İlk videolar insan onayından sonra yayınlanır."
+  },
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "videos": [
+    {
+      "id": "ogrenci-rehberi",
+      "order": 1,
+      "role": "student",
+      "kind": "guide",
+      "file": "videos/01-ogrenci-rehberi.json",
+      "estimatedDurationSec": 184
+    },
+    {
+      "id": "ogrenci-kisa-analiz-plan",
+      "order": 2,
+      "role": "student",
+      "kind": "short",
+      "file": "videos/02-ogrenci-kisa-analiz-plan.json",
+      "estimatedDurationSec": 66.3
+    },
+    {
+      "id": "veli-rehberi",
+      "order": 3,
+      "role": "parent",
+      "kind": "guide",
+      "file": "videos/03-veli-rehberi.json",
+      "estimatedDurationSec": 138.2
+    },
+    {
+      "id": "veli-kisa-baglama-rapor",
+      "order": 4,
+      "role": "parent",
+      "kind": "short",
+      "file": "videos/04-veli-kisa-baglama-rapor.json",
+      "estimatedDurationSec": 60.6
+    },
+    {
+      "id": "ogretmen-rehberi",
+      "order": 5,
+      "role": "teacher",
+      "kind": "guide",
+      "file": "videos/05-ogretmen-rehberi.json",
+      "estimatedDurationSec": 171.6
+    },
+    {
+      "id": "ogretmen-kisa-sinif-icerik",
+      "order": 6,
+      "role": "teacher",
+      "kind": "short",
+      "file": "videos/06-ogretmen-kisa-sinif-icerik.json",
+      "estimatedDurationSec": 67.8
+    },
+    {
+      "id": "kurum-rehberi",
+      "order": 7,
+      "role": "institution",
+      "kind": "guide",
+      "file": "videos/07-kurum-rehberi.json",
+      "estimatedDurationSec": 155.3
+    },
+    {
+      "id": "kurum-kisa-pilot-panel",
+      "order": 8,
+      "role": "institution",
+      "kind": "short",
+      "file": "videos/08-kurum-kisa-pilot-panel.json",
+      "estimatedDurationSec": 63.2
+    }
+  ]
+}

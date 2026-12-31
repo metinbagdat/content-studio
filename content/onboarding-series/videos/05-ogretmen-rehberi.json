@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "ogretmen-rehberi",
+  "order": 5,
+  "role": "teacher",
+  "roleLabel": "Öğretmen",
+  "kind": "guide",
+  "title": "Video 3 — Öğretmen Rehberi",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 150,
+    "max": 200
+  },
+  "estimatedDurationSec": 171.6,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Giriş",
+      "startSec": 0,
+      "endSec": 13.8,
+      "narration": "Merhaba, hoş geldiniz! Bu videoda egitim.today öğretmen panelini tanıyacağız. Sınıflar ve ödevlerden içerik üretimine, soru bankasından canlı derse kadar öğretmenin günlük işlerini birlikte gezeceğiz.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/ogretmen",
+          "screen": "Öğretmen tanıtım sayfası",
+          "action": "Öğretmen landing sayfasını göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Öğretmen paneli",
+      "startSec": 13.8,
+      "endSec": 32.3,
+      "narration": "Giriş yaptığınızda öğretmen paneli açılır. Panel, risk radarı ve sınıf özetiyle başlar. Soldaki menüden sınıflar, öğrenciler, ödevler, analitikler ve diğer araçlara hızlıca geçersiniz. Böylece gün içinde hangi sınıfa veya öğrenciye öncelik vermeniz gerektiğini hızlıca görürsünüz.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/teacher",
+          "screen": "Öğretmen paneli",
+          "action": "Paneli ve sol menüyü baştan aşağı göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sınıflar, öğrenciler ve ödevler",
+      "startSec": 32.3,
+      "endSec": 57.1,
+      "narration": "Sınıflar sayfasında sınıflarınızı oluşturur ve yönetirsiniz. Öğrenciler sayfasında size bağlı öğrencileri görürsünüz. Ödevler sayfasından yeni ödev verir, teslimleri ve tamamlanma durumunu takip edersiniz. Öğrenci detayına girerek bireysel ilerlemeyi inceleyebilir, randevu ve mesaj araçlarıyla öğrenciler ve velilerle iletişimi sürdürebilirsiniz.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/teacher/classes",
+          "screen": "Sınıflar",
+          "action": "Sınıf listesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/teacher/students",
+          "screen": "Öğrenciler",
+          "action": "Öğrenci listesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-3",
+          "url": "https://www.egitim.today/teacher/assignments",
+          "screen": "Ödevler",
+          "action": "Ödev listesini ve ödev oluşturma alanını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "İçerik, blok editörü ve Dosyadan blok",
+      "startSec": 57.1,
+      "endSec": 84.4,
+      "narration": "İçerik sayfasında soru seti, PDF ve video içerikleri hazırlarsınız. Blok editöründe etkileşimli ders blokları oluşturursunuz. Dosyadan blok ekranında ise notunuzu veya bir dosyayı yükleyerek etkileşimli bloğa çevirebilirsiniz. Böylece elinizdeki ders notlarını yeniden yazmadan dijital ve etkileşimli içeriğe dönüştürebilir, kendi öğretim sistematiğinizi adım adım kurabilirsiniz.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/teacher/content",
+          "screen": "İçerik",
+          "action": "Soru Seti / PDF / Video sekmelerini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s4-2",
+          "url": "https://www.egitim.today/teacher/blocks",
+          "screen": "Bloklar",
+          "action": "Blok editörünü göster",
+          "auth": "login"
+        },
+        {
+          "id": "s4-3",
+          "url": "https://www.egitim.today/teacher/convert",
+          "screen": "Dosyadan blok",
+          "action": "\"Not veya dosyayı etkileşimli bloğa çevirin\" ekranını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "KSDT, soru bankası ve sınav sonuçları",
+      "startSec": 84.4,
+      "endSec": 111.4,
+      "narration": "KSDT Şablon Yönetimi ile kazanım odaklı sınav şablonları hazırlarsınız. Soru Bankası sayfasında soruları filtreler, CSV veya PDF ile içe aktarır ve sınavlarınızda kullanırsınız. Sınav Sonuçları sayfasından öğrencilerinizin performansını incelersiniz. Sonuçları konu ve kazanım bazında inceleyerek hangi öğrencinin hangi konuda desteğe ihtiyaç duyduğunu belirleyebilirsiniz.",
+      "shots": [
+        {
+          "id": "s5-1",
+          "url": "https://www.egitim.today/teacher/ksdt",
+          "screen": "KSDT Şablon Yönetimi",
+          "action": "Şablon listesini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s5-2",
+          "url": "https://www.egitim.today/teacher/questions",
+          "screen": "Soru Bankası",
+          "action": "Filtreleri ve içe aktarma düğmelerini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s5-3",
+          "url": "https://www.egitim.today/teacher/exams",
+          "screen": "Sınav Sonuçları",
+          "action": "Sınav listesini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Canlı ders",
+      "startSec": 111.4,
+      "endSec": 133.3,
+      "narration": "Canlı Ders sayfasında dersinizi planlarsınız. Görüşme için Zoom, Teams veya Meet gibi harici bir toplantı linki ekleyebilirsiniz. Linki boş bırakırsanız dahili oda yolu kullanılır. Öğrencileriniz planlanan derse kendi canlı ders sayfalarından katılır. Ders saatini ve bağlantıyı önceden paylaşarak öğrencilerinizin derse zamanında katılmasını sağlayabilirsiniz.",
+      "shots": [
+        {
+          "id": "s6-1",
+          "url": "https://www.egitim.today/teacher/live",
+          "screen": "Canlı Ders",
+          "action": "Ders planlama formunu ve \"Harici toplantı linki\" alanını göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Öğretmen sözleşmesi",
+      "startSec": 133.3,
+      "endSec": 155.6,
+      "narration": "Rol Sözleşmeleri sayfasında öğretmen sözleşmesini okursunuz. İçerik ve ders materyallerinin kullanımı, danışmanlık koşulları ve birlikte çalışma esasları bu metinde yer alır. Ücret, komisyon ve hakediş akışları şu anda kapalıdır; metindeki ilgili bölümler bu durumu açıkça belirtir. Sözleşmeyi kabul ettiğinizde onayınız, metnin sürümüyle birlikte kaydedilir.",
+      "shots": [
+        {
+          "id": "s7-1",
+          "url": "https://www.egitim.today/agreements",
+          "screen": "Rol Sözleşmeleri",
+          "action": "Öğretmen sekmesini aç ve metni göster",
+          "auth": "login",
+          "note": "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Ortak çalışma ve kapanış",
+      "startSec": 155.6,
+      "endSec": 171.6,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Kendi öğretim sistematiğinizi egitim.today üzerinde kurmak için öğretmen panelinizden başlayın.",
+      "shots": [
+        {
+          "id": "s8-1",
+          "url": "https://www.egitim.today/teacher",
+          "screen": "Öğretmen paneli",
+          "action": "Kapanış kartı: egitim.today logosu ve /ogretmen bağlantısı",
+          "auth": "login"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Merhaba, hoş geldiniz! Bu videoda egitim.today öğretmen panelini tanıyacağız. Sınıflar ve ödevlerden içerik üretimine, soru bankasından canlı derse kadar öğretmenin günlük işlerini birlikte gezeceğiz.\n\nGiriş yaptığınızda öğretmen paneli açılır. Panel, risk radarı ve sınıf özetiyle başlar. Soldaki menüden sınıflar, öğrenciler, ödevler, analitikler ve diğer araçlara hızlıca geçersiniz. Böylece gün içinde hangi sınıfa veya öğrenciye öncelik vermeniz gerektiğini hızlıca görürsünüz.\n\nSınıflar sayfasında sınıflarınızı oluşturur ve yönetirsiniz. Öğrenciler sayfasında size bağlı öğrencileri görürsünüz. Ödevler sayfasından yeni ödev verir, teslimleri ve tamamlanma durumunu takip edersiniz. Öğrenci detayına girerek bireysel ilerlemeyi inceleyebilir, randevu ve mesaj araçlarıyla öğrenciler ve velilerle iletişimi sürdürebilirsiniz.\n\nİçerik sayfasında soru seti, PDF ve video içerikleri hazırlarsınız. Blok editöründe etkileşimli ders blokları oluşturursunuz. Dosyadan blok ekranında ise notunuzu veya bir dosyayı yükleyerek etkileşimli bloğa çevirebilirsiniz. Böylece elinizdeki ders notlarını yeniden yazmadan dijital ve etkileşimli içeriğe dönüştürebilir, kendi öğretim sistematiğinizi adım adım kurabilirsiniz.\n\nKSDT Şablon Yönetimi ile kazanım odaklı sınav şablonları hazırlarsınız. Soru Bankası sayfasında soruları filtreler, CSV veya PDF ile içe aktarır ve sınavlarınızda kullanırsınız. Sınav Sonuçları sayfasından öğrencilerinizin performansını incelersiniz. Sonuçları konu ve kazanım bazında inceleyerek hangi öğrencinin hangi konuda desteğe ihtiyaç duyduğunu belirleyebilirsiniz.\n\nCanlı Ders sayfasında dersinizi planlarsınız. Görüşme için Zoom, Teams veya Meet gibi harici bir toplantı linki ekleyebilirsiniz. Linki boş bırakırsanız dahili oda yolu kullanılır. Öğrencileriniz planlanan derse kendi canlı ders sayfalarından katılır. Ders saatini ve bağlantıyı önceden paylaşarak öğrencilerinizin derse zamanında katılmasını sağlayabilirsiniz.\n\nRol Sözleşmeleri sayfasında öğretmen sözleşmesini okursunuz. İçerik ve ders materyallerinin kullanımı, danışmanlık koşulları ve birlikte çalışma esasları bu metinde yer alır. Ücret, komisyon ve hakediş akışları şu anda kapalıdır; metindeki ilgili bölümler bu durumu açıkça belirtir. Sözleşmeyi kabul ettiğinizde onayınız, metnin sürümüyle birlikte kaydedilir.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Kendi öğretim sistematiğinizi egitim.today üzerinde kurmak için öğretmen panelinizden başlayın.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 5.2,
+      "text": "Merhaba, hoş geldiniz! Bu videoda egitim.today öğretmen panelini tanıyacağız."
+    },
+    {
+      "startSec": 5.2,
+      "endSec": 11.5,
+      "text": "Sınıflar ve ödevlerden içerik üretimine, soru bankasından canlı derse kadar öğretmenin"
+    },
+    {
+      "startSec": 11.5,
+      "endSec": 13.8,
+      "text": "günlük işlerini birlikte gezeceğiz."
+    },
+    {
+      "startSec": 13.8,
+      "endSec": 16.4,
+      "text": "Giriş yaptığınızda öğretmen paneli açılır."
+    },
+    {
+      "startSec": 16.4,
+      "endSec": 20.1,
+      "text": "Panel, risk radarı ve sınıf özetiyle başlar."
+    },
+    {
+      "startSec": 20.1,
+      "endSec": 23.8,
+      "text": "Soldaki menüden sınıflar, öğrenciler, ödevler, analitikler ve"
+    },
+    {
+      "startSec": 23.8,
+      "endSec": 26,
+      "text": "diğer araçlara hızlıca geçersiniz."
+    },
+    {
+      "startSec": 26,
+      "endSec": 30.2,
+      "text": "Böylece gün içinde hangi sınıfa veya öğrenciye öncelik"
+    },
+    {
+      "startSec": 30.2,
+      "endSec": 32.3,
+      "text": "vermeniz gerektiğini hızlıca görürsünüz."
+    },
+    {
+      "startSec": 32.3,
+      "endSec": 36.2,
+      "text": "Sınıflar sayfasında sınıflarınızı oluşturur ve yönetirsiniz."
+    },
+    {
+      "startSec": 36.2,
+      "endSec": 40.1,
+      "text": "Öğrenciler sayfasında size bağlı öğrencileri görürsünüz."
+    },
+    {
+      "startSec": 40.1,
+      "endSec": 47.3,
+      "text": "Ödevler sayfasından yeni ödev verir, teslimleri ve tamamlanma durumunu takip edersiniz."
+    },
+    {
+      "startSec": 47.3,
+      "endSec": 53.8,
+      "text": "Öğrenci detayına girerek bireysel ilerlemeyi inceleyebilir, randevu ve mesaj araçlarıyla"
+    },
+    {
+      "startSec": 53.8,
+      "endSec": 57.1,
+      "text": "öğrenciler ve velilerle iletişimi sürdürebilirsiniz."
+    },
+    {
+      "startSec": 57.1,
+      "endSec": 62.7,
+      "text": "İçerik sayfasında soru seti, PDF ve video içerikleri hazırlarsınız."
+    },
+    {
+      "startSec": 62.7,
+      "endSec": 66.4,
+      "text": "Blok editöründe etkileşimli ders blokları oluşturursunuz."
+    },
+    {
+      "startSec": 66.4,
+      "endSec": 72,
+      "text": "Dosyadan blok ekranında ise notunuzu veya bir dosyayı yükleyerek"
+    },
+    {
+      "startSec": 72,
+      "endSec": 73.9,
+      "text": "etkileşimli bloğa çevirebilirsiniz."
+    },
+    {
+      "startSec": 73.9,
+      "endSec": 80.1,
+      "text": "Böylece elinizdeki ders notlarını yeniden yazmadan dijital ve etkileşimli içeriğe"
+    },
+    {
+      "startSec": 80.1,
+      "endSec": 84.4,
+      "text": "dönüştürebilir, kendi öğretim sistematiğinizi adım adım kurabilirsiniz."
+    },
+    {
+      "startSec": 84.4,
+      "endSec": 90.1,
+      "text": "KSDT Şablon Yönetimi ile kazanım odaklı sınav şablonları hazırlarsınız."
+    },
+    {
+      "startSec": 90.1,
+      "endSec": 96.3,
+      "text": "Soru Bankası sayfasında soruları filtreler, CSV veya PDF ile içe"
+    },
+    {
+      "startSec": 96.3,
+      "endSec": 98.8,
+      "text": "aktarır ve sınavlarınızda kullanırsınız."
+    },
+    {
+      "startSec": 98.8,
+      "endSec": 102.6,
+      "text": "Sınav Sonuçları sayfasından öğrencilerinizin performansını incelersiniz."
+    },
+    {
+      "startSec": 102.6,
+      "endSec": 109.5,
+      "text": "Sonuçları konu ve kazanım bazında inceleyerek hangi öğrencinin hangi konuda desteğe"
+    },
+    {
+      "startSec": 109.5,
+      "endSec": 111.4,
+      "text": "ihtiyaç duyduğunu belirleyebilirsiniz."
+    },
+    {
+      "startSec": 111.4,
+      "endSec": 113.9,
+      "text": "Canlı Ders sayfasında dersinizi planlarsınız."
+    },
+    {
+      "startSec": 113.9,
+      "endSec": 120.1,
+      "text": "Görüşme için Zoom, Teams veya Meet gibi harici bir toplantı linki ekleyebilirsiniz."
+    },
+    {
+      "startSec": 120.1,
+      "endSec": 123.6,
+      "text": "Linki boş bırakırsanız dahili oda yolu kullanılır."
+    },
+    {
+      "startSec": 123.6,
+      "endSec": 127.7,
+      "text": "Öğrencileriniz planlanan derse kendi canlı ders sayfalarından katılır."
+    },
+    {
+      "startSec": 127.7,
+      "endSec": 131.8,
+      "text": "Ders saatini ve bağlantıyı önceden paylaşarak öğrencilerinizin derse"
+    },
+    {
+      "startSec": 131.8,
+      "endSec": 133.3,
+      "text": "zamanında katılmasını sağlayabilirsiniz."
+    },
+    {
+      "startSec": 133.3,
+      "endSec": 136.3,
+      "text": "Rol Sözleşmeleri sayfasında öğretmen sözleşmesini okursunuz."
+    },
+    {
+      "startSec": 136.3,
+      "endSec": 141.4,
+      "text": "İçerik ve ders materyallerinin kullanımı, danışmanlık koşulları ve birlikte çalışma"
+    },
+    {
+      "startSec": 141.4,
+      "endSec": 143.9,
+      "text": "esasları bu metinde yer alır."
+    },
+    {
+      "startSec": 143.9,
+      "endSec": 149,
+      "text": "Ücret, komisyon ve hakediş akışları şu anda kapalıdır; metindeki ilgili"
+    },
+    {
+      "startSec": 149,
+      "endSec": 151.5,
+      "text": "bölümler bu durumu açıkça belirtir."
+    },
+    {
+      "startSec": 151.5,
+      "endSec": 155.6,
+      "text": "Sözleşmeyi kabul ettiğinizde onayınız, metnin sürümüyle birlikte kaydedilir."
+    },
+    {
+      "startSec": 155.6,
+      "endSec": 161.1,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 161.1,
+      "endSec": 166.1,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    },
+    {
+      "startSec": 166.1,
+      "endSec": 169.4,
+      "text": "Kendi öğretim sistematiğinizi egitim.today üzerinde kurmak"
+    },
+    {
+      "startSec": 169.4,
+      "endSec": 171.6,
+      "text": "için öğretmen panelinizden başlayın."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Öğretmen Rehberi | Nasıl Kullanılır?",
+    "description": "Öğretmen Rehberi | egitim.today\n\n/teacher paneli, sınıflar ve ödevler, içerik/blok editörü ve Dosyadan blok, KSDT ve soru bankası, harici linkle canlı ders, öğretmen sözleşmesi.\n\nBölümler:\n00:00 Giriş\n00:13 Öğretmen paneli\n00:32 Sınıflar, öğrenciler ve ödevler\n00:57 İçerik, blok editörü ve Dosyadan blok\n01:24 KSDT, soru bankası ve sınav sonuçları\n01:51 Canlı ders\n02:13 Öğretmen sözleşmesi\n02:35 Ortak çalışma ve kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Öğretmen için başlayın: https://www.egitim.today/ogretmen?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_teacher&audience=teacher\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "öğretmen rehberi",
+      "öğretmen paneli",
+      "sınıf yönetimi",
+      "ödev",
+      "soru bankası",
+      "KSDT",
+      "canlı ders",
+      "blok editörü",
+      "learnconnect"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Giriş"
+      },
+      {
+        "startSec": 13,
+        "title": "Öğretmen paneli"
+      },
+      {
+        "startSec": 32,
+        "title": "Sınıflar, öğrenciler ve ödevler"
+      },
+      {
+        "startSec": 57,
+        "title": "İçerik, blok editörü ve Dosyadan blok"
+      },
+      {
+        "startSec": 84,
+        "title": "KSDT, soru bankası ve sınav sonuçları"
+      },
+      {
+        "startSec": 111,
+        "title": "Canlı ders"
+      },
+      {
+        "startSec": 133,
+        "title": "Öğretmen sözleşmesi"
+      },
+      {
+        "startSec": 155,
+        "title": "Ortak çalışma ve kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Öğretmen QA hesabıyla giriş yapın; 28.12.2026 masaüstü denetiminde 20/20 öğretmen rotası HTTP 200 döndü.",
+    "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin.",
+    "Masaüstü menüsündeki \"Dosyadan blok\" bağlantısı /teacher/convert adresine gider; /teacher/blocks?fromFile=1 de aynı işi açar."
+  ]
+}

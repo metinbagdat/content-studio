@@ -1,0 +1,70 @@
+1
+00:00:00,000 --> 00:00:02,100
+Nereden başlayacağını bilmiyor musun?
+
+2
+00:00:02,100 --> 00:00:07,700
+egitim.today'deki ücretsiz analizle seviyeni
+gör ve sana uygun çalışma yolunu keşfet.
+
+3
+00:00:07,700 --> 00:00:12,900
+Analiz birkaç dakikanı alır ve
+sonuçlarına göre hangi konulara öncelik
+
+4
+00:00:12,900 --> 00:00:15,400
+vermen gerektiğini görmene yardım eder.
+
+5
+00:00:15,400 --> 00:00:21,100
+Üye olmadan önce seviyeni görmek, çalışma
+planını daha bilinçli başlatmanı sağlar.
+
+6
+00:00:21,100 --> 00:00:26,200
+Çalışma Planı sayfanda günlük
+görevlerin ve haftalık hedeflerin hazır.
+
+7
+00:00:26,200 --> 00:00:31,900
+Her gün küçük görevleri tamamlayarak
+düzenli bir çalışma alışkanlığı kurarsın.
+
+8
+00:00:31,900 --> 00:00:35,300
+Görevlerini tamamladıkça XP
+kazanır, serini korursun.
+
+9
+00:00:35,300 --> 00:00:39,200
+Deneme sınavlarıyla kendini
+gerçek sınav formatında dene,
+
+10
+00:00:39,200 --> 00:00:41,900
+eksik konularını sonuç ekranında gör.
+
+11
+00:00:41,900 --> 00:00:46,400
+Sonuç ekranından doğrudan konu testlerine
+geçerek eksiklerini kapatabilirsin.
+
+12
+00:00:46,400 --> 00:00:50,800
+Düzenli deneme çözmek, sınav
+süresini yönetmeyi de öğretir.
+
+13
+00:00:50,800 --> 00:00:55,800
+Arkadaş Daveti linkini paylaş;
+arkadaşın kayıt olduğunda XP kazanırsın.
+
+14
+00:00:55,800 --> 00:01:01,300
+Birlikte çalışma sırasında ortaya çıkan
+kazanımların tamamı ortak çalışma kapsamında
+
+15
+00:01:01,300 --> 00:01:06,300
+değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.

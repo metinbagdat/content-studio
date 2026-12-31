@@ -1,0 +1,154 @@
+1
+00:00:00,000 --> 00:00:05,400
+Merhaba, hoş geldiniz! Bu videoda
+egitim.today veli portalını tanıtacağız.
+
+2
+00:00:05,400 --> 00:00:10,700
+Çocuğunuzu nasıl bağlayacağınızı, gelişimini
+nasıl izleyeceğinizi ve bildirimleri nasıl
+
+3
+00:00:10,700 --> 00:00:12,500
+takip edeceğinizi göreceksiniz.
+
+4
+00:00:12,500 --> 00:00:17,400
+Veli kaydı sayfasından hesabınızı
+oluşturun ve giriş yapın.
+
+5
+00:00:17,400 --> 00:00:21,700
+Veli Portalı, bağlı öğrencilerinizin
+genel görünümünü sunar.
+
+6
+00:00:21,700 --> 00:00:26,000
+Menüde Veli Portalı, Mesajlar
+ve Randevular bulunur.
+
+7
+00:00:26,000 --> 00:00:29,700
+Kayıt sırasında bilgilerinizi
+doğru girmeniz, çocuğunuzla
+
+8
+00:00:29,700 --> 00:00:32,200
+bağlantının sorunsuz kurulmasını sağlar.
+
+9
+00:00:32,200 --> 00:00:36,700
+Çocuğunuza bağlantı isteği gönderin
+alanına öğrencinin e-posta adresini yazın.
+
+10
+00:00:36,700 --> 00:00:41,200
+İstek, öğrenci onaylayana kadar "Onay
+bekleyen istekler" bölümünde bekler.
+
+11
+00:00:41,200 --> 00:00:44,300
+Öğrenci onayladıktan sonra
+çocuğunuz portalınızda görünür.
+
+12
+00:00:44,300 --> 00:00:49,800
+Bu onay adımı, bir öğrencinin bilgilerinin
+yalnızca kendisinin izin verdiği veli
+
+13
+00:00:49,800 --> 00:00:51,300
+tarafından görülmesini sağlar.
+
+14
+00:00:51,300 --> 00:00:56,300
+Birden fazla çocuğunuz varsa her biri
+için ayrı istek gönderebilirsiniz.
+
+15
+00:00:56,300 --> 00:01:01,300
+Çocuğunuzun kartını açtığınızda
+haftalık özet ve ilerleme kokpiti gelir.
+
+16
+00:01:01,300 --> 00:01:07,900
+Gelişim sayfasında haftalık çalışma süresi,
+konu verileri ve sınav sonuçları yer alır.
+
+17
+00:01:07,900 --> 00:01:12,300
+Böylece çocuğunuzun düzenli çalışıp
+çalışmadığını kolayca takip edersiniz.
+
+18
+00:01:12,300 --> 00:01:17,800
+Haftalık özete düzenli bakmak, çocuğunuzla
+çalışma düzeni hakkında daha sağlıklı
+
+19
+00:01:17,800 --> 00:01:19,400
+konuşmanıza yardımcı olur.
+
+20
+00:01:19,400 --> 00:01:23,300
+Eksik görünen konuları birlikte
+belirleyip öğretmeniyle görüşebilirsiniz.
+
+21
+00:01:23,300 --> 00:01:27,800
+Mesajlar bölümünden öğretmenlerle
+iletişimi, Randevular bölümünden
+
+22
+00:01:27,800 --> 00:01:30,700
+görüşme taleplerini takip edersiniz.
+
+23
+00:01:30,700 --> 00:01:36,000
+Bildirimler sayfası önemli
+güncellemeleri tek yerde toplar.
+
+24
+00:01:36,000 --> 00:01:43,400
+Böylece önemli bir gelişmeyi kaçırmadan, doğru zamanda çocuğunuza destek olabilirsiniz.
+
+25
+00:01:43,400 --> 00:01:48,200
+Veli görünümü yalnızca onayla bağladığınız
+öğrencinin bilgilerini gösterir; bağlantı
+
+26
+00:01:48,200 --> 00:01:50,300
+öğrenci onayı olmadan kurulmaz.
+
+27
+00:01:50,300 --> 00:01:55,000
+Çocuğunuzun hesabına girmeden, kendi veli
+hesabınızdan güvenle takip yaparsınız.
+
+28
+00:01:55,000 --> 00:01:59,800
+Kişisel verilerin nasıl işlendiğini
+merak ederseniz gizlilik ve veri
+
+29
+00:01:59,800 --> 00:02:01,400
+paylaşımı ayarlarını inceleyebilirsiniz.
+
+30
+00:02:01,400 --> 00:02:06,800
+Birlikte çalışma sırasında ortaya çıkan
+kazanımların tamamı ortak çalışma kapsamında
+
+31
+00:02:06,800 --> 00:02:11,700
+değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.
+
+32
+00:02:11,700 --> 00:02:16,000
+Veli portalına egitim.today üzerinden
+ulaşabilir, sorularınız için Sıkça
+
+33
+00:02:16,000 --> 00:02:18,200
+Sorulan Sorular sayfasına bakabilirsiniz.

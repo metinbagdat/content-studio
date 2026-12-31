@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "series": "rol-bazli-kullanim-videolari",
+  "issue": "metinbagdat/learncon#2805",
+  "epic": "metinbagdat/learncon#2795",
+  "id": "ogrenci-rehberi",
+  "order": 1,
+  "role": "student",
+  "roleLabel": "Öğrenci",
+  "kind": "guide",
+  "title": "Video 1 — Öğrenci Rehberi",
+  "language": "tr",
+  "aspect": "16:9",
+  "targetDurationSec": {
+    "min": 120,
+    "max": 195
+  },
+  "estimatedDurationSec": 184,
+  "timingBasis": "Tahmini: ~140 kelime/dk Türkçe seslendirme + sahne başına 1 sn geçiş + ekran başına 2.5 sn bekleme. Gerçek süre seslendirme/kayıt sonrası güncellenir.",
+  "status": "draft_pending_human_review",
+  "collaborationPrinciple": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Giriş",
+      "startSec": 0,
+      "endSec": 14.6,
+      "narration": "Merhaba, hoş geldin! Bu videoda egitim.today'i öğrenci olarak nasıl kullanacağını adım adım göstereceğiz. Kayıttan çalışma planına, deneme sınavlarından tavsiye programına kadar her şey birkaç dakikada netleşecek.",
+      "shots": [
+        {
+          "id": "s1-1",
+          "url": "https://www.egitim.today/",
+          "screen": "Ana sayfa",
+          "action": "Ana sayfayı aç, logoyu ve \"Kayıt Ol\" düğmesini göster",
+          "auth": "public"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Kayıt ve başlangıç",
+      "startSec": 14.6,
+      "endSec": 41.6,
+      "narration": "Başlamak için Kayıt Ol sayfasına git ve öğrenci olarak hesabını oluştur. Kayıttan sonra kısa bir başlangıç adımı seni karşılar; hedef sınavını ve seviyeni seçtiğinde platform sana uygun bir yol önerir. Bilgilerini girerken yalnızca kendi e-posta adresini kullan ve şifreni kimseyle paylaşma. Kayıt sırasında kullanım koşullarını ve gizlilik metnini onaylarsın.",
+      "shots": [
+        {
+          "id": "s2-1",
+          "url": "https://www.egitim.today/auth/register",
+          "screen": "Kayıt sayfası",
+          "action": "Kayıt formunu doldur (QA hesabı), rol olarak öğrenci seç",
+          "auth": "public"
+        },
+        {
+          "id": "s2-2",
+          "url": "https://www.egitim.today/onboarding",
+          "screen": "Başlangıç adımları",
+          "action": "Hedef sınav ve seviye seçimini göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Panel ve çalışma planı",
+      "startSec": 41.6,
+      "endSec": 72.1,
+      "narration": "Panelinde bugün yapman gerekenleri tek bakışta görürsün. Çalışma Planı sayfasında günlük görevlerin, haftalık hedeflerin ve fazlardan oluşan makro planın yer alır. Görevleri tamamladıkça ilerlemen kaydedilir; takvim ve geçmiş görünümüyle nereden nereye geldiğini izlersin. Planını her gün küçük adımlarla takip etmek, sınava hazırlıkta en çok fark yaratan alışkanlıktır. Bir gün aksatırsan planına geri dönüp kaldığın yerden devam edebilirsin.",
+      "shots": [
+        {
+          "id": "s3-1",
+          "url": "https://www.egitim.today/dashboard",
+          "screen": "Öğrenci paneli",
+          "action": "Panelin üst bölümünü ve bugünün özetini göster",
+          "auth": "login"
+        },
+        {
+          "id": "s3-2",
+          "url": "https://www.egitim.today/study-plan",
+          "screen": "Çalışma Planı",
+          "action": "\"Bugün\", \"Günlük Görevler\", \"Haftalık\" ve \"Makro Plan\" bölümlerini sırayla göster; bir görevi \"Tamamlandı\" yap",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Deneme ve sınavlar",
+      "startSec": 72.1,
+      "endSec": 93.9,
+      "narration": "Deneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyimi yaşarsın. Denemeyi bitirdiğinde sonuçlarını ve konu bazlı eksiklerini görür, buradan konu testlerine geçerek zayıf olduğun alanları pekiştirirsin. Denemeleri düzenli aralıklarla tekrarladığında netlerindeki değişimi daha net görürsün.",
+      "shots": [
+        {
+          "id": "s4-1",
+          "url": "https://www.egitim.today/mock-exams",
+          "screen": "Deneme Sınavları",
+          "action": "Deneme listesini göster, bir denemeyi aç",
+          "auth": "login"
+        },
+        {
+          "id": "s4-2",
+          "url": "https://www.egitim.today/exam",
+          "screen": "Sınav ekranı",
+          "action": "Soru ekranını ve süre göstergesini kısa göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "XP ve tavsiye programı",
+      "startSec": 93.9,
+      "endSec": 120.4,
+      "narration": "Çalıştıkça XP kazanır, rozetler toplar ve liderlik tablosunda yerini görürsün. Arkadaş Daveti sayfasındaki özel linkini kopyalayıp paylaşabilirsin. Arkadaşın bu linkle kayıt olduğunda sen XP kazanırsın; böylece çevrene faydalı bir kaynağı önermiş olursun. Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin.",
+      "shots": [
+        {
+          "id": "s5-1",
+          "url": "https://www.egitim.today/student/referral",
+          "screen": "Arkadaş Daveti",
+          "action": "Özel linki ve \"Nasıl çalışır?\" bölümünü göster, kopyala",
+          "auth": "login"
+        },
+        {
+          "id": "s5-2",
+          "url": "https://www.egitim.today/badges",
+          "screen": "Rozetler",
+          "action": "Rozet listesini kısa göster",
+          "auth": "login"
+        },
+        {
+          "id": "s5-3",
+          "url": "https://www.egitim.today/leaderboard",
+          "screen": "Liderlik tablosu",
+          "action": "Sıralamayı kısa göster",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Akran mentorluğu ve liderlik yolu",
+      "startSec": 120.4,
+      "endSec": 143.6,
+      "narration": "İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak planlanıyor ve aşamalı olarak açılacak. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.",
+      "shots": [
+        {
+          "id": "s6-1",
+          "url": "https://www.egitim.today/social/forum",
+          "screen": "Topluluk / forum",
+          "action": "Forum ve çalışma gruplarını göster; üzerine \"Akran mentoru · Öğrenci lideri\" başlık kartı ekle",
+          "auth": "login"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Rol sözleşmeleri",
+      "startSec": 143.6,
+      "endSec": 167.6,
+      "narration": "Ayarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci katılım koşullarını okuyabilirsin. Metinler sürümlüdür; taslak olarak işaretli metinler hukuk onayı bekler ve hiçbir akışı engellemez. Okuduğunda \"Okudum ve Kabul Ediyorum\" ile onayını kaydedersin. Akran mentoru ve öğrenci lideri kategorileri için de ayrı katılım koşulları bulunur.",
+      "shots": [
+        {
+          "id": "s7-1",
+          "url": "https://www.egitim.today/settings",
+          "screen": "Ayarlar",
+          "action": "\"KVKK — Verilerim\" bölümündeki \"Rol Sözleşmeleri\" bağlantısını göster",
+          "auth": "login"
+        },
+        {
+          "id": "s7-2",
+          "url": "https://www.egitim.today/agreements",
+          "screen": "Rol Sözleşmeleri",
+          "action": "Öğrenci sekmesini aç, \"Sözleşme metnini oku\" ile metni göster, \"Taslak (Hukuk Onayı Bekliyor)\" etiketini göster",
+          "auth": "login",
+          "note": "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Ortak çalışma ve kapanış",
+      "startSec": 167.6,
+      "endSec": 184,
+      "narration": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Hemen başlamak için egitim.today'e ücretsiz kayıt ol ve bugünkü görevini tamamla.",
+      "shots": [
+        {
+          "id": "s8-1",
+          "url": "https://www.egitim.today/analiz",
+          "screen": "Ücretsiz analiz",
+          "action": "Kapanış kartı: egitim.today logosu ve /analiz bağlantısı",
+          "auth": "public"
+        }
+      ]
+    }
+  ],
+  "narrationFull": "Merhaba, hoş geldin! Bu videoda egitim.today'i öğrenci olarak nasıl kullanacağını adım adım göstereceğiz. Kayıttan çalışma planına, deneme sınavlarından tavsiye programına kadar her şey birkaç dakikada netleşecek.\n\nBaşlamak için Kayıt Ol sayfasına git ve öğrenci olarak hesabını oluştur. Kayıttan sonra kısa bir başlangıç adımı seni karşılar; hedef sınavını ve seviyeni seçtiğinde platform sana uygun bir yol önerir. Bilgilerini girerken yalnızca kendi e-posta adresini kullan ve şifreni kimseyle paylaşma. Kayıt sırasında kullanım koşullarını ve gizlilik metnini onaylarsın.\n\nPanelinde bugün yapman gerekenleri tek bakışta görürsün. Çalışma Planı sayfasında günlük görevlerin, haftalık hedeflerin ve fazlardan oluşan makro planın yer alır. Görevleri tamamladıkça ilerlemen kaydedilir; takvim ve geçmiş görünümüyle nereden nereye geldiğini izlersin. Planını her gün küçük adımlarla takip etmek, sınava hazırlıkta en çok fark yaratan alışkanlıktır. Bir gün aksatırsan planına geri dönüp kaldığın yerden devam edebilirsin.\n\nDeneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyimi yaşarsın. Denemeyi bitirdiğinde sonuçlarını ve konu bazlı eksiklerini görür, buradan konu testlerine geçerek zayıf olduğun alanları pekiştirirsin. Denemeleri düzenli aralıklarla tekrarladığında netlerindeki değişimi daha net görürsün.\n\nÇalıştıkça XP kazanır, rozetler toplar ve liderlik tablosunda yerini görürsün. Arkadaş Daveti sayfasındaki özel linkini kopyalayıp paylaşabilirsin. Arkadaşın bu linkle kayıt olduğunda sen XP kazanırsın; böylece çevrene faydalı bir kaynağı önermiş olursun. Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin.\n\nİyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin. Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak planlanıyor ve aşamalı olarak açılacak. Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de arkadaşlarının gelişimine katkı sağlar.\n\nAyarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci katılım koşullarını okuyabilirsin. Metinler sürümlüdür; taslak olarak işaretli metinler hukuk onayı bekler ve hiçbir akışı engellemez. Okuduğunda \"Okudum ve Kabul Ediyorum\" ile onayını kaydedersin. Akran mentoru ve öğrenci lideri kategorileri için de ayrı katılım koşulları bulunur.\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür. Hemen başlamak için egitim.today'e ücretsiz kayıt ol ve bugünkü görevini tamamla.",
+  "subtitles": [
+    {
+      "startSec": 0,
+      "endSec": 1.7,
+      "text": "Merhaba, hoş geldin!"
+    },
+    {
+      "startSec": 1.7,
+      "endSec": 7.3,
+      "text": "Bu videoda egitim.today'i öğrenci olarak nasıl kullanacağını adım adım göstereceğiz."
+    },
+    {
+      "startSec": 7.3,
+      "endSec": 11.8,
+      "text": "Kayıttan çalışma planına, deneme sınavlarından tavsiye programına kadar"
+    },
+    {
+      "startSec": 11.8,
+      "endSec": 14.6,
+      "text": "her şey birkaç dakikada netleşecek."
+    },
+    {
+      "startSec": 14.6,
+      "endSec": 20.7,
+      "text": "Başlamak için Kayıt Ol sayfasına git ve öğrenci olarak hesabını oluştur."
+    },
+    {
+      "startSec": 20.7,
+      "endSec": 27.3,
+      "text": "Kayıttan sonra kısa bir başlangıç adımı seni karşılar; hedef sınavını ve seviyeni"
+    },
+    {
+      "startSec": 27.3,
+      "endSec": 31.1,
+      "text": "seçtiğinde platform sana uygun bir yol önerir."
+    },
+    {
+      "startSec": 31.1,
+      "endSec": 37.2,
+      "text": "Bilgilerini girerken yalnızca kendi e-posta adresini kullan ve şifreni kimseyle paylaşma."
+    },
+    {
+      "startSec": 37.2,
+      "endSec": 41.6,
+      "text": "Kayıt sırasında kullanım koşullarını ve gizlilik metnini onaylarsın."
+    },
+    {
+      "startSec": 41.6,
+      "endSec": 45.3,
+      "text": "Panelinde bugün yapman gerekenleri tek bakışta görürsün."
+    },
+    {
+      "startSec": 45.3,
+      "endSec": 49.6,
+      "text": "Çalışma Planı sayfasında günlük görevlerin, haftalık hedeflerin ve"
+    },
+    {
+      "startSec": 49.6,
+      "endSec": 52.8,
+      "text": "fazlardan oluşan makro planın yer alır."
+    },
+    {
+      "startSec": 52.8,
+      "endSec": 57.1,
+      "text": "Görevleri tamamladıkça ilerlemen kaydedilir; takvim ve geçmiş görünümüyle"
+    },
+    {
+      "startSec": 57.1,
+      "endSec": 59.3,
+      "text": "nereden nereye geldiğini izlersin."
+    },
+    {
+      "startSec": 59.3,
+      "endSec": 64.1,
+      "text": "Planını her gün küçük adımlarla takip etmek, sınava hazırlıkta"
+    },
+    {
+      "startSec": 64.1,
+      "endSec": 66.7,
+      "text": "en çok fark yaratan alışkanlıktır."
+    },
+    {
+      "startSec": 66.7,
+      "endSec": 72.1,
+      "text": "Bir gün aksatırsan planına geri dönüp kaldığın yerden devam edebilirsin."
+    },
+    {
+      "startSec": 72.1,
+      "endSec": 79.2,
+      "text": "Deneme Sınavları sayfasında TYT, AYT ve LGS formatında gerçek sınav deneyimi yaşarsın."
+    },
+    {
+      "startSec": 79.2,
+      "endSec": 85.7,
+      "text": "Denemeyi bitirdiğinde sonuçlarını ve konu bazlı eksiklerini görür, buradan konu testlerine"
+    },
+    {
+      "startSec": 85.7,
+      "endSec": 88.6,
+      "text": "geçerek zayıf olduğun alanları pekiştirirsin."
+    },
+    {
+      "startSec": 88.6,
+      "endSec": 93.9,
+      "text": "Denemeleri düzenli aralıklarla tekrarladığında netlerindeki değişimi daha net görürsün."
+    },
+    {
+      "startSec": 93.9,
+      "endSec": 100.2,
+      "text": "Çalıştıkça XP kazanır, rozetler toplar ve liderlik tablosunda yerini görürsün."
+    },
+    {
+      "startSec": 100.2,
+      "endSec": 104.6,
+      "text": "Arkadaş Daveti sayfasındaki özel linkini kopyalayıp paylaşabilirsin."
+    },
+    {
+      "startSec": 104.6,
+      "endSec": 110.9,
+      "text": "Arkadaşın bu linkle kayıt olduğunda sen XP kazanırsın; böylece çevrene"
+    },
+    {
+      "startSec": 110.9,
+      "endSec": 114.1,
+      "text": "faydalı bir kaynağı önermiş olursun."
+    },
+    {
+      "startSec": 114.1,
+      "endSec": 120.4,
+      "text": "Davet ettiğin arkadaşların listesini ve davet durumlarını aynı sayfada izleyebilirsin."
+    },
+    {
+      "startSec": 120.4,
+      "endSec": 125.9,
+      "text": "İyi bildiğin bir konuda arkadaşlarına destek olmak istersen akran mentoru, toplulukta"
+    },
+    {
+      "startSec": 125.9,
+      "endSec": 129.5,
+      "text": "sorumluluk almak istersen öğrenci lideri yoluna ilerleyebilirsin."
+    },
+    {
+      "startSec": 129.5,
+      "endSec": 134.5,
+      "text": "Bu iki kategori, öğrenci rolünün üzerine eklenen yetki katmanları olarak"
+    },
+    {
+      "startSec": 134.5,
+      "endSec": 137,
+      "text": "planlanıyor ve aşamalı olarak açılacak."
+    },
+    {
+      "startSec": 137,
+      "endSec": 141.6,
+      "text": "Bu süreçte öğrendiklerini toplulukta paylaşmak, hem senin hem de"
+    },
+    {
+      "startSec": 141.6,
+      "endSec": 143.6,
+      "text": "arkadaşlarının gelişimine katkı sağlar."
+    },
+    {
+      "startSec": 143.6,
+      "endSec": 147,
+      "text": "Ayarlar sayfasındaki Rol Sözleşmeleri bağlantısından öğrenci"
+    },
+    {
+      "startSec": 147,
+      "endSec": 148.7,
+      "text": "katılım koşullarını okuyabilirsin."
+    },
+    {
+      "startSec": 148.7,
+      "endSec": 153.3,
+      "text": "Metinler sürümlüdür; taslak olarak işaretli metinler hukuk onayı"
+    },
+    {
+      "startSec": 153.3,
+      "endSec": 156.2,
+      "text": "bekler ve hiçbir akışı engellemez."
+    },
+    {
+      "startSec": 156.2,
+      "endSec": 160.7,
+      "text": "Okuduğunda \"Okudum ve Kabul Ediyorum\" ile onayını kaydedersin."
+    },
+    {
+      "startSec": 160.7,
+      "endSec": 167.6,
+      "text": "Akran mentoru ve öğrenci lideri kategorileri için de ayrı katılım koşulları bulunur."
+    },
+    {
+      "startSec": 167.6,
+      "endSec": 173.1,
+      "text": "Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında"
+    },
+    {
+      "startSec": 173.1,
+      "endSec": 178,
+      "text": "değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür."
+    },
+    {
+      "startSec": 178,
+      "endSec": 184,
+      "text": "Hemen başlamak için egitim.today'e ücretsiz kayıt ol ve bugünkü görevini tamamla."
+    }
+  ],
+  "youtube": {
+    "title": "egitim.today Öğrenci Rehberi | Nasıl Kullanılır?",
+    "description": "Öğrenci Rehberi | egitim.today\n\nKayıt, çalışma planı, deneme/sınav, XP ve tavsiye programı, akran mentorluğu/liderlik yolu ve rol sözleşmeleri.\n\nBölümler:\n00:00 Giriş\n00:14 Kayıt ve başlangıç\n00:41 Panel ve çalışma planı\n01:12 Deneme ve sınavlar\n01:33 XP ve tavsiye programı\n02:00 Akran mentorluğu ve liderlik yolu\n02:23 Rol sözleşmeleri\n02:47 Ortak çalışma ve kapanış\n\nBirlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çalışma kapsamında değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.\n\n🔗 Öğrenci için başlayın: https://www.egitim.today/analiz?utm_source=youtube&utm_medium=video&utm_campaign=onboarding_student&audience=student\nSıkça sorulan sorular: https://www.egitim.today/sss\negitim.today | LEARNCONNECT.NET",
+    "tags": [
+      "egitim.today",
+      "öğrenci rehberi",
+      "çalışma planı",
+      "deneme sınavı",
+      "YKS",
+      "LGS",
+      "TYT",
+      "AYT",
+      "XP",
+      "arkadaş daveti",
+      "akran mentorluğu",
+      "learnconnect"
+    ],
+    "privacy": "public",
+    "defaultLanguage": "tr",
+    "categoryId": "27",
+    "chapters": [
+      {
+        "startSec": 0,
+        "title": "Giriş"
+      },
+      {
+        "startSec": 14,
+        "title": "Kayıt ve başlangıç"
+      },
+      {
+        "startSec": 41,
+        "title": "Panel ve çalışma planı"
+      },
+      {
+        "startSec": 72,
+        "title": "Deneme ve sınavlar"
+      },
+      {
+        "startSec": 93,
+        "title": "XP ve tavsiye programı"
+      },
+      {
+        "startSec": 120,
+        "title": "Akran mentorluğu ve liderlik yolu"
+      },
+      {
+        "startSec": 143,
+        "title": "Rol sözleşmeleri"
+      },
+      {
+        "startSec": 167,
+        "title": "Ortak çalışma ve kapanış"
+      }
+    ]
+  },
+  "productionNotes": [
+    "Öğrenci QA hesabıyla giriş yapıp kaydedin (gerçek öğrenci verisi göstermeyin).",
+    "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin.",
+    "Akran mentorluğu eşleştirmesi ve öğrenci liderlik rolleri henüz üründe yok (learncon #2803); anlatım \"planlanan yol\" olarak kalmalı, ekranda varmış gibi gösterilmemeli."
+  ]
+}

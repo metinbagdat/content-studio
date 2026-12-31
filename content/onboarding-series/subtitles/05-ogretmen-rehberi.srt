@@ -1,0 +1,194 @@
+1
+00:00:00,000 --> 00:00:05,200
+Merhaba, hoş geldiniz! Bu videoda
+egitim.today öğretmen panelini tanıyacağız.
+
+2
+00:00:05,200 --> 00:00:11,500
+Sınıflar ve ödevlerden içerik üretimine,
+soru bankasından canlı derse kadar öğretmenin
+
+3
+00:00:11,500 --> 00:00:13,800
+günlük işlerini birlikte gezeceğiz.
+
+4
+00:00:13,800 --> 00:00:16,400
+Giriş yaptığınızda öğretmen paneli açılır.
+
+5
+00:00:16,400 --> 00:00:20,100
+Panel, risk radarı ve sınıf özetiyle başlar.
+
+6
+00:00:20,100 --> 00:00:23,800
+Soldaki menüden sınıflar,
+öğrenciler, ödevler, analitikler ve
+
+7
+00:00:23,800 --> 00:00:26,000
+diğer araçlara hızlıca geçersiniz.
+
+8
+00:00:26,000 --> 00:00:30,200
+Böylece gün içinde hangi
+sınıfa veya öğrenciye öncelik
+
+9
+00:00:30,200 --> 00:00:32,300
+vermeniz gerektiğini hızlıca görürsünüz.
+
+10
+00:00:32,300 --> 00:00:36,200
+Sınıflar sayfasında sınıflarınızı
+oluşturur ve yönetirsiniz.
+
+11
+00:00:36,200 --> 00:00:40,100
+Öğrenciler sayfasında size
+bağlı öğrencileri görürsünüz.
+
+12
+00:00:40,100 --> 00:00:47,300
+Ödevler sayfasından yeni ödev verir, teslimleri ve tamamlanma durumunu takip edersiniz.
+
+13
+00:00:47,300 --> 00:00:53,800
+Öğrenci detayına girerek bireysel ilerlemeyi
+inceleyebilir, randevu ve mesaj araçlarıyla
+
+14
+00:00:53,800 --> 00:00:57,100
+öğrenciler ve velilerle
+iletişimi sürdürebilirsiniz.
+
+15
+00:00:57,100 --> 00:01:02,700
+İçerik sayfasında soru seti, PDF
+ve video içerikleri hazırlarsınız.
+
+16
+00:01:02,700 --> 00:01:06,400
+Blok editöründe etkileşimli
+ders blokları oluşturursunuz.
+
+17
+00:01:06,400 --> 00:01:12,000
+Dosyadan blok ekranında ise
+notunuzu veya bir dosyayı yükleyerek
+
+18
+00:01:12,000 --> 00:01:13,900
+etkileşimli bloğa çevirebilirsiniz.
+
+19
+00:01:13,900 --> 00:01:20,100
+Böylece elinizdeki ders notlarını yeniden
+yazmadan dijital ve etkileşimli içeriğe
+
+20
+00:01:20,100 --> 00:01:24,400
+dönüştürebilir, kendi öğretim
+sistematiğinizi adım adım kurabilirsiniz.
+
+21
+00:01:24,400 --> 00:01:30,100
+KSDT Şablon Yönetimi ile kazanım
+odaklı sınav şablonları hazırlarsınız.
+
+22
+00:01:30,100 --> 00:01:36,300
+Soru Bankası sayfasında soruları
+filtreler, CSV veya PDF ile içe
+
+23
+00:01:36,300 --> 00:01:38,800
+aktarır ve sınavlarınızda kullanırsınız.
+
+24
+00:01:38,800 --> 00:01:42,600
+Sınav Sonuçları sayfasından
+öğrencilerinizin performansını incelersiniz.
+
+25
+00:01:42,600 --> 00:01:49,500
+Sonuçları konu ve kazanım bazında inceleyerek
+hangi öğrencinin hangi konuda desteğe
+
+26
+00:01:49,500 --> 00:01:51,400
+ihtiyaç duyduğunu belirleyebilirsiniz.
+
+27
+00:01:51,400 --> 00:01:53,900
+Canlı Ders sayfasında dersinizi planlarsınız.
+
+28
+00:01:53,900 --> 00:02:00,100
+Görüşme için Zoom, Teams veya Meet gibi
+harici bir toplantı linki ekleyebilirsiniz.
+
+29
+00:02:00,100 --> 00:02:03,600
+Linki boş bırakırsanız
+dahili oda yolu kullanılır.
+
+30
+00:02:03,600 --> 00:02:07,700
+Öğrencileriniz planlanan derse kendi
+canlı ders sayfalarından katılır.
+
+31
+00:02:07,700 --> 00:02:11,800
+Ders saatini ve bağlantıyı önceden
+paylaşarak öğrencilerinizin derse
+
+32
+00:02:11,800 --> 00:02:13,300
+zamanında katılmasını sağlayabilirsiniz.
+
+33
+00:02:13,300 --> 00:02:16,300
+Rol Sözleşmeleri sayfasında
+öğretmen sözleşmesini okursunuz.
+
+34
+00:02:16,300 --> 00:02:21,400
+İçerik ve ders materyallerinin kullanımı,
+danışmanlık koşulları ve birlikte çalışma
+
+35
+00:02:21,400 --> 00:02:23,900
+esasları bu metinde yer alır.
+
+36
+00:02:23,900 --> 00:02:29,000
+Ücret, komisyon ve hakediş akışları
+şu anda kapalıdır; metindeki ilgili
+
+37
+00:02:29,000 --> 00:02:31,500
+bölümler bu durumu açıkça belirtir.
+
+38
+00:02:31,500 --> 00:02:35,600
+Sözleşmeyi kabul ettiğinizde onayınız,
+metnin sürümüyle birlikte kaydedilir.
+
+39
+00:02:35,600 --> 00:02:41,100
+Birlikte çalışma sırasında ortaya çıkan
+kazanımların tamamı ortak çalışma kapsamında
+
+40
+00:02:41,100 --> 00:02:46,100
+değerlendirilir ve yapılacak tüm işler egitim.today platformu çerçevesinde yürütülür.
+
+41
+00:02:46,100 --> 00:02:49,400
+Kendi öğretim sistematiğinizi
+egitim.today üzerinde kurmak
+
+42
+00:02:49,400 --> 00:02:51,600
+için öğretmen panelinizden başlayın.
