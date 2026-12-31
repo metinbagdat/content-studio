@@ -171,7 +171,7 @@
           "screen": "Rol Sözleşmeleri",
           "action": "Öğretmen sekmesini aç ve metni göster",
           "auth": "login",
-          "note": "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin."
+          "note": "/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi)."
         }
       ]
     },
@@ -460,7 +460,7 @@
   },
   "productionNotes": [
     "Öğretmen QA hesabıyla giriş yapın; 28.12.2026 masaüstü denetiminde 20/20 öğretmen rotası HTTP 200 döndü.",
-    "/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki \"Rol Sözleşmeleri\" bağlantısını gösterin.",
+    "/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).",
     "Masaüstü menüsündeki \"Dosyadan blok\" bağlantısı /teacher/convert adresine gider; /teacher/blocks?fromFile=1 de aynı işi açar."
   ]
 }

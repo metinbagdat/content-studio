@@ -130,13 +130,13 @@ sorumluluk almak istersen öğrenci
 lideri yoluna ilerleyebilirsin.
 
 29
-00:02:09,500 --> 00:02:14,500
-Bu iki kategori, öğrenci rolünün
-üzerine eklenen yetki katmanları olarak
+00:02:09,500 --> 00:02:12,900
+Akran Programı sayfasından
+bu kategorilere başvurabilir,
 
 30
-00:02:14,500 --> 00:02:17,000
-planlanıyor ve aşamalı olarak açılacak.
+00:02:12,900 --> 00:02:17,000
+katılım koşullarını okuyabilirsin.
 
 31
 00:02:17,000 --> 00:02:21,600

@@ -51,13 +51,14 @@ Doğrulayıcı (\`lib/onboarding/onboardingSeries.ts\`) şunları kontrol eder: 
 3. **Seslendirme:** Metni kendin seslendir veya mevcut ücretsiz Edge TTS hattını (\`lib/media/tts.ts\`) kullan. Ücretli TTS açma.
 4. **Kurgu:** Ekran kaydı + seslendirme + \`subtitles/*.srt\` (altyazıyı gömmek veya YouTube'a ayrı yüklemek). Süreler tahminidir (~140 kelime/dk + geçiş/ekran beklemesi); gerçek seslendirmeye göre altyazı zamanlarını kaydır.
 5. **İnsan onayı ve yayın:** Onaydan sonra YouTube'a \`youtube/*.youtube.txt\` metadata'sı ile yükle. \`YOUTUBE_PRIVACY\` ayarı **public** kalır (kullanıcı kararı, 2026-12-27).
-6. **Bağlama (learncon tarafı, ayrı iş):** Videolar \`/sss\` veya rol panellerinden bağlanır.
+6. **Bağlama (learncon):** Videolar learncon \`/kullanim-videolari\` sayfasında rol rol listelenir; \`/sss\`, footer, rol landing sayfaları (\`/veli\`, \`/ogretmen\`, \`/kurumlar\`) ve rol panelleri oraya bağlanır. Video YouTube'a yüklendikten sonra learncon \`lib/usageVideos/catalog.js\` içindeki ilgili kayda \`youtubeUrl\`, \`uploadDate\` ve \`thumbnailUrl\` yazılır; oynatıcı ve VideoObject yapısal verisi yalnız o zaman çıkar.
+7. **Onay kuyruğu:** \`npx tsx scripts/onboarding-series.ts --review-payloads\` her senaryoyu \`/admin/review\` için IN_REVIEW taslağı olarak hazırlar (dosyaya yazar, DB'ye yazmaz).
 
 ## Bilinen bağımlılıklar
 
-- \`/agreements\` sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda **404**. Merge + deploy sonrasına kadar Ayarlar → "KVKK — Verilerim" bölümündeki "Rol Sözleşmeleri" bağlantısı gösterilebilir.
-- Akran mentorluğu eşleştirmesi ve öğrenci liderlik rolleri henüz üründe yok (learncon #2803). Öğrenci rehberi bunları "planlanan yol" olarak anlatır.
-- Kurum SLA takibi ve ortak eğitim programları learncon #2804 ile planlanıyor; kurum rehberi bunları çerçeve olarak anlatır. DPA kaydı admin tarafında tutulur, \`/school\` panelinde ayrı DPA ekranı yok.
+- \`/agreements\` sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).
+- Akran mentorluğu ve öğrenci liderliği learncon #2803 ile \`/student/peer-program\` sayfasında; öğrenci rehberi bu sayfayı gösterir.
+- Kurum ortaklığı, SLA takibi ve ortak eğitim programları learncon #2804 ile \`/school/partnership\` sayfasında (panelde "Ortaklık ve SLA" bağlantısı). DPA kaydı admin tarafında tutulur.
 - Ücret, komisyon ve hakediş akışları kapalı; öğretmen kısa videosu bunu belirtir.
 
 ## Kısıtlar

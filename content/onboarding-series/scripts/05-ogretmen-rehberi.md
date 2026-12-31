@@ -55,7 +55,7 @@ Birlikte çalışma sırasında ortaya çıkan kazanımların tamamı ortak çal
 | 01:24 | KSDT, soru bankası ve sınav sonuçları | https://www.egitim.today/teacher/questions | Soru Bankası | Filtreleri ve içe aktarma düğmelerini göster | giriş gerekli |
 | 01:24 | KSDT, soru bankası ve sınav sonuçları | https://www.egitim.today/teacher/exams | Sınav Sonuçları | Sınav listesini göster | giriş gerekli |
 | 01:51 | Canlı ders | https://www.egitim.today/teacher/live | Canlı Ders | Ders planlama formunu ve "Harici toplantı linki" alanını göster | giriş gerekli |
-| 02:13 | Öğretmen sözleşmesi | https://www.egitim.today/agreements | Rol Sözleşmeleri | Öğretmen sekmesini aç ve metni göster _(/agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.)_ | giriş gerekli |
+| 02:13 | Öğretmen sözleşmesi | https://www.egitim.today/agreements | Rol Sözleşmeleri | Öğretmen sekmesini aç ve metni göster _(/agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).)_ | giriş gerekli |
 | 02:35 | Ortak çalışma ve kapanış | https://www.egitim.today/teacher | Öğretmen paneli | Kapanış kartı: egitim.today logosu ve /ogretmen bağlantısı | giriş gerekli |
 
 ## Altyazı (zaman damgalı)
@@ -135,5 +135,5 @@ egitim.today | LEARNCONNECT.NET
 ## Üretim notları
 
 - Öğretmen QA hesabıyla giriş yapın; 28.12.2026 masaüstü denetiminde 20/20 öğretmen rotası HTTP 200 döndü.
-- /agreements sayfası learncon PR #2808 ile gelir; 28.12.2026 itibarıyla canlıda 404. #2808 merge + deploy sonrası kaydedin, öncesinde Ayarlar → KVKK — Verilerim bölümündeki "Rol Sözleşmeleri" bağlantısını gösterin.
+- /agreements sayfası canlıda (learncon #2808, 28.12.2026'da merge edildi).
 - Masaüstü menüsündeki "Dosyadan blok" bağlantısı /teacher/convert adresine gider; /teacher/blocks?fromFile=1 de aynı işi açar.
