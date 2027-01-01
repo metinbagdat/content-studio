@@ -111,6 +111,19 @@ Kurulum adımları (kullanıcı tarafından manuel yapılır; DNS kayıtlarına 
    - (Toplu gönderim bayrakları kapalı kalır: `DISTRIBUTION_BULK_SEND_ENABLED="false"`, `DISTRIBUTION_IYS_VERIFIED="false"`)
 4. **Gönderen alan adını doğrula (`egitim.today`):** Brevo → **Senders, Domains & Dedicated IPs → Domains → Add a domain** ekranında `egitim.today` ekle. Brevo'nun gösterdiği **SPF**, **DKIM** (TXT/CNAME) ve **DMARC** (`_dmarc.egitim.today`) kayıtlarını **Vercel DNS** paneline manuel ekleyip Brevo üzerinden **Authenticate** ile doğrula.
 
+
+### 5.2 Faz 2 Kanal Kurulum Kontrol Listesi (Env Değişkenleri)
+
+Her kanal ilgili ortam değişkenleri girilene kadar **kapalı** kalır (`unconfigured`). Hiçbir kanaldan kişilere DM atılmaz; yalnızca sahibin kendi hesap/kanallarına organik paylaşım yapılır.
+
+- **Telegram:** `@BotFather` ile bot aç, kanala yönetici ekle → `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_ID`.
+- **X (Twitter):** X Developer Portal (Free ~500 gönderi/ay) → `X_CLIENT_ID`, `X_CLIENT_SECRET`, isteğe bağlı `X_CALLBACK_URL` → `/admin/social` OAuth.
+- **LinkedIn:** LinkedIn Developer App + Share on LinkedIn → `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` (kurum sayfası için `LINKEDIN_ORG_POST=true`, `LINKEDIN_ORGANIZATION_ID`) → `/admin/social` OAuth.
+- **YouTube:** Google Cloud OAuth 2.0 (YouTube Data API v3, 10.000 kota/gün) → `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, doğrulanana kadar videolar özel kalır (`YOUTUBE_VERIFIED_APP="false"`) → `/admin/social` OAuth.
+- **Facebook Page + Instagram Business:** Meta Developer App + App Review (`pages_show_list`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`) → `META_APP_ID`, `META_APP_SECRET`, isteğe bağlı `META_PAGE_ID` → `/admin/social` OAuth.
+- **TikTok:** TikTok for Developers App → `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, audit öncesi `TIKTOK_AUDITED="false"` (Taslak/Inbox `video.upload` modu) → `/admin/social` OAuth.
+- **WhatsApp Business:** Meta İşletme Doğrulaması + ücretli şablon maliyeti nedeniyle **kapalı** tutulur.
+
 ---
 
 ## 6. KVKK (6698) ve 6563 Sayılı ETK / İYS Uyum Çerçevesi
