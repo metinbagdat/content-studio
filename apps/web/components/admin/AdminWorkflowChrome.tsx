@@ -30,6 +30,7 @@ const NAV: Array<{
   { href: '/admin/analytics', label: 'Performans' },
   { href: '/admin/seeds', label: 'Seed’ler' },
   { href: '/admin/audience', label: 'Kitle & İzin' },
+  { href: '/admin/distribution', label: 'Dağıtım' },
   {
     href: '/admin/email',
     label: 'E-posta',
