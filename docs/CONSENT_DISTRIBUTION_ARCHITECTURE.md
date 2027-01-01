@@ -94,7 +94,22 @@ Temel ilkeler:
 | **TikTok** | TikTok Content Posting API (OAuth 2.0) | TikTok Developer App Review (onaysız: yalnızca Taslak/Inbox `video.upload`; doğrudan yayın `video.publish` için audit gerekir) | Ücretsiz (günlük gönderi sınırı uygulanır) | OAuth + `video.upload` kodu mevcut; doğrudan yayın için audit gerekir |
 | **LinkedIn** | LinkedIn Share / Posts API (OAuth 2.0) | LinkedIn Developer App + "Share on LinkedIn" ürünü (kurumsal sayfa için Community Management API onayı gerekir) | Ücretsiz | OAuth + carousel/post kodu mevcut |
 | **WhatsApp Business** | Meta WhatsApp Business Cloud API | **Meta İşletme Doğrulaması (Business Verification)** + onaylı mesaj şablonları + ticari kullanım koşulları | Ücretsiz katman yalnızca kullanıcı başlattığı servis konuşmalarında sınırlı; **pazarlama/duyuru mesajları konuşma başına ücretlidir** | **KAPALI tutulur** — vergi no, işletme doğrulaması ve bütçe onayı olmadan açılmaz |
-| **E-posta (Pluggable)** | `noop` (varsayılan) · Resend REST API · Brevo REST API · (mevcut Hostinger Reach kişi senkronu) | Gönderen alan adı DNS doğrulaması (SPF, DKIM, DMARC — Vercel DNS üzerinde `egitim.today`) | Resend Free: 3.000/ay (100/gün) · Brevo Free: 300/gün · Hostinger Reach: mevcut plan | Faz 1'de pluggable katman hazır; **yalnızca çift onay (double opt-in) e-postası** açık, toplu bülten kapalı |
+| **E-posta (Pluggable)** | **Brevo REST API (varsayılan, 300/gün ücretsiz)** · Resend REST API · `noop` (API anahtarı yoksa otomatik güvenli yedek) · (mevcut Hostinger Reach kişi senkronu) | Gönderen alan adı DNS doğrulaması (SPF, DKIM, DMARC — Vercel DNS üzerinde `egitim.today`) | Resend Free: 3.000/ay (100/gün) · Brevo Free: 300/gün · Hostinger Reach: mevcut plan | Faz 1'de pluggable katman hazır; **yalnızca çift onay (double opt-in) e-postası** açık, toplu bülten kapalı |
+
+### 5.1 Brevo Ücretsiz Kurulum ve `egitim.today` Alan Adı Doğrulaması (Varsayılan Çift Onay Sağlayıcısı)
+
+Bireysel çift onay (double opt-in) doğrulama e-postaları için varsayılan seçili sağlayıcı **Brevo Ücretsiz Plan (günde 300 e-posta)** olarak belirlenmiştir. `BREVO_API_KEY` tanımlı değilse çalışma zamanı otomatik olarak güvenli `noop` moduna düşer ve gerçek e-posta göndermez.
+
+Kurulum adımları (kullanıcı tarafından manuel yapılır; DNS kayıtlarına otomatik müdahale edilmez):
+1. **Ücretsiz Brevo hesabı aç:** [brevo.com](https://www.brevo.com) üzerinden ücretsiz hesap oluştur (300 e-posta/gün, kredi kartı gerekmez).
+2. **API anahtarı oluştur:** Brevo panelinde **SMTP & API → API Keys → Generate a new API key** adımıyla anahtarı kopyala.
+3. **Ortam değişkenlerini gir (Vercel Production/Preview + yerel `.env`):**
+   - `DISTRIBUTION_EMAIL_PROVIDER="brevo"`
+   - `BREVO_API_KEY="xkeysib-..."`
+   - `DISTRIBUTION_EMAIL_FROM="bildirim@egitim.today"`
+   - `DISTRIBUTION_EMAIL_FROM_NAME="egitim.today"`
+   - (Toplu gönderim bayrakları kapalı kalır: `DISTRIBUTION_BULK_SEND_ENABLED="false"`, `DISTRIBUTION_IYS_VERIFIED="false"`)
+4. **Gönderen alan adını doğrula (`egitim.today`):** Brevo → **Senders, Domains & Dedicated IPs → Domains → Add a domain** ekranında `egitim.today` ekle. Brevo'nun gösterdiği **SPF**, **DKIM** (TXT/CNAME) ve **DMARC** (`_dmarc.egitim.today`) kayıtlarını **Vercel DNS** paneline manuel ekleyip Brevo üzerinden **Authenticate** ile doğrula.
 
 ---
 

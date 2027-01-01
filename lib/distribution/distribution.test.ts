@@ -219,6 +219,10 @@ describe('distribution feature flags & email provider guard', () => {
     expect(r2.ok).toBe(true)
     expect(r2.messageId).toBe('br_456')
   })
+  it('falls back to noop when provider is brevo but BREVO_API_KEY is unset, and uses brevo when key is set', () => {
+    expect(resolveEmailProvider({ DISTRIBUTION_EMAIL_PROVIDER: 'brevo' }).name).toBe('noop')
+    expect(resolveEmailProvider({ DISTRIBUTION_EMAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'xkeysib-test' }).name).toBe('brevo')
+  })
 })
 
 describe('distribution CSV export', () => {
