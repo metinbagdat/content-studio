@@ -29,6 +29,7 @@ const NAV: Array<{
   { href: '/admin/discovery', label: 'Discovery', step: 'discovery' },
   { href: '/admin/analytics', label: 'Performans' },
   { href: '/admin/seeds', label: 'Seed’ler' },
+  { href: '/admin/audience', label: 'Kitle & İzin' },
   {
     href: '/admin/email',
     label: 'E-posta',
