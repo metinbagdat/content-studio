@@ -273,3 +273,182 @@ model ReviewBulkJob {
   @@index([createdAt])
 }
 
+// ============================================================================
+// Consent-based Content Distribution & Audience Database (Phase 1)
+// ============================================================================
+
+enum AudienceRole {
+  OGRENCI
+  VELI
+  OGRETMEN
+  KURUM
+  UNIVERSITE
+}
+
+enum ContactStatus {
+  PENDING_CONFIRMATION
+  ACTIVE
+  UNSUBSCRIBED
+  DELETED
+}
+
+enum ConsentChannel {
+  EMAIL
+  WHATSAPP
+  TELEGRAM
+  SMS
+  SOCIAL_DM
+}
+
+enum ConsentStatus {
+  PENDING
+  GRANTED
+  WITHDRAWN
+}
+
+enum IysRegistrationStatus {
+  NOT_APPLICABLE
+  PENDING_REGISTRATION
+  REGISTERED
+  REVOKED
+}
+
+model AudienceContact {
+  id                   String        @id @default(uuid())
+  email                String        @unique
+  fullName             String?
+  phone                String?
+  audienceRole         AudienceRole
+  status               ContactStatus @default(PENDING_CONFIRMATION)
+  isMinor              Boolean       @default(false)
+  guardianName         String?
+  guardianEmail        String?
+  organizationName     String?
+  city                 String?
+  gradeLevel           String?
+  sourcePage           String
+  utmSource            String?
+  utmMedium            String?
+  utmCampaign          String?
+  unsubscribeTokenHash String        @unique
+  unsubscribedAt       DateTime?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  consents          ContactConsent[]
+  segments          ContactSegmentMembership[]
+  unsubscribeEvents UnsubscribeEvent[]
+  auditLogs         DistributionAuditLog[]
+
+  @@index([audienceRole])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AudienceSegment {
+  id           String       @id @default(uuid())
+  slug         String       @unique
+  name         String
+  audienceRole AudienceRole
+  description  String?
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  memberships ContactSegmentMembership[]
+
+  @@index([audienceRole])
+  @@index([isActive])
+}
+
+model ContactSegmentMembership {
+  id         String   @id @default(uuid())
+  contactId  String
+  segmentId  String
+  assignedBy String   @default("opt_in")
+  assignedAt DateTime @default(now())
+
+  contact AudienceContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  segment AudienceSegment @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, segmentId])
+  @@index([segmentId])
+}
+
+model ConsentTextVersion {
+  id           String         @id @default(uuid())
+  code         String
+  version      String
+  audienceRole AudienceRole?
+  channel      ConsentChannel @default(EMAIL)
+  title        String
+  bodyMarkdown String         @db.Text
+  sha256Hash   String
+  isActive     Boolean        @default(true)
+  publishedAt  DateTime       @default(now())
+  createdAt    DateTime       @default(now())
+
+  consents ContactConsent[]
+
+  @@unique([code, version])
+  @@index([code, isActive])
+}
+
+model ContactConsent {
+  id                   String                @id @default(uuid())
+  contactId            String
+  channel              ConsentChannel
+  status               ConsentStatus         @default(PENDING)
+  consentTextVersionId String
+  sourcePage           String
+  ipHash               String?
+  userAgentHash        String?
+  doubleOptInTokenHash String?               @unique
+  doubleOptInExpiresAt DateTime?
+  confirmedAt          DateTime?
+  withdrawnAt          DateTime?
+  withdrawnReason      String?
+  guardianConfirmed    Boolean               @default(false)
+  iysStatus            IysRegistrationStatus @default(PENDING_REGISTRATION)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  contact            AudienceContact    @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  consentTextVersion ConsentTextVersion @relation(fields: [consentTextVersionId], references: [id])
+
+  @@unique([contactId, channel])
+  @@index([channel, status])
+  @@index([iysStatus])
+}
+
+model UnsubscribeEvent {
+  id            String         @id @default(uuid())
+  contactId     String
+  channel       ConsentChannel
+  reason        String?
+  source        String         @default("one_click_link")
+  ipHash        String?
+  userAgentHash String?
+  createdAt     DateTime       @default(now())
+
+  contact AudienceContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId])
+  @@index([createdAt])
+}
+
+model DistributionAuditLog {
+  id        String   @id @default(uuid())
+  contactId String?
+  action    String
+  actor     String   @default("public")
+  metadata  Json?
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  contact AudienceContact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([contactId])
+  @@index([action])
+  @@index([createdAt])
+}
