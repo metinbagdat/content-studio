@@ -329,3 +329,9 @@ pm install also pruned unrelated rolldown optional binaries, so it was not used.
 - Doğrulama/üretim: `npx tsx scripts/onboarding-series.ts --check | --write | --check-exports`; test: `lib/onboarding/onboardingSeries.test.ts`.
 - Render/yayın yok; insan onayı sonrası. `YOUTUBE_PRIVACY` public kalır. Yeni cron / ücretli API yok.
 - `/agreements` çekimleri learncon #2808 merge + deploy sonrası yapılmalı (şu an canlıda 404).
+
+## 2027-01-01 — Podcast ses yükleme + podcast RSS
+
+- Admin: `/admin/podcast`, `GET/POST/DELETE /api/podcast/audio`, `POST /api/podcast/audio/client-upload` (Vercel Blob client upload; 4.5 MB gövde sınırını aşar). Ses `metadata.podcastAudio` içine yazılır; durum değişmez.
+- Herkese açık feed: `/podcast.xml` (yalnız PUBLISHED + sesi bağlı PODCAST_SCRIPT). Ayrıntı: `docs/PODCAST_AUDIO_RSS.md`.
+- Blob kotası ~722.65/1000 MB; harici URL seçeneği var (`PODCAST_AUDIO_STORAGE=external`). Kapak için `PODCAST_FEED_IMAGE_URL` ayarlanmalı. Yeni cron / ücretli servis yok.
