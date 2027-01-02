@@ -154,9 +154,18 @@ export async function fetchTikTokUser(accessToken: string): Promise<TikTokUserIn
     `${TIKTOK_API_BASE}/user/info/?fields=open_id,display_name,avatar_url`,
     { headers: { Authorization: `Bearer ${accessToken}` } },
   )
-  const json = (await res.json()) as { data?: { user?: TikTokUserInfo }; error?: { message?: string } }
-  if (!res.ok || json.error) {
-    throw new Error(`TikTok user info ${res.status}: ${json.error?.message || 'unknown'}`)
+  const json = (await res.json()) as {
+    data?: { user?: TikTokUserInfo }
+    error?: { code?: string; message?: string }
+  }
+  // TikTok v2 başarılı yanıtta da error nesnesi döner: { code: "ok", message: "" }.
+  // Bu yüzden yalnızca error.code "ok" dışında bir değerse hata sayılır.
+  const errorCode = json.error?.code?.trim()
+  const apiError = Boolean(errorCode) && errorCode !== 'ok'
+  if (!res.ok || apiError) {
+    throw new Error(
+      `TikTok user info ${res.status}: ${json.error?.message?.trim() || errorCode || 'unknown'}`,
+    )
   }
   if (!json.data?.user?.open_id) throw new Error('TikTok user bilgisi alınamadı')
   return json.data.user
